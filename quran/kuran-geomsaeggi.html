@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="google-adsense-account" content="ca-pub-1898595208920165">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1898595208920165" crossorigin="anonymous"></script>
+<link rel="icon" href="data:," />
+<title>쿠란 검색기 · القرآن الكريم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f3; --surface:#ffffff; --surface2:#eef3ee; --ink:#16241d; --muted:#5c6f64;
+  --line:#d8e2d9; --brand:#0c5b47; --brand2:#0a4636; --gold:#b98a2f; --gold-soft:#f3e8cf;
+  --chip:#e7efe8; --mark:#ffe9a8; --shadow:0 10px 30px rgba(12,60,45,.10);
+  --verse-size:17px;
+  --font-sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Amiri","Scheherazade New","Noto Naskh Arabic",sans-serif;
+  --font-arabic:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Amiri","Scheherazade New","Noto Naskh Arabic",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d1512; --surface:#16211b; --surface2:#1b2a21; --ink:#e8f0ea; --muted:#9db3a6;
+    --line:#2a3d31; --brand:#2ea37f; --brand2:#0f3d2e; --gold:#d9ab4e; --gold-soft:#33290f;
+    --chip:#1e3026; --mark:#6b5510; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-sans);line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,select,input{min-height:40px;font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 56px}
+
+/* header band */
+.band{background:
+  radial-gradient(circle at 85% -30%, rgba(217,171,78,.35), transparent 55%),
+  linear-gradient(135deg,var(--brand2),var(--brand) 60%,#12805f);
+  color:#f2f7f2;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;inset:0;opacity:.14;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.4'%3E%3Crect x='18' y='18' width='36' height='36'/%3E%3Crect x='18' y='18' width='36' height='36' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E");}
+.band-in{max-width:1120px;margin:0 auto;padding:26px 16px 22px;position:relative;z-index:1}
+.band-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+h1{font-family:var(--font-sans);font-weight:800;letter-spacing:-.02em;font-size:clamp(30px,6vw,46px);margin:0}
+h2{letter-spacing:-.015em}
+h1 .ar{font-family:var(--font-arabic);font-weight:700;color:#f0d9a0;margin-left:10px;font-size:.92em}
+.subtitle{margin:6px 0 0;color:#cfe3d6;font-size:15px;max-width:640px}
+.langbox{display:flex;align-items:center;gap:8px;font-size:13px;color:#cfe3d6}
+.langbox select{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.45);
+  border-radius:10px;padding:6px 10px;min-height:40px}
+.langbox select option{color:#16241d}
+.langchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.langchips span{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 11px;font-size:12.5px;color:#e6f0e8}
+
+/* ad slots */
+.adslot{margin:18px 0;border:1.5px dashed var(--line);border-radius:14px;background:var(--surface);
+  min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted)}
+.adslot .adlabel{font-size:11px;letter-spacing:.35em;font-weight:700;color:var(--gold)}
+.adslot .adnote{font-size:12.5px}
+
+/* panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px}
+.searchrow{display:flex;gap:8px;flex-wrap:wrap}
+.searchrow input[type="search"]{flex:1 1 260px;min-width:0;border:1.5px solid var(--line);border-radius:12px;
+  padding:10px 14px;background:var(--surface);font-size:16px}
+.searchrow select{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--surface);max-width:100%;min-width:0;flex:0 1 auto}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:10px 20px;font-weight:700}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--chip);color:var(--ink);font-weight:500}
+.btn:disabled{opacity:.45;cursor:default}
+.examples{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center;font-size:13px;color:var(--muted)}
+.exchip{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:6px 13px;min-height:36px}
+.exchip:hover{border-color:var(--gold)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 0}
+.toolbar select{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--surface);max-width:100%;min-width:0;flex:0 1 auto}
+.toolbar input[type="number"]{width:84px;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--surface)}
+.spacer{flex:1}
+.fontctl{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--muted)}
+.fontctl button{width:40px;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;font-weight:700}
+
+.compare{margin-top:16px}
+.compare h2,.side h2{font-size:15px;margin:0 0 8px;font-family:var(--font-sans)}
+.edchips{display:flex;flex-wrap:wrap;gap:6px}
+.edchip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;min-height:40px;font-size:14px}
+.edchip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.edchip small{opacity:.75;font-weight:400}
+
+/* results */
+#results{margin-top:18px}
+#results:empty{display:none}
+.result-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.result-head h2{font-family:var(--font-sans);font-size:19px;margin:0}
+.result-item{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:13px 16px;margin-top:9px}
+.result-item:hover{border-color:var(--gold)}
+.result-item .ref{font-weight:700;color:var(--brand);font-size:13px}
+.result-item .txt{display:block;margin-top:3px;font-size:15.5px}
+.result-item .txt.rtl{direction:rtl;text-align:right;font-family:var(--font-arabic);font-size:21px;line-height:1.9}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+
+/* reader */
+.surah-head{text-align:center;padding:30px 12px 6px}
+.surah-head .ar-name{font-family:var(--font-arabic);font-size:clamp(38px,7vw,56px);line-height:1.35;color:var(--brand)}
+@media (prefers-color-scheme: dark){ .surah-head .ar-name{color:#7fd3b2} }
+.surah-head h2{font-family:var(--font-sans);font-size:clamp(21px,4vw,28px);margin:2px 0 4px}
+.surah-meta{color:var(--muted);font-size:14px}
+.bismillah{font-family:var(--font-arabic);font-size:clamp(26px,5vw,36px);text-align:center;margin:20px 0 4px;line-height:1.8}
+.ornament{text-align:center;color:var(--gold);letter-spacing:.6em;margin:14px 0 2px;font-size:13px}
+
+.verse{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:12px;scroll-margin-top:16px}
+.verse.flash{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.verse-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.refbadge{background:var(--gold-soft);color:var(--ink);border:1px solid var(--gold);border-radius:999px;
+  padding:2px 12px;font-weight:700;font-size:13px;min-height:32px}
+.iconbtn{border:1px solid var(--line);background:var(--surface2);border-radius:10px;min-width:40px;padding:6px 11px;font-size:13.5px}
+.iconbtn.faved{background:var(--gold-soft);border-color:var(--gold)}
+.cols{display:grid;gap:14px}
+.cols.c1{grid-template-columns:1fr}
+.cols.c2{grid-template-columns:1fr 1fr}
+.cols.c3{grid-template-columns:1fr 1fr 1fr}
+.cols.c4{grid-template-columns:1fr 1fr}
+@media (max-width:820px){ .cols.c2,.cols.c3,.cols.c4{grid-template-columns:1fr} }
+.col .edlabel{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin-bottom:4px}
+.col .vtext{font-size:var(--verse-size);line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.col .vtext.rtl{direction:rtl;text-align:right;font-family:var(--font-arabic);font-size:calc(var(--verse-size) * 1.5);line-height:2.05}
+.col .vtext.rtl-naskh{direction:rtl;text-align:right;line-height:2}
+.footnotes{margin-top:8px;font-size:13.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;white-space:pre-wrap}
+.footnotes summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-weight:700;color:var(--brand)}
+.surah-nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+
+/* side panels */
+.sidegrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+@media (max-width:700px){ .sidegrid{grid-template-columns:1fr} }
+.side .note{font-size:12px;color:var(--muted)}
+.refchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.refchip{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:6px 13px;min-height:38px;font-weight:600}
+.empty{color:var(--muted);font-size:14px;margin-top:8px}
+
+/* coupang + sources */
+.coupang{margin-top:18px}
+.coupang h2,.sources h2{font-family:var(--font-sans);font-size:19px;margin:0 0 6px}
+.disclosure{font-size:13.5px;background:var(--gold-soft);border-radius:10px;padding:10px 14px;margin:10px 0}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:700px){ .slots{grid-template-columns:1fr} }
+.slot{border:1.5px dashed var(--line);border-radius:14px;min-height:104px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:3px;color:var(--muted);text-align:center;padding:12px;font-size:13px}
+.slot b{color:var(--ink);font-size:14px}
+.product-link{grid-column:1/-1;border:1.5px solid var(--gold);border-radius:14px;background:var(--surface2);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;
+  color:var(--ink);text-decoration:none}
+.product-link:hover{border-color:var(--brand)}
+.product-link .p-title{font-family:var(--font-sans);font-size:19px;font-weight:700;line-height:1.35}
+.product-link .p-meta{color:var(--muted);font-size:14px;margin-top:3px}
+.product-link .p-cta{flex:0 0 auto;background:var(--brand);color:#fff;border-radius:999px;
+  padding:10px 18px;font-weight:700;font-size:14px;white-space:nowrap}
+@media (max-width:560px){ .product-link{flex-direction:column;align-items:flex-start} }
+.sources{margin-top:18px;font-size:14px}
+.sources table{width:100%;border-collapse:collapse;margin-top:10px}
+.sources th,.sources td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.sources th{font-size:12.5px;color:var(--muted)}
+@media (max-width:700px){
+  .sources table,.sources tbody,.sources tr,.sources td{display:block;width:100%}
+  .sources thead{display:none}
+  .sources tr{border-bottom:1px solid var(--line);padding:8px 0}
+  .sources td{border:0;padding:2px 0}
+}
+.sources a{color:var(--brand);font-weight:600}
+.status{margin-top:14px;font-size:14px;color:var(--muted)}
+.status.err{color:#b3261e}
+footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;font-size:14px;font-weight:600;
+  opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="band-in">
+    <div class="band-top">
+      <div>
+        <h1><span data-i18n="title">쿠란 검색기</span><span class="ar" dir="rtl" lang="ar">القرآن الكريم</span></h1>
+        <p class="subtitle" data-i18n="subtitle">아랍어 원문과 여러 언어 번역을 같은 수라·아야로 나란히 비교하며 검색합니다.</p>
+      </div>
+      <label class="langbox"><span data-i18n="uiLang">화면 언어</span>
+        <select id="uiLang" aria-label="UI language">
+          <option value="ko">한국어</option>
+          <option value="en">English</option>
+          <option value="zhHans">中文简体</option>
+          <option value="zhHant">中文繁體</option>
+          <option value="ja">日本語</option>
+        </select>
+      </label>
+    </div>
+    <div class="langchips" id="langChips" aria-label="Included languages"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="adslot" role="complementary" aria-label="광고"><span class="adlabel">광고</span><span class="adnote" data-i18n="adNote">광고 자리</span></div>
+
+  <section class="panel" aria-label="search">
+    <form class="searchrow" id="searchForm">
+      <input type="search" id="q" data-i18n-ph="searchPh" placeholder="키워드 또는 주소 (예: 자비, 2:255, 2:255-257, Al-Kahf)" autocomplete="off">
+      <select id="searchEdition" aria-label="Search edition"></select>
+      <button class="btn" type="submit" data-i18n="search">검색</button>
+    </form>
+    <div class="examples"><span data-i18n="examples">예시</span>
+      <button type="button" class="exchip" data-ex="자비">자비</button>
+      <button type="button" class="exchip" data-ex="2:255">2:255</button>
+      <button type="button" class="exchip" data-ex="36:58">36:58</button>
+      <button type="button" class="exchip" data-ex="Al-Kahf">Al-Kahf</button>
+      <button type="button" class="exchip" data-ex="mercy">mercy</button>
+      <button type="button" class="exchip" data-ex="الرحمن">الرحمن</button>
+    </div>
+    <p class="hint" data-i18n="searchHint">주소는 수라:아야 형식입니다. 범위(2:255-257)와 수라 이름(Al-Kahf)도 됩니다. 키워드는 선택한 번역본 안에서 찾습니다.</p>
+    <p class="status" id="status" role="status"></p>
+  </section>
+
+  <div class="toolbar">
+    <button class="btn ghost" id="prevSurah" type="button">← <span data-i18n="prev">이전 수라</span></button>
+    <select id="surahSelect" aria-label="Surah"></select>
+    <input type="number" id="ayahInput" min="1" value="1" aria-label="Ayah">
+    <button class="btn ghost" id="goAyah" type="button" data-i18n="jump">이동</button>
+    <button class="btn ghost" id="nextSurah" type="button"><span data-i18n="next">다음 수라</span> →</button>
+    <span class="spacer"></span>
+    <span class="fontctl"><span data-i18n="fontSize">글자 크기</span>
+      <button type="button" id="fontMinus" aria-label="smaller">A−</button>
+      <button type="button" id="fontPlus" aria-label="larger">A+</button>
+    </span>
+  </div>
+
+  <section class="compare panel" style="margin-top:14px">
+    <h2 data-i18n="compare">비교할 번역본 (최대 4개)</h2>
+    <div class="edchips" id="edChips"></div>
+  </section>
+
+  <section id="results" aria-live="polite"></section>
+
+  <main id="reader"></main>
+
+  <div class="surah-nav">
+    <button class="btn ghost" id="prevSurah2" type="button">← <span data-i18n="prev">이전 수라</span></button>
+    <button class="btn ghost" id="nextSurah2" type="button"><span data-i18n="next">다음 수라</span> →</button>
+  </div>
+
+  <div class="adslot" role="complementary" aria-label="광고"><span class="adlabel">광고</span><span class="adnote" data-i18n="adNote">광고 자리</span></div>
+
+  <div class="sidegrid">
+    <section class="panel side">
+      <h2>★ <span data-i18n="favorites">즐겨찾기</span></h2>
+      <div class="note" data-i18n="tabOnly">이 탭을 여는 동안만 유지됩니다.</div>
+      <div class="refchips" id="favList"></div>
+      <p class="empty" id="favEmpty" data-i18n="emptyFav">구절 옆 ☆를 눌러 즐겨찾기에 추가하세요.</p>
+    </section>
+    <section class="panel side">
+      <h2><span data-i18n="recent">최근 본 구절</span></h2>
+      <div class="note" data-i18n="tabOnly">이 탭을 여는 동안만 유지됩니다.</div>
+      <div class="refchips" id="recentList"></div>
+      <p class="empty" id="recentEmpty" data-i18n="emptyRecent">검색하거나 이동한 구절이 여기에 모입니다.</p>
+    </section>
+  </div>
+
+  <section class="panel coupang">
+    <h2 data-i18n="coupangTitle">쿠팡 파트너스 추천</h2>
+    <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <div class="slots">
+      <a class="product-link" href="https://link.coupang.com/a/jDEIFikFps" target="_blank" rel="nofollow sponsored noopener">
+        <span>
+          <span class="p-title">코란(꾸란)</span>
+          <span class="p-meta" style="display:block">김용선 · 명문당</span>
+        </span>
+        <span class="p-cta">쿠팡에서 보기 ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="panel sources" id="sources"></section>
+
+  <div class="adslot" role="complementary" aria-label="광고"><span class="adlabel">광고</span><span class="adnote" data-i18n="adNote">광고 자리</span></div>
+
+  <footer data-i18n="footer">번역은 원문의 의미를 옮긴 것으로, 아랍어 원문을 대신하지 않습니다.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+/* Surah metadata: [Arabic name, transliteration, English meaning, ayah count, revelation] — AlQuran Cloud meta */
+var SURAH = [["ٱلْفَاتِحَةِ","Al-Faatiha","The Opening",7,"Meccan"],["البَقَرَةِ","Al-Baqara","The Cow",286,"Medinan"],["آلِ عِمۡرَانَ","Aal-i-Imraan","The Family of Imraan",200,"Medinan"],["النِّسَاءِ","An-Nisaa","The Women",176,"Medinan"],["المَائـِدَةِ","Al-Maaida","The Table",120,"Medinan"],["الأَنۡعَامِ","Al-An'aam","The Cattle",165,"Meccan"],["الأَعۡرَافِ","Al-A'raaf","The Heights",206,"Meccan"],["الأَنفَالِ","Al-Anfaal","The Spoils of War",75,"Medinan"],["التَّوۡبَةِ","At-Tawba","The Repentance",129,"Medinan"],["يُونُسَ","Yunus","Jonas",109,"Meccan"],["هُودٍ","Hud","Hud",123,"Meccan"],["يُوسُفَ","Yusuf","Joseph",111,"Meccan"],["الرَّعۡدِ","Ar-Ra'd","The Thunder",43,"Medinan"],["إِبۡرَاهِيمَ","Ibrahim","Abraham",52,"Meccan"],["الحِجۡرِ","Al-Hijr","The Rock",99,"Meccan"],["النَّحۡلِ","An-Nahl","The Bee",128,"Meccan"],["الإِسۡرَاءِ","Al-Israa","The Night Journey",111,"Meccan"],["الكَهۡفِ","Al-Kahf","The Cave",110,"Meccan"],["مَرۡيَمَ","Maryam","Mary",98,"Meccan"],["طه","Taa-Haa","Taa-Haa",135,"Meccan"],["الأَنبِيَاءِ","Al-Anbiyaa","The Prophets",112,"Meccan"],["الحَجِّ","Al-Hajj","The Pilgrimage",78,"Medinan"],["المُؤۡمِنُونَ","Al-Muminoon","The Believers",118,"Meccan"],["النُّورِ","An-Noor","The Light",64,"Medinan"],["الفُرۡقَانِ","Al-Furqaan","The Criterion",77,"Meccan"],["الشُّعَرَاءِ","Ash-Shu'araa","The Poets",227,"Meccan"],["النَّمۡلِ","An-Naml","The Ant",93,"Meccan"],["القَصَصِ","Al-Qasas","The Stories",88,"Meccan"],["العَنكَبُوتِ","Al-Ankaboot","The Spider",69,"Meccan"],["الرُّومِ","Ar-Room","The Romans",60,"Meccan"],["لُقۡمَانَ","Luqman","Luqman",34,"Meccan"],["السَّجۡدَةِ","As-Sajda","The Prostration",30,"Meccan"],["الأَحۡزَابِ","Al-Ahzaab","The Clans",73,"Medinan"],["سَبَإٍ","Saba","Sheba",54,"Meccan"],["فَاطِرٍ","Faatir","The Originator",45,"Meccan"],["يسٓ","Yaseen","Yaseen",83,"Meccan"],["الصَّافَّاتِ","As-Saaffaat","Those drawn up in Ranks",182,"Meccan"],["صٓ","Saad","The letter Saad",88,"Meccan"],["الزُّمَرِ","Az-Zumar","The Groups",75,"Meccan"],["غَافِرٍ","Ghafir","The Forgiver",85,"Meccan"],["فُصِّلَتۡ","Fussilat","Explained in detail",54,"Meccan"],["الشُّورَىٰ","Ash-Shura","Consultation",53,"Meccan"],["الزُّخۡرُفِ","Az-Zukhruf","Ornaments of gold",89,"Meccan"],["الدُّخَانِ","Ad-Dukhaan","The Smoke",59,"Meccan"],["الجَاثِيَةِ","Al-Jaathiya","Crouching",37,"Meccan"],["الأَحۡقَافِ","Al-Ahqaf","The Dunes",35,"Meccan"],["مُحَمَّدٍ","Muhammad","Muhammad",38,"Medinan"],["الفَتۡحِ","Al-Fath","The Victory",29,"Medinan"],["الحُجُرَاتِ","Al-Hujuraat","The Inner Apartments",18,"Medinan"],["قٓ","Qaaf","The letter Qaaf",45,"Meccan"],["الذَّارِيَاتِ","Adh-Dhaariyat","The Winnowing Winds",60,"Meccan"],["الطُّورِ","At-Tur","The Mount",49,"Meccan"],["النَّجۡمِ","An-Najm","The Star",62,"Meccan"],["القَمَرِ","Al-Qamar","The Moon",55,"Meccan"],["الرَّحۡمَٰن","Ar-Rahmaan","The Beneficent",78,"Medinan"],["الوَاقِعَةِ","Al-Waaqia","The Inevitable",96,"Meccan"],["الحَدِيدِ","Al-Hadid","The Iron",29,"Medinan"],["المُجَادلَةِ","Al-Mujaadila","The Pleading Woman",22,"Medinan"],["الحَشۡرِ","Al-Hashr","The Exile",24,"Medinan"],["المُمۡتَحنَةِ","Al-Mumtahana","She that is to be examined",13,"Medinan"],["الصَّفِّ","As-Saff","The Ranks",14,"Medinan"],["الجُمُعَةِ","Al-Jumu'a","Friday",11,"Medinan"],["المُنَافِقُونَ","Al-Munaafiqoon","The Hypocrites",11,"Medinan"],["التَّغَابُنِ","At-Taghaabun","Mutual Disillusion",18,"Medinan"],["الطَّلَاقِ","At-Talaaq","Divorce",12,"Medinan"],["التَّحۡرِيمِ","At-Tahrim","The Prohibition",12,"Medinan"],["المُلۡكِ","Al-Mulk","The Sovereignty",30,"Meccan"],["القَلَمِ","Al-Qalam","The Pen",52,"Meccan"],["الحَاقَّةِ","Al-Haaqqa","The Reality",52,"Meccan"],["المَعَارِجِ","Al-Ma'aarij","The Ascending Stairways",44,"Meccan"],["نُوحٍ","Nooh","Noah",28,"Meccan"],["الجِنِّ","Al-Jinn","The Jinn",28,"Meccan"],["المُزَّمِّلِ","Al-Muzzammil","The Enshrouded One",20,"Meccan"],["المُدَّثِّرِ","Al-Muddaththir","The Cloaked One",56,"Meccan"],["القِيَامَةِ","Al-Qiyaama","The Resurrection",40,"Meccan"],["الإِنسَانِ","Al-Insaan","Man",31,"Medinan"],["المُرۡسَلَاتِ","Al-Mursalaat","The Emissaries",50,"Meccan"],["النَّبَإِ","An-Naba","The Announcement",40,"Meccan"],["النَّازِعَاتِ","An-Naazi'aat","Those who drag forth",46,"Meccan"],["عَبَسَ","Abasa","He frowned",42,"Meccan"],["التَّكۡوِيرِ","At-Takwir","The Overthrowing",29,"Meccan"],["الانفِطَارِ","Al-Infitaar","The Cleaving",19,"Meccan"],["المُطَفِّفِينَ","Al-Mutaffifin","Defrauding",36,"Meccan"],["الانشِقَاقِ","Al-Inshiqaaq","The Splitting Open",25,"Meccan"],["البُرُوجِ","Al-Burooj","The Constellations",22,"Meccan"],["الطَّارِقِ","At-Taariq","The Morning Star",17,"Meccan"],["الأَعۡلَىٰ","Al-A'laa","The Most High",19,"Meccan"],["الغَاشِيَةِ","Al-Ghaashiya","The Overwhelming",26,"Meccan"],["الفَجۡرِ","Al-Fajr","The Dawn",30,"Meccan"],["البَلَدِ","Al-Balad","The City",20,"Meccan"],["الشَّمۡسِ","Ash-Shams","The Sun",15,"Meccan"],["اللَّيۡلِ","Al-Lail","The Night",21,"Meccan"],["الضُّحَىٰ","Ad-Dhuhaa","The Morning Hours",11,"Meccan"],["الشَّرۡحِ","Ash-Sharh","The Consolation",8,"Meccan"],["التِّينِ","At-Tin","The Fig",8,"Meccan"],["العَلَقِ","Al-Alaq","The Clot",19,"Meccan"],["القَدۡرِ","Al-Qadr","The Power, Fate",5,"Meccan"],["البَيِّنَةِ","Al-Bayyina","The Evidence",8,"Medinan"],["الزَّلۡزَلَةِ","Az-Zalzala","The Earthquake",8,"Medinan"],["العَادِيَاتِ","Al-Aadiyaat","The Chargers",11,"Meccan"],["القَارِعَةِ","Al-Qaari'a","The Calamity",11,"Meccan"],["التَّكَاثُرِ","At-Takaathur","Competition",8,"Meccan"],["العَصۡرِ","Al-Asr","The Declining Day, Epoch",3,"Meccan"],["الهُمَزَةِ","Al-Humaza","The Traducer",9,"Meccan"],["الفِيلِ","Al-Fil","The Elephant",5,"Meccan"],["قُرَيۡشٍ","Quraish","Quraysh",4,"Meccan"],["المَاعُونِ","Al-Maa'un","Almsgiving",7,"Meccan"],["الكَوۡثَرِ","Al-Kawthar","Abundance",3,"Meccan"],["الكَافِرُونَ","Al-Kaafiroon","The Disbelievers",6,"Meccan"],["النَّصۡرِ","An-Nasr","Divine Support",3,"Medinan"],["المَسَدِ","Al-Masad","The Palm Fibre",5,"Meccan"],["الإِخۡلَاصِ","Al-Ikhlaas","Sincerity",4,"Meccan"],["الفَلَقِ","Al-Falaq","The Dawn",5,"Meccan"],["النَّاسِ","An-Naas","Mankind",6,"Meccan"]];
+var OFFSETS = []; (function(){ var n=0; for (var i=0;i<SURAH.length;i++){ OFFSETS.push(n); n+=SURAH[i][3]; } })();
+
+/* Editions republished unchanged from QuranEnc.com under its terms (credit publisher + source + version). */
+var EDITIONS = [
+ {id:"ar",        lang:"العربية",        name:"القرآن الكريم (Uthmani)",        version:"",       dir:"rtl", arabic:true},
+ {id:"ko-rwwad",  lang:"한국어",          name:"Rowwad Translation Center",       version:"1.0.11", dir:"ltr", key:"korean_rwwad"},
+ {id:"ko-hamid",  lang:"한국어",          name:"Hamid Choi",                      version:"1.0.5",  dir:"ltr", key:"korean_hamid"},
+ {id:"en-saheeh", lang:"English",         name:"Noor International Center (Saheeh International)", version:"1.1.2", dir:"ltr", key:"english_saheeh"},
+ {id:"en-rwwad",  lang:"English",         name:"Rowwad Translation Center",       version:"1.0.22", dir:"ltr", key:"english_rwwad"},
+ {id:"zh-makin",  lang:"中文简体",         name:"Muhammad Makeen (马坚)",           version:"1.0.2",  dir:"ltr", key:"chinese_makin"},
+ {id:"zh-suliman",lang:"中文简体",         name:"Muhammad Sulaiman (苏莱曼)",       version:"1.0.8",  dir:"ltr", key:"chinese_suliman"},
+ {id:"ja-sato",   lang:"日本語",           name:"Saeed Sato (佐藤サイード)",         version:"1.0.13", dir:"ltr", key:"japanese_saeedsato"},
+ {id:"id-affairs",lang:"Bahasa Indonesia",name:"Ministry of Religious Affairs",   version:"1.0.1",  dir:"ltr", key:"indonesian_affairs"},
+ {id:"tr-rwwad",  lang:"Türkçe",          name:"Rowwad Translation Center",       version:"1.0.4",  dir:"ltr", key:"turkish_rwwad"},
+ {id:"fr-rashid", lang:"Français",        name:"Rachid Maach",                    version:"1.0.3",  dir:"ltr", key:"french_rashid"},
+ {id:"de-rwwad",  lang:"Deutsch",         name:"Rowwad Translation Center",       version:"1.0.16", dir:"ltr", key:"german_rwwad"},
+ {id:"es-garcia", lang:"Español",         name:"Isa Garcia",                      version:"1.0.2",  dir:"ltr", key:"spanish_garcia"},
+ {id:"ur-junagarhi",lang:"اردو",          name:"Muhammad Junagarhi",              version:"1.1.3",  dir:"rtl", key:"urdu_junagarhi"},
+ {id:"fa-ih",     lang:"فارسی",           name:"Rowwad Translation Center",       version:"1.1.3",  dir:"rtl", key:"persian_ih"},
+ {id:"hi-omari",  lang:"हिन्दी",           name:"Azizul Haq Al-Omari",             version:"1.1.5",  dir:"ltr", key:"hindi_omari"}
+];
+function edById(id){ for (var i=0;i<EDITIONS.length;i++) if (EDITIONS[i].id===id) return EDITIONS[i]; return null; }
+
+var I18N = {
+ko:{title:"쿠란 검색기",subtitle:"아랍어 원문과 여러 언어 번역을 같은 수라·아야로 나란히 비교하며 검색합니다.",uiLang:"화면 언어",
+ searchPh:"키워드 또는 주소 (예: 자비, 2:255, 2:255-257, Al-Kahf)",search:"검색",examples:"예시",
+ searchHint:"주소는 수라:아야 형식입니다. 범위(2:255-257)와 수라 이름(Al-Kahf)도 됩니다. 키워드는 선택한 번역본 안에서 찾습니다.",
+ prev:"이전 수라",next:"다음 수라",jump:"이동",fontSize:"글자 크기",compare:"비교할 번역본 (최대 4개)",
+ favorites:"즐겨찾기",recent:"최근 본 구절",tabOnly:"이 탭을 여는 동안만 유지됩니다.",
+ emptyFav:"구절 옆 ☆를 눌러 즐겨찾기에 추가하세요.",emptyRecent:"검색하거나 이동한 구절이 여기에 모입니다.",
+ copy:"복사",copied:"복사했습니다.",footnote:"주석",adNote:"광고 자리",
+ coupangTitle:"쿠팡 파트너스 추천",coupangSlot:"추천 상품 자리",coupangNote:"파트너스 링크가 등록되면 여기에 표시됩니다.",
+ results:"검색 결과",noResults:"결과가 없습니다. 다른 키워드나 번역본으로 검색해 보세요.",showMore:"더 보기",
+ meccan:"메카 계시",medinan:"메디나 계시",ayahs:"아야",surahWord:"수라",loading:"불러오는 중…",
+ loadFail:"번역본을 불러오지 못했습니다. 연결을 확인하고 다시 시도해 주세요.",maxFour:"비교는 최대 4개까지 선택할 수 있습니다.",
+ badRef:"주소를 확인해 주세요. 수라는 1–114, 아야는 해당 수라의 범위 안이어야 합니다.",
+ footer:"번역은 원문의 의미를 옮긴 것으로, 아랍어 원문을 대신하지 않습니다.",
+ sourcesTitle:"출처와 라이선스",colLang:"언어",colEdition:"번역본 · 발행",colVersion:"버전",colSource:"출처",
+ sourcesNote:"아랍어 원문과 모든 번역본은 QuranEnc.com(Encyclopedia of the Noble Qur'an)에서 가져와 수정 없이 실었습니다. QuranEnc 약관에 따라 발행자와 출처, 버전을 표기합니다. 수라 이름·아야 수 등 메타데이터는 AlQuran Cloud에서 가져왔습니다. 중국어 번체 번역본은 재배포 권리가 확인되는 판본을 찾지 못해 넣지 않았고, 간체 번역본 2종만 포함했습니다.",
+ included:"포함 언어"},
+en:{title:"Quran Search",subtitle:"Search the Arabic text and translations side by side, surah by surah, ayah by ayah.",uiLang:"Interface",
+ searchPh:"Keyword or reference (e.g. mercy, 2:255, 2:255-257, Al-Kahf)",search:"Search",examples:"Try",
+ searchHint:"References use surah:ayah. Ranges (2:255-257) and surah names (Al-Kahf) work too. Keywords search within the chosen edition.",
+ prev:"Previous surah",next:"Next surah",jump:"Go",fontSize:"Text size",compare:"Editions to compare (up to 4)",
+ favorites:"Favorites",recent:"Recently viewed",tabOnly:"Kept only while this tab is open.",
+ emptyFav:"Tap ☆ beside a verse to add it here.",emptyRecent:"Verses you search or jump to collect here.",
+ copy:"Copy",copied:"Copied.",footnote:"Footnotes",adNote:"Ad space",
+ coupangTitle:"Coupang Partners picks",coupangSlot:"Recommended product slot",coupangNote:"Shown here once a Partners link is registered.",
+ results:"Search results",noResults:"No results. Try another keyword or edition.",showMore:"Show more",
+ meccan:"Meccan",medinan:"Medinan",ayahs:"ayahs",surahWord:"Surah",loading:"Loading…",
+ loadFail:"Could not load that edition. Check your connection and try again.",maxFour:"You can compare up to 4 editions.",
+ badRef:"Please check the reference: surah 1–114, ayah within that surah.",
+ footer:"Translations convey the meaning and do not replace the Arabic text.",
+ sourcesTitle:"Sources & licenses",colLang:"Language",colEdition:"Edition · publisher",colVersion:"Version",colSource:"Source",
+ sourcesNote:"The Arabic text and every translation come from QuranEnc.com (Encyclopedia of the Noble Qur'an), reproduced unchanged with publisher, source and version credited under QuranEnc's terms. Surah names and ayah counts come from AlQuran Cloud. No Traditional Chinese edition with clear republication rights was found, so only two Simplified Chinese editions are included.",
+ included:"Languages included"},
+zhHans:{title:"古兰经搜索",subtitle:"并排比较阿拉伯语原文与多语言译本，按苏拉与阿亚检索。",uiLang:"界面语言",
+ searchPh:"关键词或出处（如：仁慈、2:255、2:255-257、Al-Kahf）",search:"搜索",examples:"示例",
+ searchHint:"出处格式为 苏拉:阿亚，也支持范围（2:255-257）与苏拉名（Al-Kahf）。关键词在所选译本内搜索。",
+ prev:"上一苏拉",next:"下一苏拉",jump:"前往",fontSize:"字号",compare:"对比译本（最多 4 个）",
+ favorites:"收藏",recent:"最近查看",tabOnly:"仅在本标签页打开期间保留。",
+ emptyFav:"点击经文旁的 ☆ 加入收藏。",emptyRecent:"搜索或跳转到的经文会显示在这里。",
+ copy:"复制",copied:"已复制。",footnote:"注释",adNote:"广告位",
+ coupangTitle:"Coupang Partners 推荐",coupangSlot:"推荐商品位",coupangNote:"注册 Partners 链接后在此显示。",
+ results:"搜索结果",noResults:"没有结果，请换个关键词或译本。",showMore:"显示更多",
+ meccan:"麦加启示",medinan:"麦地那启示",ayahs:"阿亚",surahWord:"苏拉",loading:"加载中…",
+ loadFail:"译本加载失败，请检查连接后重试。",maxFour:"最多可对比 4 个译本。",
+ badRef:"请检查出处：苏拉 1–114，阿亚须在该苏拉范围内。",
+ footer:"译文传达含义，不能替代阿拉伯语原文。",
+ sourcesTitle:"来源与许可",colLang:"语言",colEdition:"译本 · 出版者",colVersion:"版本",colSource:"来源",
+ sourcesNote:"阿拉伯语原文与所有译本均来自 QuranEnc.com，未作修改，并按其条款注明出版者、来源与版本。苏拉名称与阿亚数来自 AlQuran Cloud。未找到再发布权利明确的繁体中文译本，故仅收录两种简体中文译本。",
+ included:"收录语言"},
+zhHant:{title:"古蘭經搜尋",subtitle:"並排比較阿拉伯語原文與多語言譯本，按蘇拉與阿亞檢索。",uiLang:"介面語言",
+ searchPh:"關鍵詞或出處（如：仁慈、2:255、2:255-257、Al-Kahf）",search:"搜尋",examples:"範例",
+ searchHint:"出處格式為 蘇拉:阿亞，也支援範圍（2:255-257）與蘇拉名（Al-Kahf）。關鍵詞在所選譯本內搜尋。",
+ prev:"上一蘇拉",next:"下一蘇拉",jump:"前往",fontSize:"字號",compare:"對比譯本（最多 4 個）",
+ favorites:"收藏",recent:"最近查看",tabOnly:"僅在本分頁開啟期間保留。",
+ emptyFav:"點擊經文旁的 ☆ 加入收藏。",emptyRecent:"搜尋或跳轉到的經文會顯示在這裡。",
+ copy:"複製",copied:"已複製。",footnote:"註釋",adNote:"廣告位",
+ coupangTitle:"Coupang Partners 推薦",coupangSlot:"推薦商品位",coupangNote:"註冊 Partners 連結後在此顯示。",
+ results:"搜尋結果",noResults:"沒有結果，請換個關鍵詞或譯本。",showMore:"顯示更多",
+ meccan:"麥加啟示",medinan:"麥地那啟示",ayahs:"阿亞",surahWord:"蘇拉",loading:"載入中…",
+ loadFail:"譯本載入失敗，請檢查連線後重試。",maxFour:"最多可對比 4 個譯本。",
+ badRef:"請檢查出處：蘇拉 1–114，阿亞須在該蘇拉範圍內。",
+ footer:"譯文傳達含義，不能替代阿拉伯語原文。",
+ sourcesTitle:"來源與授權",colLang:"語言",colEdition:"譯本 · 出版者",colVersion:"版本",colSource:"來源",
+ sourcesNote:"阿拉伯語原文與所有譯本均來自 QuranEnc.com，未作修改，並按其條款註明出版者、來源與版本。蘇拉名稱與阿亞數來自 AlQuran Cloud。未找到再發布權利明確的繁體中文譯本，故僅收錄兩種簡體中文譯本。",
+ included:"收錄語言"},
+ja:{title:"クルアーン検索",subtitle:"アラビア語原文と多言語訳を、スーラ・アーヤごとに並べて比較・検索できます。",uiLang:"表示言語",
+ searchPh:"キーワードまたは参照（例：慈悲、2:255、2:255-257、Al-Kahf）",search:"検索",examples:"例",
+ searchHint:"参照は スーラ:アーヤ 形式です。範囲（2:255-257）やスーラ名（Al-Kahf）も使えます。キーワードは選択した訳本内を検索します。",
+ prev:"前のスーラ",next:"次のスーラ",jump:"移動",fontSize:"文字サイズ",compare:"比較する訳本（最大4つ）",
+ favorites:"お気に入り",recent:"最近見た節",tabOnly:"このタブを開いている間だけ保持されます。",
+ emptyFav:"節の横の ☆ を押すと追加されます。",emptyRecent:"検索・移動した節がここに集まります。",
+ copy:"コピー",copied:"コピーしました。",footnote:"注釈",adNote:"広告枠",
+ coupangTitle:"Coupang Partners おすすめ",coupangSlot:"おすすめ商品枠",coupangNote:"Partners リンク登録後に表示されます。",
+ results:"検索結果",noResults:"結果がありません。別のキーワードや訳本をお試しください。",showMore:"もっと見る",
+ meccan:"マッカ啓示",medinan:"マディーナ啓示",ayahs:"アーヤ",surahWord:"スーラ",loading:"読み込み中…",
+ loadFail:"訳本を読み込めませんでした。接続を確認して再試行してください。",maxFour:"比較は最大4つまでです。",
+ badRef:"参照を確認してください：スーラは1–114、アーヤはその範囲内です。",
+ footer:"訳は意味を伝えるもので、アラビア語原文の代わりにはなりません。",
+ sourcesTitle:"出典とライセンス",colLang:"言語",colEdition:"訳本 · 発行",colVersion:"バージョン",colSource:"出典",
+ sourcesNote:"アラビア語原文と全訳本は QuranEnc.com から取得し、無変更で掲載しています。規約に基づき発行者・出典・バージョンを表示します。スーラ名・アーヤ数などのメタデータは AlQuran Cloud によるものです。再配布の権利が確認できる繁体字中国語訳が見つからなかったため、簡体字訳2種のみ収録しています。",
+ included:"収録言語"}
+};
+
+var state = {
+  ui:"ko", surah:1, focusAyah:1, rangeEnd:null,
+  compare:["ar","ko-rwwad","en-saheeh"], searchEdition:"ko-rwwad",
+  font:17, favorites:[], recent:[], keyword:"", results:[], resultsShown:0
+};
+function t(k){ return (I18N[state.ui] && I18N[state.ui][k]) || I18N.ko[k] || k; }
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+var toastTimer=null;
+function toast(msg){ var el=$("toast"); el.textContent=msg; el.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ el.classList.remove("show"); },2200); }
+function setStatus(msg,isErr){ var el=$("status"); el.textContent=msg||""; el.className="status"+(isErr?" err":""); }
+
+/* ---- edition data loading (baked-in asset files, loaded on demand) ---- */
+window.QURAN_DATA = window.QURAN_DATA || {};
+window.QURAN_NOTES = window.QURAN_NOTES || {};
+var loading = {};
+function loadEdition(id){
+  if (window.QURAN_DATA[id]) return Promise.resolve(window.QURAN_DATA[id]);
+  if (loading[id]) return loading[id];
+  loading[id] = new Promise(function(resolve,reject){
+    var s=document.createElement("script");
+    s.src="assets/ed-"+id+".js";
+    s.onload=function(){ if (window.QURAN_DATA[id]) resolve(window.QURAN_DATA[id]); else reject(new Error(id)); };
+    s.onerror=function(){ delete loading[id]; reject(new Error(id)); };
+    document.head.appendChild(s);
+  });
+  return loading[id];
+}
+function verseText(edId,surah,ayah){
+  var d=window.QURAN_DATA[edId]; if(!d) return "";
+  return d[OFFSETS[surah-1]+ayah-1] || "";
+}
+function verseNote(edId,surah,ayah){
+  var n=window.QURAN_NOTES[edId]; if(!n) return "";
+  return n[OFFSETS[surah-1]+ayah-1] || "";
+}
+/* ---- rendering ---- */
+function highlight(text, kw){
+  var out=esc(text);
+  if(!kw) return out;
+  var k=esc(kw).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  try{ out=out.replace(new RegExp("("+k+")","gi"),"<mark>$1</mark>"); }catch(e){}
+  return out;
+}
+function isFav(s,a){ return state.favorites.indexOf(s+":"+a)>=0; }
+function renderReader(){
+  var s=state.surah, meta=SURAH[s-1];
+  var html='<div class="surah-head"><div class="ar-name" dir="rtl" lang="ar">سُورَةُ '+esc(meta[0])+'</div>'
+    +'<h2>'+t("surahWord")+' '+s+' · '+esc(meta[1])+' <span style="color:var(--muted);font-size:.72em">'+esc(meta[2])+'</span></h2>'
+    +'<div class="surah-meta">'+(meta[4]==="Meccan"?t("meccan"):t("medinan"))+' · '+meta[3]+' '+t("ayahs")+'</div></div>';
+  if(s!==1 && s!==9) html+='<div class="bismillah" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>';
+  html+='<div class="ornament">◆ ◆ ◆</div>';
+  var cols=state.compare.length;
+  for(var a=1;a<=meta[3];a++){
+    var flash=(a===state.focusAyah || (state.rangeEnd && a>=state.focusAyah && a<=state.rangeEnd));
+    html+='<article class="verse'+(flash?" flash":"")+'" id="v-'+s+'-'+a+'">'
+      +'<div class="verse-top"><button type="button" class="refbadge" data-jump="'+s+':'+a+'">'+s+':'+a+'</button>'
+      +'<span class="spacer"></span>'
+      +'<button type="button" class="iconbtn" data-copy="'+s+':'+a+'">'+t("copy")+'</button>'
+      +'<button type="button" class="iconbtn'+(isFav(s,a)?" faved":"")+'" data-fav="'+s+':'+a+'" aria-pressed="'+isFav(s,a)+'">'+(isFav(s,a)?"★":"☆")+'</button></div>'
+      +'<div class="cols c'+cols+'">';
+    for(var c=0;c<state.compare.length;c++){
+      var ed=edById(state.compare[c]);
+      var txt=verseText(ed.id,s,a);
+      var cls = ed.arabic ? "vtext rtl" : (ed.dir==="rtl" ? "vtext rtl-naskh" : "vtext");
+      var kw = (ed.id===state.searchEdition) ? state.keyword : "";
+      html+='<div class="col"><div class="edlabel">'+esc(ed.lang)+' · '+esc(ed.name)+(ed.version?' · v'+ed.version:'')+'</div>'
+        +'<div class="'+cls+'"'+(ed.dir==="rtl"?' dir="rtl"':'')+'>'+highlight(txt,kw)+'</div>';
+      var note=verseNote(ed.id,s,a);
+      if(note) html+='<details class="footnotes"><summary>'+t("footnote")+'</summary>'+esc(note)+'</details>';
+      html+='</div>';
+    }
+    html+='</div></article>';
+  }
+  $("reader").innerHTML=html;
+  $("surahSelect").value=String(s);
+  $("ayahInput").max=meta[3];
+  $("prevSurah").disabled=$("prevSurah2").disabled=(s<=1);
+  $("nextSurah").disabled=$("nextSurah2").disabled=(s>=114);
+}
+function scrollToVerse(s,a){
+  var el=document.getElementById("v-"+s+"-"+a);
+  if(el) el.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function addRecent(s,a){
+  var ref=s+":"+a, i=state.recent.indexOf(ref);
+  if(i>=0) state.recent.splice(i,1);
+  state.recent.unshift(ref);
+  if(state.recent.length>12) state.recent.length=12;
+  renderSide();
+}
+function renderSide(){
+  function chips(list,el,emptyEl){
+    el.innerHTML=list.map(function(r){ return '<button type="button" class="refchip" data-jump="'+r+'">'+r+'</button>'; }).join("");
+    emptyEl.style.display=list.length?"none":"";
+  }
+  chips(state.favorites,$("favList"),$("favEmpty"));
+  chips(state.recent,$("recentList"),$("recentEmpty"));
+}
+function renderEdChips(){
+  $("edChips").innerHTML=EDITIONS.map(function(ed){
+    var on=state.compare.indexOf(ed.id)>=0;
+    return '<button type="button" class="edchip" data-ed="'+ed.id+'" aria-pressed="'+on+'">'
+      +esc(ed.lang)+' <small>'+esc(ed.name.split("(")[0].trim())+'</small></button>';
+  }).join("");
+}
+function renderSources(){
+  var rows=EDITIONS.map(function(ed){
+    var src = ed.arabic
+      ? '<a href="https://quranenc.com" target="_blank" rel="noopener">QuranEnc.com</a>'
+      : '<a href="https://quranenc.com/en/browse/'+ed.key+'" target="_blank" rel="noopener">QuranEnc.com</a>';
+    return '<tr><td>'+esc(ed.lang)+'</td><td>'+esc(ed.name)+'</td><td>'+(ed.version?"v"+ed.version:"—")+'</td><td>'+src+'</td></tr>';
+  }).join("");
+  $("sources").innerHTML='<h2>'+t("sourcesTitle")+'</h2><p>'+t("sourcesNote")+'</p>'
+    +'<table><thead><tr><th>'+t("colLang")+'</th><th>'+t("colEdition")+'</th><th>'+t("colVersion")+'</th><th>'+t("colSource")+'</th></tr></thead>'
+    +'<tbody>'+rows+'</tbody></table>'
+    +'<p style="margin-top:10px"><a href="https://alquran.cloud/terms-and-conditions" target="_blank" rel="noopener">AlQuran Cloud</a> · '
+    +'<a href="https://quranenc.com" target="_blank" rel="noopener">QuranEnc.com</a></p>';
+}
+function renderLangChips(){
+  var langs=[],seen={};
+  EDITIONS.forEach(function(ed){ if(!seen[ed.lang]){ seen[ed.lang]=1; langs.push(ed.lang); } });
+  $("langChips").innerHTML='<span>'+t("included")+' '+langs.length+'</span>'+langs.map(function(l){ return '<span>'+esc(l)+'</span>'; }).join("");
+}
+function applyI18n(){
+  document.documentElement.lang={ko:"ko",en:"en",zhHans:"zh-Hans",zhHant:"zh-Hant",ja:"ja"}[state.ui];
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent=t(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.placeholder=t(el.getAttribute("data-i18n-ph")); });
+  document.title=t("title")+" · القرآن الكريم";
+  renderLangChips(); renderSources(); renderSide();
+}
+function buildSelectors(){
+  $("surahSelect").innerHTML=SURAH.map(function(m,i){
+    return '<option value="'+(i+1)+'">'+(i+1)+'. '+esc(m[1])+' — '+esc(m[2])+'</option>';
+  }).join("");
+  $("searchEdition").innerHTML=EDITIONS.map(function(ed){
+    return '<option value="'+ed.id+'">'+esc(ed.lang)+' · '+esc(ed.name.split("(")[0].trim())+'</option>';
+  }).join("");
+  $("searchEdition").value=state.searchEdition;
+}
+/* ---- navigation & search ---- */
+function ensureCompareLoaded(){
+  return Promise.all(state.compare.map(loadEdition));
+}
+function goTo(surah,ayah,rangeEnd,record){
+  surah=Math.max(1,Math.min(114,surah));
+  ayah=Math.max(1,Math.min(SURAH[surah-1][3],ayah||1));
+  state.surah=surah; state.focusAyah=ayah; state.rangeEnd=rangeEnd||null;
+  setStatus(t("loading"));
+  return ensureCompareLoaded().then(function(){
+    setStatus(""); renderReader();
+    if(record!==false) addRecent(surah,ayah);
+    scrollToVerse(surah,ayah);
+  }).catch(function(){ setStatus(t("loadFail"),true); });
+}
+function normalize(s){
+  return String(s).toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g,"")
+    .replace(/[إأآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+    .replace(/\s+/g," ").trim();
+}
+function parseRef(q){
+  var m=q.match(/^(\d{1,3})\s*[:：.]\s*(\d{1,3})(?:\s*[-~–]\s*(\d{1,3}))?$/);
+  if(m) return {surah:+m[1],ayah:+m[2],end:m[3]?+m[3]:null};
+  m=q.match(/^(?:수라|surah|sura|苏拉|蘇拉|スーラ)?\s*(\d{1,3})\s*(?:아야|ayah|aya|阿亚|阿亞|アーヤ)?\s*(\d{1,3})$/i);
+  if(m && /\d/.test(q) && q.replace(/\d/g,"").trim().length>0 && /수라|surah|sura|苏拉|蘇拉|スーラ|아야|ayah|aya|阿亚|阿亞|アーヤ/i.test(q))
+    return {surah:+m[1],ayah:+m[2],end:null};
+  m=q.match(/^(\d{1,3})$/);
+  if(m && +m[1]>=1 && +m[1]<=114) return {surah:+m[1],ayah:1,end:null};
+  /* surah name, optionally with ayah: "Al-Kahf", "Al-Kahf 10", "الكهف" */
+  var qn=normalize(q).replace(/[-']/g,"");
+  var namePart=qn, ayahPart=1;
+  var mm=qn.match(/^(.*?)\s+(\d{1,3})$/);
+  if(mm){ namePart=mm[1]; ayahPart=+mm[2]; }
+  for(var i=0;i<114;i++){
+    var trans=normalize(SURAH[i][1]).replace(/[-']/g,"");
+    var ar=normalize(SURAH[i][0]);
+    if(namePart===trans || namePart===ar || namePart===normalize(SURAH[i][2]))
+      return {surah:i+1,ayah:ayahPart,end:null};
+  }
+  return null;
+}
+function validRef(r){
+  return r && r.surah>=1 && r.surah<=114 && r.ayah>=1 && r.ayah<=SURAH[r.surah-1][3]
+    && (!r.end || (r.end>=r.ayah && r.end<=SURAH[r.surah-1][3]));
+}
+function renderResults(){
+  var box=$("results");
+  if(!state.results.length){ box.innerHTML=""; return; }
+  var ed=edById(state.searchEdition);
+  var shown=state.results.slice(0,state.resultsShown);
+  var html='<div class="result-head"><h2>'+t("results")+' · '+state.results.length+'</h2>'
+    +'<button type="button" class="btn ghost" id="clearResults">✕</button></div>';
+  html+=shown.map(function(r){
+    return '<button type="button" class="result-item" data-jump="'+r.s+':'+r.a+'">'
+      +'<span class="ref">'+r.s+':'+r.a+' · '+esc(SURAH[r.s-1][1])+'</span>'
+      +'<span class="txt'+(ed.dir==="rtl"?" rtl":"")+'"'+(ed.dir==="rtl"?' dir="rtl"':'')+'>'+highlight(r.text,state.keyword)+'</span></button>';
+  }).join("");
+  if(state.resultsShown<state.results.length)
+    html+='<button type="button" class="btn ghost" id="moreResults" style="margin-top:12px">'+t("showMore")
+      +' ('+state.resultsShown+' / '+state.results.length+')</button>';
+  box.innerHTML=html;
+  $("clearResults").addEventListener("click",function(){ state.results=[]; state.keyword=""; renderResults(); renderReader(); });
+  var more=$("moreResults");
+  if(more) more.addEventListener("click",function(){ state.resultsShown+=100; renderResults(); });
+}
+function doSearch(raw){
+  var q=(raw||"").trim();
+  if(!q) return;
+  var ref=parseRef(q);
+  if(ref){
+    if(!validRef(ref)){ setStatus(t("badRef"),true); return; }
+    state.keyword=""; state.results=[]; renderResults();
+    goTo(ref.surah,ref.ayah,ref.end);
+    return;
+  }
+  state.keyword=q;
+  setStatus(t("loading"));
+  loadEdition(state.searchEdition).then(function(data){
+    var nq=normalize(q), out=[];
+    for(var idx=0;idx<data.length;idx++){
+      if(normalize(data[idx]).indexOf(nq)>=0){
+        var s=1; while(s<114 && OFFSETS[s]<=idx) s++;
+        out.push({s:s,a:idx-OFFSETS[s-1]+1,text:data[idx]});
+      }
+    }
+    state.results=out; state.resultsShown=Math.min(100,out.length);
+    setStatus(out.length?"":t("noResults"), !out.length);
+    renderResults(); renderReader();
+    if(out.length) $("results").scrollIntoView({behavior:"smooth",block:"start"});
+  }).catch(function(){ setStatus(t("loadFail"),true); });
+}
+function copyVerse(s,a){
+  var lines=[s+":"+a+" · "+SURAH[s-1][1]];
+  state.compare.forEach(function(id){
+    var ed=edById(id);
+    lines.push("["+ed.lang+" · "+ed.name+"] "+verseText(id,s,a));
+  });
+  var text=lines.join("\n");
+  function done(){ toast(t("copied")); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+}
+
+/* ---- events ---- */
+$("searchForm").addEventListener("submit",function(e){ e.preventDefault(); doSearch($("q").value); });
+$("searchEdition").addEventListener("change",function(){ state.searchEdition=this.value; });
+document.querySelectorAll(".exchip").forEach(function(ch){
+  ch.addEventListener("click",function(){ $("q").value=ch.getAttribute("data-ex"); doSearch(ch.getAttribute("data-ex")); });
+});
+$("uiLang").addEventListener("change",function(){
+  state.ui=this.value; applyI18n(); renderReader(); renderResults();
+});
+$("surahSelect").addEventListener("change",function(){ state.keyword=""; goTo(+this.value,1,null,false); });
+$("goAyah").addEventListener("click",function(){ goTo(state.surah,+$("ayahInput").value||1); });
+$("ayahInput").addEventListener("keydown",function(e){ if(e.key==="Enter") goTo(state.surah,+$("ayahInput").value||1); });
+function stepSurah(d){ state.keyword=""; state.results=[]; renderResults(); goTo(state.surah+d,1,null,false); window.scrollTo({top:0,behavior:"smooth"}); }
+$("prevSurah").addEventListener("click",function(){ stepSurah(-1); });
+$("nextSurah").addEventListener("click",function(){ stepSurah(1); });
+$("prevSurah2").addEventListener("click",function(){ stepSurah(-1); });
+$("nextSurah2").addEventListener("click",function(){ stepSurah(1); });
+$("fontMinus").addEventListener("click",function(){ setFont(state.font-1); });
+$("fontPlus").addEventListener("click",function(){ setFont(state.font+1); });
+function setFont(px){
+  state.font=Math.max(14,Math.min(23,px));
+  document.documentElement.style.setProperty("--verse-size",state.font+"px");
+}
+$("edChips").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-ed]"); if(!btn) return;
+  var id=btn.getAttribute("data-ed"), i=state.compare.indexOf(id);
+  if(i>=0){ if(state.compare.length===1) return; state.compare.splice(i,1); renderEdChips(); renderReader(); }
+  else{
+    if(state.compare.length>=4){ toast(t("maxFour")); return; }
+    state.compare.push(id); renderEdChips();
+    setStatus(t("loading"));
+    loadEdition(id).then(function(){ setStatus(""); renderReader(); })
+      .catch(function(){ setStatus(t("loadFail"),true); });
+  }
+});
+document.addEventListener("click",function(e){
+  var j=e.target.closest("[data-jump]");
+  if(j){ var p=j.getAttribute("data-jump").split(":"); goTo(+p[0],+p[1]); return; }
+  var c=e.target.closest("[data-copy]");
+  if(c){ var p2=c.getAttribute("data-copy").split(":"); copyVerse(+p2[0],+p2[1]); return; }
+  var f=e.target.closest("[data-fav]");
+  if(f){
+    var ref=f.getAttribute("data-fav"), i=state.favorites.indexOf(ref);
+    if(i>=0) state.favorites.splice(i,1); else state.favorites.unshift(ref);
+    renderSide(); renderReader();
+  }
+});
+
+/* ---- init ---- */
+buildSelectors();
+applyI18n();
+renderEdChips();
+setStatus(t("loading"));
+ensureCompareLoaded().then(function(){
+  setStatus(""); renderReader();
+}).catch(function(){ setStatus(t("loadFail"),true); });
+</script>
+</body>
+</html>
