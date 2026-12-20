@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="google-adsense-account" content="ca-pub-1898595208920165" />
+<meta name="description" content="입사일·퇴사일·최근 3개월 임금·연간 상여금·연차수당을 입력하면 평균임금과 법정 퇴직금을 바로 계산해 드립니다." />
+<link rel="icon" href="data:," />
+<title>퇴직금 계산기 — 평균임금·재직일수 자동 계산</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1898595208920165" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#171c26; --sub:#5b6472; --line:#e3e8f2;
+    --blue:#346aff; --blue-dark:#1f4fd8; --blue-soft:#eaf0ff; --red:#e60023;
+    --green:#0a7d4f; --amber:#9a6200; --amber-soft:#fff4dd;
+    --ad-bg:#eef1f7; --ad-ink:#8a93a5; --input-bg:#ffffff;
+    --shadow:0 2px 14px rgba(23,38,80,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10131a; --card:#1a1f2a; --ink:#eef1f7; --sub:#a4adbd; --line:#2b3242;
+      --blue:#6f97ff; --blue-dark:#8fb0ff; --blue-soft:#1d2a4d; --red:#ff5c7a;
+      --green:#3ecf8e; --amber:#ffcf7d; --amber-soft:#3a2f14;
+      --ad-bg:#161b25; --ad-ink:#6d7688; --input-bg:#12161f;
+      --shadow:0 2px 14px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-weight:500; line-height:1.55; letter-spacing:-.01em;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+  h1{font-size:clamp(28px,6vw,40px);font-weight:900;letter-spacing:-.03em;margin:10px 0 6px;line-height:1.15}
+  h1 .accent{color:var(--blue)}
+  .lead{color:var(--sub);font-size:16px;margin:0 0 18px;font-weight:600}
+  h2{font-size:21px;font-weight:900;letter-spacing:-.02em;margin:0 0 12px}
+  h3{font-size:16px;font-weight:800;margin:18px 0 6px}
+  p{margin:0 0 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px;margin:16px 0}
+  @media (max-width:560px){ .card{padding:18px 16px} }
+
+  /* 광고 슬롯 */
+  .ad{margin:16px 0;border:1px dashed var(--line);border-radius:14px;background:var(--ad-bg);
+      min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:14px;text-align:center}
+  .ad .ad-label{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--ad-ink)}
+  .ad .ad-note{font-size:13px;color:var(--ad-ink);font-weight:600}
+  .ad ins{display:block;width:100%}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  @media (max-width:640px){ .grid3{grid-template-columns:1fr} }
+  @media (max-width:480px){ .grid2{grid-template-columns:1fr} }
+  label{display:block;font-size:14px;font-weight:800;margin-bottom:6px}
+  label .opt{color:var(--sub);font-weight:700;font-size:12px}
+  .hint{font-size:12.5px;color:var(--sub);font-weight:600;margin-top:5px;line-height:1.45}
+  input[type="date"],input[type="text"]{
+    width:100%;min-height:50px;padding:12px 14px;font:inherit;font-size:17px;font-weight:700;
+    color:var(--ink);background:var(--input-bg);border:1.5px solid var(--line);border-radius:12px;outline:none;
+  }
+  input:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .won{position:relative}
+  .won input{padding-right:38px;text-align:right;font-variant-numeric:tabular-nums}
+  .won::after{content:"원";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--sub);font-size:15px;pointer-events:none}
+  .field{margin-bottom:16px}
+  .field:last-child{margin-bottom:0}
+  .section-tag{display:inline-block;background:var(--blue-soft);color:var(--blue-dark);
+    font-size:12.5px;font-weight:900;border-radius:999px;padding:4px 12px;margin-bottom:14px}
+  .sumline{display:flex;justify-content:space-between;align-items:center;background:var(--blue-soft);
+    border-radius:12px;padding:12px 16px;margin-top:14px;font-weight:800}
+  .sumline b{font-size:18px;font-variant-numeric:tabular-nums}
+  .error{display:none;background:#fdeef1;color:#b3001f;border-radius:12px;padding:12px 16px;font-weight:700;margin-top:14px}
+  @media (prefers-color-scheme: dark){ .error{background:#3d1620;color:#ff9db1} }
+  .error.show{display:block}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  button{font:inherit;cursor:pointer;border-radius:12px;min-height:52px;padding:12px 22px;font-weight:900;font-size:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+  button.primary{background:var(--blue);border-color:var(--blue);color:#fff;flex:1;min-width:180px}
+  button.primary:active{background:var(--blue-dark)}
+  button:active{transform:translateY(1px)}
+
+  .result-hero{text-align:center;padding:8px 0 4px}
+  .result-hero .cap{font-size:14px;font-weight:800;color:var(--sub)}
+  .result-hero .amount{font-size:clamp(34px,8vw,52px);font-weight:900;letter-spacing:-.03em;color:var(--blue);line-height:1.15;font-variant-numeric:tabular-nums;word-break:keep-all}
+  .result-hero .amount small{font-size:.5em;font-weight:900}
+  .warn{display:none;background:var(--amber-soft);color:var(--amber);border-radius:12px;padding:12px 16px;font-weight:700;margin:14px 0}
+  .warn.show{display:block}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+  th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{font-weight:700;color:var(--sub);width:46%}
+  td{font-weight:800;text-align:right;font-variant-numeric:tabular-nums;word-break:keep-all}
+  tr.total th,tr.total td{border-bottom:none;color:var(--ink);font-size:16px}
+  tr.total td{color:var(--blue)}
+  .formula{background:var(--blue-soft);border-radius:12px;padding:14px 16px;font-weight:700;font-size:14.5px;margin-top:16px;line-height:1.7;word-break:keep-all}
+  ul{margin:6px 0 12px;padding-left:20px}
+  li{margin-bottom:6px}
+  details{border-bottom:1px solid var(--line);padding:4px 0}
+  details summary{cursor:pointer;font-weight:800;font-size:16px;padding:12px 2px;min-height:44px;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";float:right;color:var(--blue);font-weight:900}
+  details[open] summary::after{content:"−"}
+  details .a{color:var(--sub);font-weight:600;padding:0 2px 14px}
+  .coupang{border:1.5px solid var(--line);border-radius:18px;background:var(--card);padding:22px;margin:16px 0;text-align:center;box-shadow:var(--shadow)}
+  .coupang .cp-title{font-size:19px;font-weight:900;margin-bottom:4px}
+  .coupang .cp-sub{color:var(--sub);font-weight:600;font-size:14px;margin-bottom:12px}
+  .disclosure{font-size:13px;color:var(--sub);font-weight:600;border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+  .foot{color:var(--sub);font-size:13px;font-weight:600;text-align:center;margin-top:28px;line-height:1.7}
+  .example-note{background:var(--amber-soft);color:var(--amber);border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px;margin-bottom:16px}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <h1>퇴직금 <span class="accent">계산기</span></h1>
+  <p class="lead">입사일과 퇴사일, 최근 3개월 임금만 넣으면 평균임금부터 법정 퇴직금까지 바로 계산해 드려요.</p>
+
+  <div class="ad" aria-label="광고">
+    <span class="ad-label">광고</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1898595208920165" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+
+  <section class="card" aria-label="퇴직금 계산 입력">
+    <div class="example-note" id="exampleNote">예시 값이 입력되어 있어요. 본인 값으로 바꿔 주세요. 입력하면 결과가 바로 다시 계산돼요.</div>
+
+    <span class="section-tag">1 · 재직 기간</span>
+    <div class="grid2">
+      <div class="field">
+        <label for="startDate">입사일</label>
+        <input type="date" id="startDate" value="2021-03-02" />
+        <div class="hint">근로계약상 입사한 날이에요.</div>
+      </div>
+      <div class="field">
+        <label for="endDate">퇴사일</label>
+        <input type="date" id="endDate" value="2026-12-21" />
+        <div class="hint">마지막 근무일의 <b>다음 날</b>(근로관계가 끝나는 날)이에요. 예: 12월 31일이 마지막 근무일이면 퇴사일은 1월 1일이에요.</div>
+      </div>
+    </div>
+    <div class="sumline"><span>재직일수</span><b id="workDaysOut">—</b></div>
+
+    <div style="height:22px"></div>
+    <span class="section-tag">2 · 최근 3개월 임금 (세전)</span>
+    <p class="hint" style="margin:0 0 12px">퇴직일 이전 3개월 동안 받은 기본급·수당 등 임금 전액(세금 떼기 전)을 달별로 넣어 주세요. 식대·교통비처럼 정기적으로 받는 수당도 포함하고, 실비 변상 성격의 돈은 빼 주세요.</p>
+    <div class="grid3">
+      <div class="field">
+        <label for="wage1">퇴직 전 1개월</label>
+        <div class="won"><input type="text" id="wage1" inputmode="numeric" value="3,200,000" autocomplete="off" /></div>
+      </div>
+      <div class="field">
+        <label for="wage2">퇴직 전 2개월</label>
+        <div class="won"><input type="text" id="wage2" inputmode="numeric" value="3,200,000" autocomplete="off" /></div>
+      </div>
+      <div class="field">
+        <label for="wage3">퇴직 전 3개월</label>
+        <div class="won"><input type="text" id="wage3" inputmode="numeric" value="3,100,000" autocomplete="off" /></div>
+      </div>
+    </div>
+    <div class="sumline"><span>3개월 임금 합계</span><b id="wageSumOut">—</b></div>
+
+    <div style="height:22px"></div>
+    <span class="section-tag">3 · 상여금 · 연차수당</span>
+    <div class="grid2">
+      <div class="field">
+        <label for="bonus">연간 상여금 <span class="opt">(최근 1년 지급액)</span></label>
+        <div class="won"><input type="text" id="bonus" inputmode="numeric" value="6,000,000" autocomplete="off" /></div>
+        <div class="hint">정기 상여금만 넣어 주세요. 3/12만큼 평균임금에 더해져요.</div>
+      </div>
+      <div class="field">
+        <label for="annualLeave">연차수당 <span class="opt">(최근 1년 지급액)</span></label>
+        <div class="won"><input type="text" id="annualLeave" inputmode="numeric" value="1,200,000" autocomplete="off" /></div>
+        <div class="hint">미사용 연차수당이에요. 마찬가지로 3/12만큼 더해져요.</div>
+      </div>
+    </div>
+
+    <div style="height:6px"></div>
+    <div class="field">
+      <label for="ordinary">1일 통상임금 <span class="opt">(선택 · 알 때만)</span></label>
+      <div class="won"><input type="text" id="ordinary" inputmode="numeric" placeholder="모르면 비워 두세요" autocomplete="off" /></div>
+      <div class="hint">평균임금이 통상임금보다 적으면 법에 따라 통상임금으로 계산해요(근로기준법 제2조).</div>
+    </div>
+
+    <div class="error" id="errorBox" role="alert"></div>
+
+    <div class="btnrow">
+      <button type="button" class="primary" id="calcBtn">퇴직금 계산하기</button>
+      <button type="button" id="resetBtn">초기화</button>
+    </div>
+  </section>
+
+  <div class="ad" aria-label="광고">
+    <span class="ad-label">광고</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1898595208920165" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+
+  <section class="card" id="resultCard" aria-label="계산 결과">
+    <h2>계산 결과</h2>
+    <div class="result-hero">
+      <div class="cap">예상 퇴직금 (세전)</div>
+      <div class="amount" id="severanceOut">—</div>
+    </div>
+    <div class="warn" id="warnBox"></div>
+    <table aria-label="계산 내역">
+      <tbody>
+        <tr><th>재직 기간</th><td id="rPeriod">—</td></tr>
+        <tr><th>재직일수</th><td id="rDays">—</td></tr>
+        <tr><th>평균임금 산정기간</th><td id="rAvgPeriod">—</td></tr>
+        <tr><th>산정기간 총일수</th><td id="rAvgDays">—</td></tr>
+        <tr><th>최근 3개월 임금 합계</th><td id="rWage">—</td></tr>
+        <tr><th>상여금 가산액 (연간 × 3/12)</th><td id="rBonus">—</td></tr>
+        <tr><th>연차수당 가산액 (연간 × 3/12)</th><td id="rLeave">—</td></tr>
+        <tr><th>평균임금 산정 임금총액</th><td id="rTotalWage">—</td></tr>
+        <tr><th>1일 평균임금</th><td id="rAvgWage">—</td></tr>
+        <tr id="rOrdinaryRow" style="display:none"><th>적용 임금 (통상임금 비교)</th><td id="rOrdinary">—</td></tr>
+        <tr class="total"><th>퇴직금</th><td id="rSeverance">—</td></tr>
+      </tbody>
+    </table>
+    <div class="formula" id="formulaOut">값을 입력하면 계산식이 여기에 표시돼요.</div>
+    <div class="btnrow">
+      <button type="button" id="copyBtn">결과 복사하기</button>
+    </div>
+    <p class="hint" id="copyMsg" aria-live="polite"></p>
+  </section>
+
+  <div class="ad" aria-label="광고">
+    <span class="ad-label">광고</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1898595208920165" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+
+  <section class="card" aria-label="계산 방법">
+    <h2>퇴직금은 이렇게 계산해요</h2>
+    <p><b>퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)</b></p>
+    <ul>
+      <li><b>1일 평균임금</b>은 퇴직일 이전 3개월간 받은 임금 총액을 그 기간의 총일수로 나눈 값이에요(근로기준법 제2조).</li>
+      <li>연간 상여금과 연차수당은 전액이 아니라 <b>3/12만큼</b>만 3개월 임금에 더해요.</li>
+      <li>계속근로기간이 <b>1년 이상</b>이고 4주 평균 주 <b>15시간 이상</b> 일한 근로자에게 퇴직금이 발생해요(근로자퇴직급여 보장법 제4조).</li>
+      <li>평균임금이 1일 통상임금보다 적으면 통상임금을 평균임금으로 봐요.</li>
+      <li>퇴직금은 퇴직한 날부터 <b>14일 이내</b>에 지급하는 것이 원칙이에요. 당사자가 합의하면 기한을 연장할 수 있어요.</li>
+    </ul>
+    <h3>평균임금에 넣는 것 · 빼는 것</h3>
+    <ul>
+      <li>넣는 것: 기본급, 정기 수당(직책·자격·근속수당 등), 정기 상여금, 미사용 연차수당, 식대·교통비처럼 정기·일률적으로 지급되는 금품</li>
+      <li>빼는 것: 출장비·유류비 같은 실비 변상, 경조사비·위로금처럼 일시적으로 주는 돈, 퇴직금 자체</li>
+      <li>육아휴직·산전후휴가·업무상 재해 요양 기간처럼 법으로 정해진 기간은 평균임금 산정에서 제외돼요. 해당하면 회사나 고용노동부(1350)에 확인해 주세요.</li>
+    </ul>
+    <p class="hint">이 계산 결과는 세전 예상액이에요. 실제 지급액에서는 퇴직소득세가 빠지고, 회사 규정·단체협약으로 법정 기준보다 많이 주는 곳도 있어요. 퇴직연금(DC형)에 가입했다면 회사가 매년 적립한 금액과 운용 수익으로 지급돼서 이 계산과 다를 수 있어요.</p>
+  </section>
+
+  <div class="ad" aria-label="광고">
+    <span class="ad-label">광고</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1898595208920165" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+
+  <section class="coupang" aria-label="쿠팡 파트너스">
+    <div class="cp-title">쿠팡 파트너스</div>
+    <p class="cp-sub">퇴직 후 새 출발 준비물, 쿠팡에서 한 번에 챙겨 보세요.</p>
+    <p><a href="https://www.coupang.com" target="_blank" rel="sponsored noopener" style="display:inline-block;background:var(--blue);color:#fff;font-weight:900;font-size:16px;text-decoration:none;border-radius:12px;padding:14px 28px;min-height:52px">쿠팡에서 보기</a></p>
+    <div class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+  </section>
+
+  <section class="card" aria-label="자주 묻는 질문">
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>1년을 조금 못 채우고 퇴사하면 퇴직금이 없나요?</summary>
+      <div class="a">계속근로기간이 1년 미만이면 법정 퇴직금은 발생하지 않아요. 다만 회사 규정이나 근로계약에서 따로 정했다면 그 기준을 따라요. 계약직을 반복 갱신해 실제로 1년 이상 계속 일했다면 기간을 합산해 판단할 수 있어요.</div>
+    </details>
+    <details>
+      <summary>퇴사일은 마지막 근무일인가요?</summary>
+      <div class="a">이 계산기에서는 근로관계가 끝나는 날, 즉 마지막 근무일의 다음 날을 퇴사일로 넣어요. 예를 들어 12월 31일까지 일하고 그만두면 퇴사일은 다음 해 1월 1일이에요. 그래야 재직일수와 평균임금 산정기간이 정확히 맞아요.</div>
+    </details>
+    <details>
+      <summary>상여금을 최근 3개월 안에 받았으면 어떻게 넣나요?</summary>
+      <div class="a">최근 3개월 임금에는 상여금을 빼고 넣고, 연간 상여금 칸에 최근 1년간 받은 정기 상여금 총액을 넣어 주세요. 계산기가 3/12만큼만 골라 평균임금에 반영해요. 3개월 임금에 이미 상여금이 들어갔다면 그만큼 빼고 입력해야 중복 계산이 안 돼요.</div>
+    </details>
+    <details>
+      <summary>세금은 얼마나 빠지나요?</summary>
+      <div class="a">퇴직금에는 퇴직소득세가 붙어요. 근속연수와 금액에 따라 공제가 달라져서 이 계산기 결과(세전)와 실제 수령액이 다를 수 있어요. IRP 계좌로 받으면 세금을 미루거나 줄이는 방법도 있으니, 금액이 크면 세무 상담을 받아 보세요.</div>
+    </details>
+    <details>
+      <summary>회사가 퇴직금을 안 주면 어떻게 하나요?</summary>
+      <div class="a">퇴직 후 14일이 지나도 지급되지 않으면 고용노동부 민원마당이나 관할 노동청에 임금체불 진정을 넣을 수 있어요. 상담 전화는 국번 없이 1350이에요. 근로계약서와 급여명세서를 챙겨 두면 도움이 돼요.</div>
+    </details>
+  </section>
+
+  <div class="ad" aria-label="광고">
+    <span class="ad-label">광고</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1898595208920165" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+
+  <p class="foot">근로기준법·근로자퇴직급여 보장법의 법정 산식으로 계산해요.<br />실제 지급액은 회사 규정과 세금에 따라 달라질 수 있어요.</p>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var moneyIds = ["wage1","wage2","wage3","bonus","annualLeave","ordinary"];
+  var lastResultText = "";
+
+  function parseMoney(v){
+    var n = String(v).replace(/[^0-9]/g,"");
+    return n === "" ? 0 : parseInt(n,10);
+  }
+  function fmt(n){ return Math.round(n).toLocaleString("ko-KR"); }
+  function fmtWon(n){ return fmt(n) + "원"; }
+
+  moneyIds.forEach(function(id){
+    var el = $(id);
+    el.addEventListener("input", function(){
+      var raw = el.value.replace(/[^0-9]/g,"");
+      el.value = raw === "" ? "" : parseInt(raw,10).toLocaleString("ko-KR");
+      calculate();
+    });
+  });
+  ["startDate","endDate"].forEach(function(id){
+    $(id).addEventListener("input", calculate);
+    $(id).addEventListener("change", calculate);
+  });
+
+  function parseDate(v){
+    if(!v) return null;
+    var p = v.split("-");
+    if(p.length !== 3) return null;
+    var d = new Date(Date.UTC(+p[0], +p[1]-1, +p[2]));
+    if(isNaN(d.getTime())) return null;
+    return d;
+  }
+  function fmtDate(d){
+    return d.getUTCFullYear() + "년 " + (d.getUTCMonth()+1) + "월 " + d.getUTCDate() + "일";
+  }
+  // 퇴사일에서 3개월 역산 (월말 보정)
+  function minus3Months(d){
+    var y = d.getUTCFullYear(), m = d.getUTCMonth() - 3, day = d.getUTCDate();
+    while(m < 0){ m += 12; y -= 1; }
+    var lastDay = new Date(Date.UTC(y, m+1, 0)).getUTCDate();
+    return new Date(Date.UTC(y, m, Math.min(day, lastDay)));
+  }
+  var DAY = 86400000;
+
+  function showError(msg){
+    var box = $("errorBox");
+    if(msg){ box.textContent = msg; box.classList.add("show"); }
+    else { box.textContent = ""; box.classList.remove("show"); }
+  }
+
+  function calculate(){
+    var start = parseDate($("startDate").value);
+    var end = parseDate($("endDate").value);
+    var wage = parseMoney($("wage1").value) + parseMoney($("wage2").value) + parseMoney($("wage3").value);
+    var bonusAdd = parseMoney($("bonus").value) * 3 / 12;
+    var leaveAdd = parseMoney($("annualLeave").value) * 3 / 12;
+    var ordinary = parseMoney($("ordinary").value);
+
+    $("wageSumOut").textContent = fmtWon(wage);
+
+    if(!start || !end){
+      showError("입사일과 퇴사일을 모두 입력해 주세요.");
+      $("workDaysOut").textContent = "—";
+      return;
+    }
+    var workDays = Math.round((end - start) / DAY);
+    if(workDays <= 0){
+      showError("퇴사일은 입사일보다 뒤여야 해요. 날짜를 확인해 주세요.");
+      $("workDaysOut").textContent = "—";
+      return;
+    }
+    showError("");
+    var years = end.getUTCFullYear() - start.getUTCFullYear();
+    var anniversary = new Date(Date.UTC(start.getUTCFullYear() + years, start.getUTCMonth(), start.getUTCDate()));
+    if(anniversary > end){
+      years -= 1;
+      anniversary = new Date(Date.UTC(start.getUTCFullYear() + years, start.getUTCMonth(), start.getUTCDate()));
+    }
+    var remDays = Math.round((end - anniversary) / DAY);
+    var periodText = years > 0
+      ? years + "년" + (remDays > 0 ? " " + remDays + "일" : "")
+      : workDays + "일";
+    $("workDaysOut").textContent = fmt(workDays) + "일 (" + periodText + ")";
+
+    var avgStart = minus3Months(end);
+    var avgEnd = new Date(end.getTime() - DAY);
+    var avgDays = Math.round((end - avgStart) / DAY);
+    var totalWage = wage + bonusAdd + leaveAdd;
+    var avgWage = avgDays > 0 ? totalWage / avgDays : 0;
+
+    var applied = avgWage, appliedNote = "";
+    if(ordinary > 0){
+      if(ordinary > avgWage){ applied = ordinary; appliedNote = "평균임금보다 커서 통상임금 적용"; }
+      else { appliedNote = "평균임금이 더 커서 평균임금 적용"; }
+      $("rOrdinaryRow").style.display = "";
+      $("rOrdinary").textContent = fmtWon(applied) + " (" + appliedNote + ")";
+    } else {
+      $("rOrdinaryRow").style.display = "none";
+    }
+
+    var eligible = workDays >= 365;
+    var severance = eligible ? applied * 30 * workDays / 365 : 0;
+
+    var warn = $("warnBox");
+    if(!eligible){
+      warn.textContent = "계속근로기간이 1년 미만(" + fmt(workDays) + "일)이라 법정 퇴직금이 발생하지 않아요. 회사 규정에 따로 정한 내용이 있으면 그 기준을 확인해 주세요.";
+      warn.classList.add("show");
+    } else if(wage === 0){
+      warn.textContent = "최근 3개월 임금이 비어 있어요. 급여명세서의 세전 금액을 넣어 주세요.";
+      warn.classList.add("show");
+    } else {
+      warn.textContent = "";
+      warn.classList.remove("show");
+    }
+
+    $("severanceOut").innerHTML = fmt(severance) + "<small>원</small>";
+    $("rPeriod").textContent = fmtDate(start) + " ~ " + fmtDate(end) + " (" + periodText + ")";
+    $("rDays").textContent = fmt(workDays) + "일";
+    $("rAvgPeriod").textContent = fmtDate(avgStart) + " ~ " + fmtDate(avgEnd);
+    $("rAvgDays").textContent = fmt(avgDays) + "일";
+    $("rWage").textContent = fmtWon(wage);
+    $("rBonus").textContent = fmtWon(bonusAdd);
+    $("rLeave").textContent = fmtWon(leaveAdd);
+    $("rTotalWage").textContent = fmtWon(totalWage);
+    $("rAvgWage").textContent = fmtWon(avgWage);
+    $("rSeverance").textContent = fmtWon(severance);
+    $("formulaOut").textContent = eligible
+      ? "계산식: 1일 평균임금 " + fmtWon(applied) + " × 30일 × (" + fmt(workDays) + "일 ÷ 365) = " + fmtWon(severance) + " (평균임금은 원 단위 반올림 표시이며, 계산은 반올림 전 값으로 해요.)"
+      : "재직일수가 365일 미만이라 법정 퇴직금은 0원이에요. 1일 평균임금은 " + fmtWon(avgWage) + "으로 계산됐어요.";
+
+    lastResultText =
+      "[퇴직금 계산 결과]\n" +
+      "재직 기간: " + fmtDate(start) + " ~ " + fmtDate(end) + " (" + fmt(workDays) + "일)\n" +
+      "최근 3개월 임금 합계: " + fmtWon(wage) + "\n" +
+      "상여금 가산액(3/12): " + fmtWon(bonusAdd) + "\n" +
+      "연차수당 가산액(3/12): " + fmtWon(leaveAdd) + "\n" +
+      "1일 평균임금: " + fmtWon(avgWage) + "\n" +
+      "예상 퇴직금(세전): " + fmtWon(severance);
+  }
+
+  $("calcBtn").addEventListener("click", function(){
+    calculate();
+    $("resultCard").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  $("resetBtn").addEventListener("click", function(){
+    ["startDate","endDate"].forEach(function(id){ $(id).value = ""; });
+    moneyIds.forEach(function(id){ $(id).value = ""; });
+    $("exampleNote").style.display = "none";
+    calculate();
+  });
+  $("copyBtn").addEventListener("click", function(){
+    var msg = $("copyMsg");
+    function done(){ msg.textContent = "결과를 복사했어요. 메모장이나 메신저에 붙여넣어 보세요."; }
+    function fail(){ msg.textContent = "복사가 안 됐어요. 결과 화면을 직접 선택해 복사해 주세요."; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastResultText).then(done, fail);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = lastResultText;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? done() : fail(); }
+      catch(e){ fail(); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  calculate();
+
+  // 애드센스 광고 단위 초기화
+  try {
+    var units = document.querySelectorAll(".adsbygoogle");
+    for(var i = 0; i < units.length; i++){
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    }
+  } catch(e){}
+})();
+</script>
+</body>
+</html>

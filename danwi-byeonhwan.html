@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="길이·무게·넓이·부피·온도·속도·데이터·시간·압력·에너지 단위를 정확하게 환산하는 무료 단위 변환기입니다. 평·근·돈·되 같은 한국 단위도 지원합니다.">
+<meta name="google-adsense-account" content="ca-pub-1898595208920165">
+<link rel="icon" href="data:,">
+<title>단위 변환기 — 길이·무게·온도·평수·데이터 환산</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1898595208920165" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#171c2b; --muted:#5b6478; --line:#e3e8f2;
+    --blue:#346aff; --blue-dark:#1f4fd6; --blue-soft:#eaf0ff; --red:#e60023;
+    --ad-bg:#f8f9fc; --chip:#eef1f8; --shadow:0 10px 30px rgba(23,28,43,.08);
+    --result:#0b3bb8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0f1220; --card:#191d2e; --ink:#f2f4fb; --muted:#a7aec4; --line:#2a3049;
+      --blue-soft:#1d2a52; --ad-bg:#151929; --chip:#232842; --shadow:none; --result:#9db9ff; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-weight:600;letter-spacing:-.02em;line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  button,select,input{min-height:44px;font:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px 56px}
+  /* header */
+  header{padding:34px 0 8px;text-align:center}
+  .logo-dots{display:flex;gap:5px;justify-content:center;margin-bottom:12px}
+  .logo-dots i{width:11px;height:11px;border-radius:50%;display:block}
+  h1{font-size:clamp(38px,7vw,58px);font-weight:900;letter-spacing:-.045em;margin:0;line-height:1.1}
+  h1 .blue{color:var(--blue)}
+  .sub{color:var(--muted);font-weight:700;font-size:clamp(15px,2.6vw,18px);margin:10px 0 0}
+  /* ads */
+  .ad{margin:22px auto;max-width:970px;background:var(--ad-bg);border:1px dashed var(--line);
+    border-radius:14px;padding:10px 12px 14px;text-align:center;overflow:hidden}
+  .ad .ad-label{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--muted);margin-bottom:8px}
+  .ad ins{display:block;min-height:90px}
+  .ad-tall ins{min-height:250px}
+  /* converter */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:22px}
+  .cats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:20px}
+  .cat{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;
+    padding:10px 4px;font-weight:900;font-size:16px;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .cat small{font-size:11px;font-weight:800;color:var(--muted)}
+  .cat[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .cat[aria-pressed="true"] small{color:#dbe6ff}
+  .conv{display:grid;grid-template-columns:1fr 56px 1fr;gap:12px;align-items:stretch}
+  .field label{display:block;font-size:13px;font-weight:900;color:var(--muted);margin:0 0 6px 2px}
+  .field input{width:100%;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);
+    font-size:clamp(24px,4.5vw,34px);font-weight:900;padding:12px 14px;letter-spacing:-.03em}
+  .field input:focus{outline:none;border-color:var(--blue)}
+  .field select{width:100%;margin-top:8px;border:2px solid var(--line);border-radius:14px;background:var(--chip);
+    color:var(--ink);font-weight:900;font-size:16px;padding:10px 12px}
+  .field.result input{color:var(--result);background:var(--blue-soft);border-color:transparent}
+  .swap{align-self:center;width:56px;height:56px;border-radius:50%;border:none;background:var(--blue);color:#fff;
+    font-size:24px;font-weight:900;display:grid;place-items:center;box-shadow:0 8px 20px rgba(52,106,255,.35)}
+  .swap:active{transform:scale(.94)}
+  .formula{margin:18px 0 0;text-align:center;font-size:clamp(16px,3vw,20px);font-weight:900;background:var(--blue-soft);
+    color:var(--result);border-radius:14px;padding:14px 12px;word-break:break-all}
+  .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+  .tools .spacer{flex:1}
+  .btn{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+    padding:9px 16px;font-weight:900;font-size:15px}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn:active{transform:scale(.97)}
+  .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .quick span{align-self:center;font-size:13px;font-weight:900;color:var(--muted)}
+  .chip{border:none;background:var(--chip);color:var(--ink);border-radius:999px;padding:9px 15px;font-weight:900;font-size:15px;min-height:40px}
+  .dec{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:900;color:var(--muted)}
+  .dec select{min-height:40px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:900;padding:6px 8px}
+  .note{color:var(--muted);font-size:14px;font-weight:700;margin:14px 2px 0}
+  /* sections */
+  section{margin-top:34px}
+  h2{font-size:clamp(24px,4.5vw,32px);font-weight:900;letter-spacing:-.04em;margin:0 0 6px}
+  .sec-sub{color:var(--muted);font-weight:700;margin:0 0 16px}
+  .all-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+  .unit-row{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;
+    padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-height:76px}
+  .unit-row .u-name{font-size:14px;font-weight:900;color:var(--muted)}
+  .unit-row .u-val{font-size:21px;font-weight:900;letter-spacing:-.03em;word-break:break-all}
+  .unit-row .u-val em{font-style:normal;color:var(--blue);font-size:16px}
+  .unit-row.is-target{border:2px solid var(--blue);background:var(--blue-soft)}
+  .presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+  .preset{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:16px}
+  .preset b{display:block;font-size:18px;font-weight:900}
+  .preset span{color:var(--muted);font-weight:700;font-size:14px}
+  .preset:hover,.unit-row:hover{border-color:var(--blue)}
+  .basis{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+  .basis ul{margin:0;padding-left:20px}
+  .basis li{margin:8px 0;font-weight:700}
+  .basis li b{font-weight:900}
+  .history{display:none}
+  .history.show{display:block}
+  .hist-list{display:flex;flex-direction:column;gap:8px}
+  .hist-item{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 16px;font-weight:800}
+  /* coupang */
+  .coupang{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:24px;text-align:center}
+  .coupang .cp-title{font-size:22px;font-weight:900;margin:0 0 4px}
+  .coupang .cp-title .c1{color:#7a4a21}.coupang .cp-title .c2{color:#e60023}.coupang .cp-title .c3{color:#f2790f}
+  .coupang .cp-title .c4{color:#7ab648}.coupang .cp-title .c5{color:#346aff}
+  .coupang p{color:var(--muted);font-weight:700;margin:6px 0}
+  .disclosure{font-size:13px;color:var(--muted);font-weight:700;border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+  footer{margin-top:40px;text-align:center;color:var(--muted);font-size:13px;font-weight:700}
+  .toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,80px);background:var(--ink);color:var(--bg);font-weight:900;padding:13px 22px;
+    border-radius:999px;transition:transform .25s;z-index:50;max-width:90vw;text-align:center}
+  .toast.show{transform:translate(-50%,0)}
+  @media (max-width:640px){
+    .cats{grid-template-columns:repeat(5,1fr);gap:6px}
+    .cat{font-size:14px;padding:9px 2px}
+    .conv{grid-template-columns:1fr;gap:8px}
+    .swap{margin:0 auto;width:52px;height:52px;transform:rotate(90deg)}
+    .swap:active{transform:rotate(90deg) scale(.94)}
+    .card{padding:16px}
+    .all-grid,.presets{grid-template-columns:1fr 1fr}
+    .unit-row .u-val{font-size:17px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo-dots" aria-hidden="true">
+      <i style="background:#7a4a21"></i><i style="background:#e60023"></i><i style="background:#f2790f"></i><i style="background:#7ab648"></i><i style="background:#346aff"></i>
+    </div>
+    <h1>단위 <span class="blue">변환기</span></h1>
+    <p class="sub">길이 · 무게 · 넓이 · 부피 · 온도 · 속도 · 데이터까지, 숫자만 넣으면 바로 환산돼요</p>
+  </header>
+
+  <div class="ad"><span class="ad-label">광고</span>
+    <ins class="adsbygoogle" data-ad-client="ca-pub-1898595208920165" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+
+  <main class="card" aria-label="단위 변환기">
+    <div class="cats" id="cats" role="group" aria-label="단위 종류"></div>
+
+    <div class="conv">
+      <div class="field">
+        <label for="valA">변환할 값</label>
+        <input id="valA" type="text" inputmode="decimal" value="1" autocomplete="off" aria-label="변환할 값">
+        <select id="unitA" aria-label="변환할 단위"></select>
+      </div>
+      <button class="swap" id="swapBtn" type="button" aria-label="단위 서로 바꾸기">⇄</button>
+      <div class="field result">
+        <label for="valB">변환 결과 (직접 입력도 돼요)</label>
+        <input id="valB" type="text" inputmode="decimal" value="" autocomplete="off" aria-label="변환 결과">
+        <select id="unitB" aria-label="결과 단위"></select>
+      </div>
+    </div>
+
+    <p class="formula" id="formula" aria-live="polite"></p>
+    <p class="note" id="catNote"></p>
+
+    <div class="quick" id="quick">
+      <span>빠른 입력</span>
+    </div>
+
+    <div class="tools">
+      <button class="btn primary" id="copyBtn" type="button">결과 복사하기</button>
+      <button class="btn" id="clearBtn" type="button">지우기</button>
+      <div class="spacer"></div>
+      <label class="dec">소수점
+        <select id="decSel" aria-label="소수점 자리수">
+          <option value="auto" selected>자동</option>
+          <option value="0">0자리</option>
+          <option value="2">2자리</option>
+          <option value="4">4자리</option>
+          <option value="6">6자리</option>
+          <option value="10">10자리</option>
+        </select>
+      </label>
+    </div>
+  </main>
+
+  <div class="ad ad-tall"><span class="ad-label">광고</span>
+    <ins class="adsbygoogle" data-ad-client="ca-pub-1898595208920165" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+
+  <section aria-label="모든 단위 결과">
+    <h2 id="allTitle">모든 단위로 한 번에</h2>
+    <p class="sec-sub" id="allSub">입력한 값을 이 종류의 모든 단위로 바꿔 보여줘요. 카드를 누르면 결과 단위로 지정돼요.</p>
+    <div class="all-grid" id="allGrid"></div>
+  </section>
+
+  <div class="ad"><span class="ad-label">광고</span>
+    <ins class="adsbygoogle" data-ad-client="ca-pub-1898595208920165" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+
+  <section class="history" id="historySec" aria-label="최근 변환">
+    <h2>최근 변환</h2>
+    <p class="sec-sub">복사한 변환이 여기에 쌓여요.</p>
+    <div class="hist-list" id="histList"></div>
+  </section>
+
+  <section aria-label="자주 찾는 환산">
+    <h2>자주 찾는 환산</h2>
+    <p class="sec-sub">눌러 보세요. 변환기에 바로 채워져요.</p>
+    <div class="presets" id="presets"></div>
+  </section>
+
+  <div class="ad ad-tall"><span class="ad-label">광고</span>
+    <ins class="adsbygoogle" data-ad-client="ca-pub-1898595208920165" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+
+  <section aria-label="환산 기준">
+    <h2>환산 기준, 정확히 적어둘게요</h2>
+    <p class="sec-sub">국제 표준 정의와 한국에서 통용되는 기준을 그대로 썼어요.</p>
+    <div class="basis">
+      <ul>
+        <li><b>길이</b> — 1인치 = 2.54cm, 1피트 = 30.48cm, 1마일 = 1.609344km, 1해리 = 1.852km (국제 정의 그대로)</li>
+        <li><b>무게</b> — 1파운드 = 453.59237g, 1온스 = 28.349523125g. 한국 단위는 1돈 = 3.75g, 1냥 = 37.5g, 1근 = 600g(고기 기준), 1관 = 3.75kg</li>
+        <li><b>넓이</b> — 1평 = 400/121㎡ ≈ 3.3058㎡, 1에이커 = 4,046.8564224㎡, 1헥타르 = 10,000㎡</li>
+        <li><b>부피</b> — 미국 갤런 3.785411784L, 영국 갤런 4.54609L로 구분했어요. 1되 = 1.8L, 1말 = 18L, 1홉 = 180mL</li>
+        <li><b>온도</b> — ℉ = ℃ × 9/5 + 32, K = ℃ + 273.15</li>
+        <li><b>속도</b> — 1노트 = 1.852km/h. 마하는 해수면·15℃ 기준 약 1,225km/h로, 기온·고도에 따라 달라져요</li>
+        <li><b>데이터</b> — KB·MB·GB는 1,000배(제조사 표기), KiB·MiB·GiB는 1,024배(운영체제 표기)로 나눠서 보여줘요</li>
+        <li><b>시간</b> — 1년 = 365.25일(율리우스년), 1개월은 그 12분의 1인 평균값이에요</li>
+        <li><b>압력·에너지</b> — 1기압 = 101,325Pa, 1칼로리 = 4.184J, 1kWh = 3,600,000J</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="ad"><span class="ad-label">광고</span>
+    <ins class="adsbygoogle" data-ad-client="ca-pub-1898595208920165" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+
+  <section aria-label="쿠팡 파트너스">
+    <div class="coupang">
+      <p class="cp-title"><span class="c1">쿠</span><span class="c2">팡</span> <span class="c3">파</span><span class="c4">트</span><span class="c5">너스</span></p>
+      <p>저울 · 줄자 · 계량컵처럼 단위를 재는 생활용품, 쿠팡에서 찾아보세요.</p>
+      <p id="cpSlot">추천 상품 링크가 이 자리에 표시됩니다.</p>
+      <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+  </section>
+
+  <div class="ad ad-tall"><span class="ad-label">광고</span>
+    <ins class="adsbygoogle" data-ad-client="ca-pub-1898595208920165" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+
+  <footer>
+    단위 변환기 · 국제 표준 정의 기준 환산 · 마하와 개월·년은 조건에 따라 달라지는 평균값이에요
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  /* factor = 이 단위 1개가 기준 단위 몇 개인지 */
+  var CATS = [
+    {id:"length", name:"길이", sub:"cm·인치", note:"1인치 = 2.54cm, 1피트 = 30.48cm가 국제 정의예요. 자·치는 한국 전통 단위(1자 ≈ 30.3cm)예요.",
+     units:[
+      ["mm","밀리미터",0.001],["cm","센티미터",0.01],["m","미터",1],["km","킬로미터",1000],
+      ["in","인치",0.0254],["ft","피트",0.3048],["yd","야드",0.9144],["mi","마일",1609.344],
+      ["nmi","해리",1852],["자","자 (척)",10/33],["치","치 (촌)",1/33],["간","간",60/33]
+     ], defA:"cm", defB:"in"},
+    {id:"weight", name:"무게", sub:"kg·근", note:"1근은 고기 기준 600g이에요. 채소·과일은 375g으로 치는 경우도 있으니 살 때 확인하세요.",
+     units:[
+      ["mg","밀리그램",0.001],["g","그램",1],["kg","킬로그램",1000],["t","톤",1000000],
+      ["oz","온스",28.349523125],["lb","파운드",453.59237],["ct","캐럿",0.2],
+      ["돈","돈",3.75],["냥","냥",37.5],["근","근",600],["관","관",3750]
+     ], defA:"kg", defB:"lb"},
+    {id:"area", name:"넓이", sub:"평·㎡", note:"1평 = 400/121㎡ ≈ 3.3058㎡예요. 아파트 분양 면적은 공용면적이 포함될 수 있어요.",
+     units:[
+      ["mm²","제곱밀리미터",0.000001],["cm²","제곱센티미터",0.0001],["m²","제곱미터",1],
+      ["a","아르",100],["ha","헥타르",10000],["km²","제곱킬로미터",1000000],
+      ["평","평",400/121],["ft²","제곱피트",0.09290304],["acre","에이커",4046.8564224]
+     ], defA:"평", defB:"m²"},
+    {id:"volume", name:"부피", sub:"L·갤런", note:"갤런은 미국(3.785L)과 영국(4.546L)이 달라요. 미국 컵은 236.59mL, 한국 계량컵은 보통 200mL예요.",
+     units:[
+      ["mL","밀리리터",0.001],["cc","cc",0.001],["L","리터",1],["m³","세제곱미터",1000],
+      ["tsp","티스푼 (미국)",0.00492892159375],["tbsp","테이블스푼 (미국)",0.01478676478125],
+      ["cup","컵 (미국)",0.2365882365],["fl oz","액량온스 (미국)",0.0295735295625],
+      ["gal","갤런 (미국)",3.785411784],["gal(UK)","갤런 (영국)",4.54609],
+      ["bbl","배럴 (석유)",158.987294928],["홉","홉",0.18],["되","되",1.8],["말","말",18]
+     ], defA:"L", defB:"gal"},
+    {id:"temp", name:"온도", sub:"℃·℉", note:"℉ = ℃ × 9/5 + 32, K = ℃ + 273.15. 절대영도는 -273.15℃예요.", temp:true,
+     units:[["℃","섭씨",1],["℉","화씨",1],["K","켈빈",1],["°R","란씨",1]], defA:"℃", defB:"℉"},
+    {id:"speed", name:"속도", sub:"km/h·노트", note:"마하는 해수면·15℃ 기준 약 1,225km/h예요. 고도와 기온에 따라 실제 음속은 달라져요.",
+     units:[
+      ["m/s","미터/초",1],["km/h","킬로미터/시",1000/3600],["mph","마일/시",1609.344/3600],
+      ["kn","노트",1852/3600],["ft/s","피트/초",0.3048],["마하","마하 (해수면 15℃)",1225.044/3.6]
+     ], defA:"km/h", defB:"mph"},
+    {id:"data", name:"데이터", sub:"GB·MB", note:"KB·MB·GB는 1,000배, KiB·MiB·GiB는 1,024배예요. 하드디스크 용량이 작게 보이는 이유가 이 차이예요.",
+     units:[
+      ["bit","비트",0.125],["B","바이트",1],
+      ["KB","킬로바이트 (1,000)",1000],["MB","메가바이트 (1,000²)",1e6],["GB","기가바이트 (1,000³)",1e9],
+      ["TB","테라바이트 (1,000⁴)",1e12],["PB","페타바이트 (1,000⁵)",1e15],
+      ["KiB","키비바이트 (1,024)",1024],["MiB","메비바이트 (1,024²)",1048576],
+      ["GiB","기비바이트 (1,024³)",1073741824],["TiB","테비바이트 (1,024⁴)",1099511627776]
+     ], defA:"GB", defB:"MB"},
+    {id:"time", name:"시간", sub:"분·일", note:"1년은 365.25일(율리우스년), 1개월은 그 12분의 1인 평균 30.4375일이에요.",
+     units:[
+      ["ms","밀리초",0.001],["초","초",1],["분","분",60],["시간","시간",3600],
+      ["일","일",86400],["주","주",604800],["개월","개월 (평균)",86400*365.25/12],["년","년 (365.25일)",86400*365.25]
+     ], defA:"시간", defB:"분"},
+    {id:"pressure", name:"압력", sub:"hPa·기압", note:"1기압 = 101,325Pa = 1,013.25hPa예요. 일기예보 기압은 hPa로 표시돼요.",
+     units:[
+      ["Pa","파스칼",1],["hPa","헥토파스칼",100],["kPa","킬로파스칼",1000],["bar","바",100000],
+      ["atm","기압",101325],["psi","psi",6894.757293168],["mmHg","mmHg (토르)",133.322387415],["kgf/cm²","kgf/cm²",98066.5]
+     ], defA:"hPa", defB:"atm"},
+    {id:"energy", name:"에너지", sub:"kcal·kWh", note:"1칼로리 = 4.184J, 1kWh = 3,600,000J이에요. 음식 열량은 보통 kcal로 표시돼요.",
+     units:[
+      ["J","줄",1],["kJ","킬로줄",1000],["cal","칼로리",4.184],["kcal","킬로칼로리",4184],
+      ["Wh","와트시",3600],["kWh","킬로와트시",3600000],["BTU","BTU",1055.05585262]
+     ], defA:"kcal", defB:"kJ"}
+  ];
+
+  var PRESETS = [
+    ["1평은 몇 ㎡?","아파트 면적 환산","area",1,"평","m²"],
+    ["84㎡는 몇 평?","국민평형 환산","area",84,"m²","평"],
+    ["1인치는 몇 cm?","모니터·TV 크기","length",1,"in","cm"],
+    ["5피트 7인치 키","170.18cm예요","length",67,"in","cm"],
+    ["1파운드는 몇 kg?","해외 직구 무게","weight",1,"lb","kg"],
+    ["한 근은 몇 g?","고기 한 근 기준","weight",1,"근","g"],
+    ["1갤런은 몇 L?","미국 갤런 기준","volume",1,"gal","L"],
+    ["100℉는 몇 ℃?","미국 날씨·체온","temp",100,"℉","℃"],
+    ["350℉ 오븐 온도","베이킹 레시피","temp",350,"℉","℃"],
+    ["60mph는 몇 km/h?","미국 도로 속도","speed",60,"mph","km/h"],
+    ["1GB는 몇 MB?","데이터 용량","data",1,"GB","MB"],
+    ["1TB 하드가 작게 보이는 이유","TiB로 바꿔 보세요","data",1,"TB","TiB"]
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+  var catsEl=$("cats"), valA=$("valA"), valB=$("valB"), unitA=$("unitA"), unitB=$("unitB"),
+      formula=$("formula"), catNote=$("catNote"), allGrid=$("allGrid"), decSel=$("decSel");
+  var cur = CATS[0], lastSide = "A", history = [];
+
+  function unitOf(sym){
+    for(var i=0;i<cur.units.length;i++) if(cur.units[i][0]===sym) return cur.units[i];
+    return cur.units[0];
+  }
+  function toBase(v,sym){
+    if(cur.temp){
+      if(sym==="℃") return v;
+      if(sym==="℉") return (v-32)*5/9;
+      if(sym==="K") return v-273.15;
+      if(sym==="°R") return v*5/9-273.15;
+    }
+    return v*unitOf(sym)[2];
+  }
+  function fromBase(v,sym){
+    if(cur.temp){
+      if(sym==="℃") return v;
+      if(sym==="℉") return v*9/5+32;
+      if(sym==="K") return v+273.15;
+      if(sym==="°R") return (v+273.15)*9/5;
+    }
+    return v/unitOf(sym)[2];
+  }
+  function convert(v,from,to){ return fromBase(toBase(v,from),to); }
+
+  function parseNum(s){
+    if(typeof s!=="string") return NaN;
+    s=s.replace(/,/g,"").trim();
+    if(s===""||s==="-"||s==="."||s==="-.") return NaN;
+    return Number(s);
+  }
+  function fmt(v){
+    if(!isFinite(v)) return "—";
+    if(v===0) return "0";
+    var dec=decSel.value, abs=Math.abs(v), s;
+    if(dec!=="auto"){
+      s=v.toFixed(parseInt(dec,10));
+    }else if(abs>=1e15||abs<1e-7){
+      s=v.toExponential(6).replace(/\.?0+e/,"e");
+      return s;
+    }else{
+      s=String(parseFloat(v.toPrecision(10)));
+    }
+    var neg=s.charAt(0)==="-"; if(neg)s=s.slice(1);
+    var parts=s.split(".");
+    parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");
+    return (neg?"-":"")+parts.join(".");
+  }
+
+  function buildCats(){
+    catsEl.innerHTML="";
+    CATS.forEach(function(c){
+      var b=document.createElement("button");
+      b.type="button"; b.className="cat"; b.setAttribute("aria-pressed", c===cur?"true":"false");
+      b.innerHTML=c.name+"<small>"+c.sub+"</small>";
+      b.addEventListener("click",function(){ setCat(c); });
+      catsEl.appendChild(b);
+    });
+  }
+  function buildUnits(){
+    [unitA,unitB].forEach(function(sel){
+      sel.innerHTML="";
+      cur.units.forEach(function(u){
+        var o=document.createElement("option");
+        o.value=u[0]; o.textContent=u[1]+" ("+u[0]+")";
+        sel.appendChild(o);
+      });
+    });
+    unitA.value=cur.defA; unitB.value=cur.defB;
+    catNote.textContent=cur.note;
+    $("allTitle").textContent=cur.name+", 모든 단위로 한 번에";
+  }
+  function setCat(c,keepVal){
+    cur=c; buildCats(); buildUnits();
+    if(!keepVal && parseNum(valA.value)!==parseNum(valA.value)) valA.value="1";
+    lastSide="A"; update();
+  }
+
+  function update(){
+    var a=parseNum(valA.value), b=parseNum(valB.value);
+    var srcVal, srcUnit, dstUnit, dstEl;
+    if(lastSide==="A"){ srcVal=a; srcUnit=unitA.value; dstUnit=unitB.value; dstEl=valB; }
+    else{ srcVal=b; srcUnit=unitB.value; dstUnit=unitA.value; dstEl=valA; }
+    if(isNaN(srcVal)){
+      dstEl.value="";
+      formula.textContent="숫자를 입력하면 바로 환산돼요";
+      renderAll(NaN,srcUnit);
+      return;
+    }
+    var out=convert(srcVal,srcUnit,dstUnit);
+    dstEl.value=fmt(out);
+    formula.textContent=fmt(srcVal)+" "+srcUnit+" = "+fmt(out)+" "+dstUnit;
+    var baseVal=toBase(parseNum(valA.value),unitA.value);
+    renderAll(baseVal,unitA.value);
+  }
+  function renderAll(baseVal,fromSym){
+    allGrid.innerHTML="";
+    var src=parseNum(valA.value);
+    $("allSub").textContent=isNaN(src)
+      ? "값을 입력하면 이 종류의 모든 단위로 바꿔 보여줘요."
+      : fmt(src)+" "+fromSym+"을(를) 모든 단위로 바꾼 값이에요. 카드를 누르면 결과 단위로 지정돼요.";
+    cur.units.forEach(function(u){
+      var btn=document.createElement("button");
+      btn.type="button";
+      btn.className="unit-row"+(u[0]===unitB.value?" is-target":"");
+      var v=isNaN(baseVal)?"—":fmt(fromBase(baseVal,u[0]));
+      btn.innerHTML='<span class="u-name">'+u[1]+'</span><span class="u-val">'+v+' <em>'+u[0]+'</em></span>';
+      btn.addEventListener("click",function(){
+        unitB.value=u[0]; lastSide="A"; update();
+        window.scrollTo({top:0,behavior:"smooth"});
+      });
+      allGrid.appendChild(btn);
+    });
+  }
+
+  valA.addEventListener("input",function(){ lastSide="A"; update(); });
+  valB.addEventListener("input",function(){ lastSide="B"; update(); });
+  unitA.addEventListener("change",function(){ lastSide="A"; update(); });
+  unitB.addEventListener("change",function(){ lastSide="A"; update(); });
+  decSel.addEventListener("change",update);
+  $("swapBtn").addEventListener("click",function(){
+    var t=unitA.value; unitA.value=unitB.value; unitB.value=t;
+    var v=valA.value; valA.value=valB.value; valB.value=v;
+    lastSide="A"; update();
+  });
+  $("clearBtn").addEventListener("click",function(){
+    valA.value=""; valB.value=""; lastSide="A"; update(); valA.focus();
+  });
+
+  var toastTimer=null;
+  function toast(msg){
+    var t=$("toast"); t.textContent=msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ t.classList.remove("show"); },2200);
+  }
+  function addHistory(text){
+    if(history[0]===text) return;
+    history.unshift(text); history=history.slice(0,8);
+    $("historySec").classList.add("show");
+    $("histList").innerHTML=history.map(function(h){
+      return '<div class="hist-item">'+h+"</div>";
+    }).join("");
+  }
+  $("copyBtn").addEventListener("click",function(){
+    var text=formula.textContent;
+    if(!text||text.indexOf("=")<0){ toast("먼저 숫자를 입력해 주세요"); return; }
+    function done(){ toast("복사했어요: "+text); addHistory(text); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){ fallback(); });
+    }else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ toast(text); addHistory(text); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* quick values */
+  var quick=$("quick");
+  [1,10,100,1000,0.5].forEach(function(n){
+    var b=document.createElement("button");
+    b.type="button"; b.className="chip"; b.textContent=fmt(n);
+    b.addEventListener("click",function(){ valA.value=String(n); lastSide="A"; update(); });
+    quick.appendChild(b);
+  });
+
+  /* presets */
+  var presetsEl=$("presets");
+  PRESETS.forEach(function(p){
+    var b=document.createElement("button");
+    b.type="button"; b.className="preset";
+    b.innerHTML="<b>"+p[0]+"</b><span>"+p[1]+"</span>";
+    b.addEventListener("click",function(){
+      for(var i=0;i<CATS.length;i++) if(CATS[i].id===p[2]) cur=CATS[i];
+      buildCats(); buildUnits();
+      valA.value=String(p[3]); unitA.value=p[4]; unitB.value=p[5];
+      lastSide="A"; update();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+    presetsEl.appendChild(b);
+  });
+
+  buildCats(); buildUnits(); update();
+
+  /* AdSense slots */
+  try{
+    var slots=document.querySelectorAll("ins.adsbygoogle");
+    for(var i=0;i<slots.length;i++){ (window.adsbygoogle=window.adsbygoogle||[]).push({}); }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

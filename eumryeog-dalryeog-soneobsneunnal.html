@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="google-adsense-account" content="ca-pub-1898595208920165" />
+<meta name="description" content="양력 달력에 음력 날짜와 손없는날(음력 9·10·19·20·29·30일)을 함께 표시하는 음력 달력. 양력↔음력 변환과 다가오는 손없는날 목록 제공." />
+<link rel="icon" href="data:," />
+<title>음력 달력 손없는날 — 양력·음력 변환, 이사 좋은 날</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1898595208920165" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f4f6fb; --card:#ffffff; --ink:#111827; --sub:#5b6472; --line:#e3e8f2;
+    --blue:#346aff; --blue-dark:#1f4fd6; --blue-soft:#eaf0ff;
+    --red:#e7223d; --green:#0a9d6c; --green-soft:#e2f6ee; --amber:#b7791f; --amber-soft:#fdf3dd;
+    --ad-bg:#f8fafc; --ad-line:#cbd5e1;
+    --shadow:0 2px 14px rgba(17,24,39,.07);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1220; --card:#161d2e; --ink:#f1f5fb; --sub:#9aa7bd; --line:#27324a;
+      --blue:#6b93ff; --blue-dark:#8fb0ff; --blue-soft:#1d2c52;
+      --red:#ff6b81; --green:#3ecf9b; --green-soft:#123527; --amber:#e8b64c; --amber-soft:#3a2f12;
+      --ad-bg:#121a2b; --ad-line:#33415e;
+      --shadow:0 2px 14px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-weight:500; line-height:1.55; letter-spacing:-.01em;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:14px 14px 48px}
+  button,select,input{font:inherit;color:inherit}
+  button{cursor:pointer}
+  button,select,input{min-height:40px}
+  h1,h2,h3{font-weight:850;letter-spacing:-.03em;margin:0}
+  a{color:var(--blue)}
+
+  /* 광고 슬롯 */
+  .ad-slot{
+    position:relative;border:1.5px dashed var(--ad-line);background:var(--ad-bg);
+    border-radius:14px;margin:14px 0;display:flex;align-items:center;justify-content:center;
+    color:var(--sub);font-size:13px;font-weight:600;text-align:center;padding:18px 12px;
+  }
+  .ad-slot .ad-label{
+    position:absolute;top:6px;left:8px;font-size:10.5px;font-weight:700;letter-spacing:.06em;
+    color:var(--sub);border:1px solid var(--ad-line);border-radius:5px;padding:1px 5px;background:var(--card);
+  }
+  .ad-top{min-height:96px}
+  .ad-mid{min-height:118px}
+  .ad-bottom{min-height:96px}
+
+  /* 헤더 */
+  .hero{padding:20px 4px 6px}
+  .hero h1{font-size:clamp(30px,6vw,44px);line-height:1.15}
+  .hero h1 .accent{color:var(--blue)}
+  .hero p{margin:8px 0 0;color:var(--sub);font-size:15.5px;font-weight:600}
+  .today-bar{
+    margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:16px 18px;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;
+  }
+  .today-bar .t-label{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.04em}
+  .today-bar .t-main{font-size:19px;font-weight:850;letter-spacing:-.02em}
+  .today-bar .t-sub{font-size:13.5px;color:var(--sub);font-weight:600}
+  .badge{
+    display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;
+    border-radius:999px;padding:4px 11px;white-space:nowrap;
+  }
+  .badge-son{background:var(--green-soft);color:var(--green)}
+  .badge-no{background:var(--amber-soft);color:var(--amber)}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px;margin-top:16px;
+  }
+  .card h2{font-size:21px;margin-bottom:6px}
+  .card .desc{color:var(--sub);font-size:14px;font-weight:600;margin:0 0 14px}
+
+  /* 달력 컨트롤 */
+  .cal-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+  .cal-title{font-size:clamp(24px,5vw,32px);font-weight:900;letter-spacing:-.03em;margin-right:auto}
+  .cal-title small{display:block;font-size:13px;font-weight:700;color:var(--sub);letter-spacing:0}
+  .nav-btn{
+    width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);
+    font-size:19px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;
+  }
+  .nav-btn:hover{border-color:var(--blue);color:var(--blue)}
+  .today-btn{
+    height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--blue);color:#fff;
+    font-weight:850;font-size:14.5px;
+  }
+  .today-btn:hover{background:var(--blue-dark)}
+  .jump{display:flex;gap:8px;flex-wrap:wrap}
+  .jump select{
+    height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);
+    padding:0 10px;font-weight:750;font-size:14.5px;
+  }
+
+  .week-row,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .week-row div{text-align:center;font-size:13px;font-weight:850;padding:4px 0;color:var(--sub)}
+  .week-row .sun{color:var(--red)} .week-row .sat{color:var(--blue)}
+  .day{
+    border:1.5px solid transparent;background:transparent;border-radius:14px;
+    min-height:74px;padding:7px 4px 6px;text-align:center;display:flex;flex-direction:column;
+    align-items:center;gap:1px;position:relative;
+  }
+  .day:hover{border-color:var(--line)}
+  .day .solar{font-size:18px;font-weight:850;line-height:1.15}
+  .day .lunar{font-size:11.5px;font-weight:650;color:var(--sub);line-height:1.25}
+  .day .hol{font-size:10.5px;font-weight:800;color:var(--red);line-height:1.2}
+  .day.is-sun .solar{color:var(--red)}
+  .day.is-sat .solar{color:var(--blue)}
+  .day.is-son{background:var(--green-soft)}
+  .day.is-son .lunar{color:var(--green);font-weight:800}
+  .day .son-dot{
+    font-size:10px;font-weight:900;color:#fff;background:var(--green);
+    border-radius:999px;padding:1px 7px;line-height:1.5;
+  }
+  .day.is-today{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+  .day.is-today .solar{color:var(--blue)}
+  .day.is-selected{background:var(--blue-soft);border-color:var(--blue)}
+  .day.empty{visibility:hidden}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:13px;font-weight:650;color:var(--sub)}
+  .legend .sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+  .sw-son{background:var(--green-soft);border:1px solid var(--green)}
+  .sw-today{border:2px solid var(--blue)}
+
+  /* 상세 + 이번 달 손없는날 */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .split .card{margin-top:0}
+  .detail-main{font-size:22px;font-weight:900;letter-spacing:-.02em}
+  .detail-rows{margin:12px 0 0;display:grid;gap:8px}
+  .detail-rows div{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+  .detail-rows dt{color:var(--sub);font-weight:700}
+  .detail-rows dd{margin:0;font-weight:800;text-align:right}
+  .copy-btn{
+    margin-top:14px;height:42px;padding:0 16px;border-radius:11px;border:1.5px solid var(--line);
+    background:var(--card);font-weight:800;font-size:14px;
+  }
+  .copy-btn:hover{border-color:var(--blue);color:var(--blue)}
+  .chip-list{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    border:1.5px solid var(--green);color:var(--green);background:var(--green-soft);
+    border-radius:999px;padding:7px 13px;font-weight:800;font-size:13.5px;min-height:38px;
+  }
+  .chip:hover{background:var(--green);color:#fff}
+  .chip small{font-weight:650;opacity:.85}
+
+  /* 변환기 */
+  .conv-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .conv-box{border:1.5px solid var(--line);border-radius:14px;padding:16px}
+  .conv-box h3{font-size:16.5px;margin-bottom:12px}
+  .field-row{display:flex;gap:8px;flex-wrap:wrap}
+  .field-row input[type="date"],.field-row input[type="number"],.field-row select{
+    height:46px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);
+    padding:0 10px;font-weight:750;font-size:15px;min-width:0;
+  }
+  .field-row input[type="date"]{flex:1}
+  .field-row input[type="number"]{width:86px}
+  .conv-btn{
+    height:46px;padding:0 18px;border:0;border-radius:11px;background:var(--blue);color:#fff;
+    font-weight:850;font-size:15px;
+  }
+  .conv-btn:hover{background:var(--blue-dark)}
+  .conv-result{margin-top:13px;font-size:15.5px;font-weight:750;min-height:26px}
+  .conv-result .err{color:var(--red);font-weight:750}
+
+  /* 다가오는 손없는날 */
+  .up-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+  .up-item{
+    border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;background:var(--card);
+    text-align:left;width:100%;
+  }
+  .up-item:hover{border-color:var(--green)}
+  .up-item .up-date{font-size:16.5px;font-weight:900}
+  .up-item .up-sub{font-size:13px;color:var(--sub);font-weight:650;margin-top:2px}
+  .up-item .up-dday{float:right;font-size:12.5px;font-weight:900;color:var(--green);background:var(--green-soft);border-radius:999px;padding:2px 9px}
+
+  /* 설명 / FAQ */
+  .info p{margin:0 0 10px;font-size:15px}
+  .info strong{font-weight:850}
+  .son-days{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .son-days span{
+    background:var(--green-soft);color:var(--green);font-weight:900;font-size:15px;
+    border-radius:12px;padding:8px 14px;
+  }
+  details{border-top:1px solid var(--line);padding:13px 2px}
+  details summary{font-weight:850;font-size:15.5px;cursor:pointer;min-height:32px}
+  details p{margin:8px 0 2px;color:var(--sub);font-size:14.5px;font-weight:600}
+
+  /* 쿠팡 파트너스 */
+  .coupang-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:6px}
+  .coupang-slot{
+    position:relative;border:1.5px dashed var(--ad-line);background:var(--ad-bg);border-radius:14px;
+    min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:5px;color:var(--sub);font-size:13px;font-weight:700;text-align:center;padding:22px 10px 14px;
+  }
+  .coupang-slot .ad-label{
+    position:absolute;top:6px;left:8px;font-size:10.5px;font-weight:700;letter-spacing:.06em;
+    border:1px solid var(--ad-line);border-radius:5px;padding:1px 5px;background:var(--card);
+  }
+  .coupang-slot .cp-name{font-size:15px;font-weight:900;color:var(--ink)}
+  .disclosure{
+    margin-top:14px;font-size:13px;font-weight:650;color:var(--sub);
+    background:var(--amber-soft);border-radius:11px;padding:11px 14px;
+  }
+  footer{margin-top:26px;color:var(--sub);font-size:12.5px;font-weight:600;text-align:center;line-height:1.7}
+
+  @media (max-width:680px){
+    .wrap{padding:10px 10px 40px}
+    .card{padding:16px 13px}
+    .split,.conv-grid{grid-template-columns:1fr}
+    .week-row,.cal-grid{gap:3px}
+    .day{min-height:62px;padding:5px 1px 4px;border-radius:11px}
+    .day .solar{font-size:16px}
+    .day .lunar{font-size:10px}
+    .day .hol{font-size:9.5px}
+    .day .son-dot{font-size:8.5px;padding:0 3px;white-space:nowrap;letter-spacing:-.03em}
+    .cal-title{width:100%;margin-right:0}
+    .ad-top{min-height:82px}.ad-mid{min-height:100px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="ad-slot ad-top" aria-label="광고 영역"><span class="ad-label">광고</span>Google AdSense 광고 자리</div>
+
+  <header class="hero">
+    <h1>음력 달력 <span class="accent">손없는날</span></h1>
+    <p>양력 달력에 음력 날짜를 함께 표시합니다. 이사·결혼·개업 날짜 잡을 때 보는 손없는날(음력 9·10·19·20·29·30일)을 초록색으로 한눈에 확인하세요.</p>
+    <div class="today-bar" id="todayBar"></div>
+  </header>
+
+  <div class="ad-slot ad-mid" aria-label="광고 영역"><span class="ad-label">광고</span>Google AdSense 광고 자리</div>
+
+  <section class="card" aria-label="월별 음력 달력">
+    <div class="cal-head">
+      <div class="cal-title" id="calTitle"></div>
+      <button type="button" class="nav-btn" id="prevBtn" aria-label="이전 달">‹</button>
+      <button type="button" class="today-btn" id="todayBtn">오늘</button>
+      <button type="button" class="nav-btn" id="nextBtn" aria-label="다음 달">›</button>
+      <div class="jump">
+        <select id="yearSel" aria-label="연도 선택"></select>
+        <select id="monthSel" aria-label="월 선택"></select>
+      </div>
+    </div>
+    <div class="week-row" aria-hidden="true">
+      <div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div>
+    </div>
+    <div class="cal-grid" id="calGrid" role="grid" aria-label="달력 날짜"></div>
+    <div class="legend">
+      <span><span class="sw sw-son"></span>손없는날 (음력 9·10·19·20·29·30일)</span>
+      <span><span class="sw sw-today"></span>오늘</span>
+      <span>날짜를 누르면 아래에 자세한 정보가 나옵니다.</span>
+    </div>
+  </section>
+
+  <div class="split">
+    <section class="card" aria-label="선택한 날짜 정보">
+      <h2>선택한 날짜</h2>
+      <div id="detailBox"></div>
+      <button type="button" class="copy-btn" id="copyBtn">날짜 정보 복사</button>
+      <span id="copyMsg" style="font-size:13px;font-weight:700;color:var(--green);margin-left:8px"></span>
+    </section>
+    <section class="card" aria-label="이 달의 손없는날">
+      <h2 id="monthSonTitle">이 달의 손없는날</h2>
+      <p class="desc">눌러서 해당 날짜를 확인할 수 있습니다.</p>
+      <div class="chip-list" id="monthSonList"></div>
+    </section>
+  </div>
+
+  <div class="ad-slot ad-mid" aria-label="광고 영역"><span class="ad-label">광고</span>Google AdSense 광고 자리</div>
+
+  <section class="card" aria-label="양력 음력 변환기">
+    <h2>양력 ↔ 음력 변환</h2>
+    <p class="desc">생일·제사·기념일을 음력으로, 또는 음력 날짜를 양력으로 바꿔 보세요. 윤달도 지원합니다.</p>
+    <div class="conv-grid">
+      <div class="conv-box">
+        <h3>양력 → 음력</h3>
+        <div class="field-row">
+          <input type="date" id="solarInput" aria-label="양력 날짜" />
+          <button type="button" class="conv-btn" id="solarBtn">변환</button>
+        </div>
+        <div class="conv-result" id="solarResult" aria-live="polite"></div>
+      </div>
+      <div class="conv-box">
+        <h3>음력 → 양력</h3>
+        <div class="field-row">
+          <input type="number" id="lunarYear" aria-label="음력 연도" min="1900" max="2100" />
+          <select id="lunarMonth" aria-label="음력 월"></select>
+          <input type="number" id="lunarDay" aria-label="음력 일" min="1" max="30" placeholder="일" />
+          <select id="lunarLeap" aria-label="평달 윤달 선택">
+            <option value="0">평달</option>
+            <option value="1">윤달</option>
+          </select>
+          <button type="button" class="conv-btn" id="lunarBtn">변환</button>
+        </div>
+        <div class="conv-result" id="lunarResult" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-label="다가오는 손없는날">
+    <h2>다가오는 손없는날</h2>
+    <p class="desc">오늘부터 가까운 손없는날 8개를 모았습니다. 이사 날짜 잡을 때 참고하세요.</p>
+    <div class="up-list" id="upList"></div>
+  </section>
+
+  <div class="ad-slot ad-mid" aria-label="광고 영역"><span class="ad-label">광고</span>Google AdSense 광고 자리</div>
+
+  <section class="card info" aria-label="손없는날 설명">
+    <h2>손없는날이란?</h2>
+    <p><strong>손(損)</strong>은 날짜에 따라 방향을 옮겨 다니며 사람의 일을 방해한다고 여겨진 귀신·악귀를 말합니다. 음력으로 끝자리가 <strong>9와 0인 날</strong>, 즉 아래 날짜에는 손이 하늘로 올라가 있어 방해가 없다고 보아 <strong>손없는날</strong>이라 부릅니다.</p>
+    <div class="son-days" aria-label="손없는날 음력 날짜">
+      <span>음력 9일</span><span>음력 10일</span><span>음력 19일</span>
+      <span>음력 20일</span><span>음력 29일</span><span>음력 30일</span>
+    </div>
+    <p>그래서 예로부터 <strong>이사, 결혼, 개업, 집수리</strong>처럼 큰일을 시작하는 날로 손없는날을 골라 왔습니다. 한 달에 보통 5~6번 돌아오며, 음력 30일이 없는 달(작은달)에는 29일까지만 해당합니다.</p>
+    <p>손없는날에는 이사 수요가 몰려 이사 비용이 오르거나 예약이 빨리 마감되는 경우가 많으니, 날짜가 정해지면 업체 예약을 서두르는 것이 좋습니다.</p>
+
+    <details>
+      <summary>손없는날은 한 달에 몇 번 있나요?</summary>
+      <p>음력 9·10·19·20·29·30일, 최대 6번입니다. 음력이 29일까지만 있는 작은달에는 30일이 없어 5번이 됩니다. 위 달력에서 초록색으로 표시된 날이 그달의 손없는날입니다.</p>
+    </details>
+    <details>
+      <summary>윤달에도 손없는날이 있나요?</summary>
+      <p>네. 윤달도 음력 날짜 기준은 같아서 윤달 9·10·19·20·29·30일이 손없는날입니다. 이 달력에서는 윤달 날짜를 "윤6.9"처럼 표시합니다.</p>
+    </details>
+    <details>
+      <summary>손없는날에 꼭 이사해야 하나요?</summary>
+      <p>필수는 아닙니다. 전통적인 길일 개념이라 믿음의 영역이지만, 많은 사람이 선호해 이사 업체 예약과 비용에 실제로 영향을 줍니다. 일정이 자유롭다면 손없는날을 피하면 비용을 아낄 수도 있습니다.</p>
+    </details>
+    <details>
+      <summary>음력 날짜는 어떻게 계산하나요?</summary>
+      <p>한국천문연구원 기준의 한국 음력(단기력)을 브라우저 내장 달력으로 변환해 표시합니다. 설날·추석 같은 명절 날짜와 일치하는지 함께 확인할 수 있습니다.</p>
+    </details>
+  </section>
+
+  <section class="card" aria-label="쿠팡 파트너스 추천">
+    <h2>이사 준비물</h2>
+    <p class="desc">손없는날 이사, 미리 준비하면 좋은 포장·정리 용품입니다.</p>
+    <div class="coupang-grid">
+      <div class="coupang-slot"><span class="ad-label">광고</span><span class="cp-name">이사 박스</span>쿠팡 파트너스 상품 자리</div>
+      <div class="coupang-slot"><span class="ad-label">광고</span><span class="cp-name">뽁뽁이·포장재</span>쿠팡 파트너스 상품 자리</div>
+      <div class="coupang-slot"><span class="ad-label">광고</span><span class="cp-name">압축팩·정리함</span>쿠팡 파트너스 상품 자리</div>
+      <div class="coupang-slot"><span class="ad-label">광고</span><span class="cp-name">청소용품</span>쿠팡 파트너스 상품 자리</div>
+    </div>
+    <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
+
+  <div class="ad-slot ad-bottom" aria-label="광고 영역"><span class="ad-label">광고</span>Google AdSense 광고 자리</div>
+
+  <footer>
+    음력 날짜는 한국 음력(단기력) 기준 변환값입니다. 중요한 일정은 한국천문연구원 달력과 한 번 더 확인하세요.<br />
+    음력 달력 · 손없는날 · 양력 음력 변환
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var SON_DAYS = [9,10,19,20,29,30];
+  var WEEK = ["일","월","화","수","목","금","토"];
+  var LUNAR_HOLIDAYS = {
+    "1-1":"설날","1-15":"정월대보름","4-8":"부처님오신날","5-5":"단오",
+    "7-7":"칠석","8-15":"추석","9-9":"중양절","12-8":"동지 무렵"
+  };
+  delete LUNAR_HOLIDAYS["12-8"];
+
+  /* 한국 음력(단기력) 변환 — 브라우저 내장 달력 사용, 윤달은 "6bis" 형태로 반환됨 */
+  var lunarFmt = null;
+  try {
+    lunarFmt = new Intl.DateTimeFormat("en-u-ca-dangi",{year:"numeric",month:"numeric",day:"numeric"});
+    lunarFmt.format(new Date());
+  } catch(e) {
+    lunarFmt = new Intl.DateTimeFormat("en-u-ca-chinese",{year:"numeric",month:"numeric",day:"numeric"});
+  }
+  var ganjiFmt = null;
+  try { ganjiFmt = new Intl.DateTimeFormat("ko-KR-u-ca-dangi",{year:"numeric"}); } catch(e) {}
+
+  function lunarOf(date){
+    var parts = lunarFmt.formatToParts(date), y=0, m=0, d=0, leap=false;
+    for (var i=0;i<parts.length;i++){
+      var p = parts[i];
+      if (p.type==="relatedYear" || p.type==="year") y = parseInt(p.value,10);
+      else if (p.type==="month"){ leap = /bis/.test(p.value); m = parseInt(p.value,10); }
+      else if (p.type==="day") d = parseInt(p.value,10);
+    }
+    return {year:y, month:m, day:d, leap:leap};
+  }
+  function ganjiOf(date){
+    if (!ganjiFmt) return "";
+    var s = ganjiFmt.format(date); /* 예: "2026년(병오년)" */
+    var match = s.match(/\(([^)]+)\)/);
+    return match ? match[1] : "";
+  }
+  function isSon(lunarDay){ return SON_DAYS.indexOf(lunarDay) !== -1; }
+  function makeDate(y,m,d){ return new Date(y, m-1, d, 12, 0, 0); }
+  function sameDay(a,b){ return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate(); }
+  function lunarLabel(l){ return "음력 " + (l.leap?"윤":"") + l.month + "월 " + l.day + "일"; }
+  function solarLabel(d){ return d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getDate()+"일 ("+WEEK[d.getDay()]+"요일)"; }
+  function holidayOf(l){ return l.leap ? "" : (LUNAR_HOLIDAYS[l.month+"-"+l.day] || ""); }
+  function ddayText(date){
+    var t = new Date(); t = makeDate(t.getFullYear(), t.getMonth()+1, t.getDate());
+    var diff = Math.round((makeDate(date.getFullYear(),date.getMonth()+1,date.getDate()) - t) / 86400000);
+    if (diff===0) return "오늘";
+    return diff>0 ? "D-"+diff : "D+"+(-diff);
+  }
+
+  var today = new Date();
+  var viewYear = today.getFullYear(), viewMonth = today.getMonth()+1;
+  var selected = makeDate(today.getFullYear(), today.getMonth()+1, today.getDate());
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* 오늘 요약 + 다음 손없는날 */
+  function renderToday(){
+    var l = lunarOf(selectedToday());
+    var son = isSon(l.day);
+    var next = nextSonDays(1)[0];
+    var html = "";
+    html += '<div><div class="t-label">오늘</div><div class="t-main">'+solarLabel(selectedToday())+'</div>'
+          + '<div class="t-sub">'+lunarLabel(l)+(ganjiOf(selectedToday())?" · "+ganjiOf(selectedToday()):"")+'</div></div>';
+    html += '<div><div class="t-label">손없는날 여부</div><div style="margin-top:4px">'
+          + (son ? '<span class="badge badge-son">오늘은 손없는날입니다</span>'
+                 : '<span class="badge badge-no">오늘은 손없는날이 아닙니다</span>')
+          + '</div></div>';
+    if (next){
+      var nl = lunarOf(next);
+      html += '<div><div class="t-label">다음 손없는날</div><div class="t-main" style="font-size:17px">'
+            + (next.getMonth()+1)+'월 '+next.getDate()+'일 ('+WEEK[next.getDay()]+') · '+ddayText(next)+'</div>'
+            + '<div class="t-sub">'+lunarLabel(nl)+'</div></div>';
+    }
+    $("todayBar").innerHTML = html;
+  }
+  function selectedToday(){ var t=new Date(); return makeDate(t.getFullYear(),t.getMonth()+1,t.getDate()); }
+  function nextSonDays(count){
+    var out=[], d = selectedToday();
+    for (var i=0;i<400 && out.length<count;i++){
+      var cur = new Date(d.getFullYear(), d.getMonth(), d.getDate()+i, 12);
+      if (isSon(lunarOf(cur).day)) out.push(cur);
+    }
+    return out;
+  }
+
+  /* 달력 */
+  function renderCalendar(){
+    $("calTitle").innerHTML = viewYear+"년 "+viewMonth+"월"
+      + "<small>음력 날짜 · 손없는날 표시</small>";
+    $("yearSel").value = String(viewYear);
+    $("monthSel").value = String(viewMonth);
+
+    var first = makeDate(viewYear, viewMonth, 1);
+    var startBlank = first.getDay();
+    var daysInMonth = new Date(viewYear, viewMonth, 0).getDate();
+    var todayD = selectedToday();
+    var html = "", i, d;
+    for (i=0;i<startBlank;i++) html += '<div class="day empty" aria-hidden="true"></div>';
+    var monthSon = [];
+    for (d=1; d<=daysInMonth; d++){
+      var date = makeDate(viewYear, viewMonth, d);
+      var l = lunarOf(date);
+      var son = isSon(l.day);
+      var hol = holidayOf(l);
+      if (son) monthSon.push({date:date, lunar:l});
+      var cls = "day";
+      if (date.getDay()===0) cls += " is-sun";
+      if (date.getDay()===6) cls += " is-sat";
+      if (son) cls += " is-son";
+      if (sameDay(date, todayD)) cls += " is-today";
+      if (sameDay(date, selected)) cls += " is-selected";
+      html += '<button type="button" class="'+cls+'" data-y="'+viewYear+'" data-m="'+viewMonth+'" data-d="'+d+'"'
+            + ' aria-label="'+solarLabel(date)+', '+lunarLabel(l)+(son?', 손없는날':'')+(hol?', '+hol:'')+'">'
+            + '<span class="solar">'+d+'</span>'
+            + '<span class="lunar">'+(l.leap?"윤":"")+l.month+"."+l.day+'</span>'
+            + (hol ? '<span class="hol">'+hol+'</span>' : '')
+            + (son ? '<span class="son-dot">손없는날</span>' : '')
+            + '</button>';
+    }
+    $("calGrid").innerHTML = html;
+
+    var cells = $("calGrid").querySelectorAll(".day[data-d]");
+    for (i=0;i<cells.length;i++){
+      cells[i].addEventListener("click", function(){
+        selected = makeDate(+this.getAttribute("data-y"), +this.getAttribute("data-m"), +this.getAttribute("data-d"));
+        renderCalendar(); renderDetail();
+      });
+    }
+
+    /* 이 달의 손없는날 칩 */
+    $("monthSonTitle").textContent = viewYear+"년 "+viewMonth+"월 손없는날";
+    if (!monthSon.length){
+      $("monthSonList").innerHTML = '<span style="color:var(--sub);font-weight:650;font-size:14px">이 달에는 손없는날이 없습니다.</span>';
+    } else {
+      var chips = "";
+      monthSon.forEach(function(item){
+        chips += '<button type="button" class="chip" data-y="'+item.date.getFullYear()+'" data-m="'+(item.date.getMonth()+1)+'" data-d="'+item.date.getDate()+'">'
+               + (item.date.getMonth()+1)+"/"+item.date.getDate()+" ("+WEEK[item.date.getDay()]+") "
+               + "<small>"+lunarLabel(item.lunar).replace("음력 ","음 ")+" · "+ddayText(item.date)+"</small></button>";
+      });
+      $("monthSonList").innerHTML = chips;
+      var chipEls = $("monthSonList").querySelectorAll(".chip");
+      for (i=0;i<chipEls.length;i++){
+        chipEls[i].addEventListener("click", function(){
+          selected = makeDate(+this.getAttribute("data-y"), +this.getAttribute("data-m"), +this.getAttribute("data-d"));
+          renderCalendar(); renderDetail();
+        });
+      }
+    }
+  }
+
+  function renderDetail(){
+    var l = lunarOf(selected);
+    var son = isSon(l.day);
+    var hol = holidayOf(l);
+    var ganji = ganjiOf(selected);
+    var html = '<div class="detail-main">'+solarLabel(selected)+'</div>';
+    html += '<div style="margin-top:8px">'
+          + (son ? '<span class="badge badge-son">손없는날 — 이사·결혼·개업에 좋은 날</span>'
+                 : '<span class="badge badge-no">손없는날이 아닙니다</span>')
+          + (hol ? ' <span class="badge" style="background:var(--blue-soft);color:var(--blue)">'+hol+'</span>' : '')
+          + '</div>';
+    html += '<dl class="detail-rows">'
+          + '<div><dt>양력</dt><dd>'+selected.getFullYear()+"년 "+(selected.getMonth()+1)+"월 "+selected.getDate()+"일</dd></div>"
+          + '<div><dt>음력</dt><dd>'+l.year+"년 "+(l.leap?"윤":"")+l.month+"월 "+l.day+"일"+(ganji?" ("+ganji+")":"")+'</dd></div>'
+          + '<div><dt>요일</dt><dd>'+WEEK[selected.getDay()]+"요일</dd></div>"
+          + '<div><dt>오늘 기준</dt><dd>'+ddayText(selected)+'</dd></div>'
+          + '</dl>';
+    $("detailBox").innerHTML = html;
+    $("copyMsg").textContent = "";
+  }
+
+  function moveMonth(delta){
+    viewMonth += delta;
+    if (viewMonth < 1){ viewMonth = 12; viewYear--; }
+    if (viewMonth > 12){ viewMonth = 1; viewYear++; }
+    renderCalendar();
+  }
+
+  /* 다가오는 손없는날 */
+  function renderUpcoming(){
+    var days = nextSonDays(8), html = "";
+    days.forEach(function(date){
+      var l = lunarOf(date), hol = holidayOf(l);
+      html += '<button type="button" class="up-item" data-y="'+date.getFullYear()+'" data-m="'+(date.getMonth()+1)+'" data-d="'+date.getDate()+'">'
+            + '<span class="up-dday">'+ddayText(date)+'</span>'
+            + '<div class="up-date">'+date.getFullYear()+"년 "+(date.getMonth()+1)+"월 "+date.getDate()+"일 ("+WEEK[date.getDay()]+")</div>"
+            + '<div class="up-sub">'+lunarLabel(l)+(hol?" · "+hol:"")+" · 손없는날</div>"
+            + '</button>';
+    });
+    $("upList").innerHTML = html;
+    var items = $("upList").querySelectorAll(".up-item");
+    for (var i=0;i<items.length;i++){
+      items[i].addEventListener("click", function(){
+        selected = makeDate(+this.getAttribute("data-y"), +this.getAttribute("data-m"), +this.getAttribute("data-d"));
+        viewYear = selected.getFullYear(); viewMonth = selected.getMonth()+1;
+        renderCalendar(); renderDetail();
+        window.scrollTo({top:0, behavior:"smooth"});
+      });
+    }
+  }
+
+  /* 변환기 */
+  function convertSolar(){
+    var v = $("solarInput").value;
+    var box = $("solarResult");
+    if (!v){ box.innerHTML = '<span class="err">양력 날짜를 선택해 주세요.</span>'; return; }
+    var p = v.split("-");
+    var date = makeDate(+p[0], +p[1], +p[2]);
+    var l = lunarOf(date), ganji = ganjiOf(date), hol = holidayOf(l);
+    box.innerHTML = solarLabel(date) + " → <strong>" + l.year+"년 "+(l.leap?"윤":"")+l.month+"월 "+l.day+"일</strong>"
+      + (ganji?" ("+ganji+")":"")
+      + (isSon(l.day) ? ' · <span style="color:var(--green);font-weight:900">손없는날</span>' : "")
+      + (hol ? " · "+hol : "");
+    selected = date; viewYear = date.getFullYear(); viewMonth = date.getMonth()+1;
+    renderCalendar(); renderDetail();
+  }
+  function convertLunar(){
+    var y = parseInt($("lunarYear").value,10);
+    var m = parseInt($("lunarMonth").value,10);
+    var d = parseInt($("lunarDay").value,10);
+    var leap = $("lunarLeap").value === "1";
+    var box = $("lunarResult");
+    if (!y || !m || !d || d<1 || d>30){
+      box.innerHTML = '<span class="err">음력 연·월·일을 정확히 입력해 주세요.</span>'; return;
+    }
+    /* 음력 연도 Y는 양력 Y년 초~Y+1년 초에 걸치므로 그 구간을 탐색 */
+    var start = makeDate(y-1, 12, 1), found = null;
+    for (var i=0;i<500;i++){
+      var cur = new Date(start.getFullYear(), start.getMonth(), start.getDate()+i, 12);
+      var l = lunarOf(cur);
+      if (l.year===y && l.month===m && l.day===d && l.leap===leap){ found = cur; break; }
+    }
+    if (!found){
+      box.innerHTML = '<span class="err">해당 음력 날짜가 없습니다. '
+        + (leap ? y+"년에는 윤"+m+"월이 없거나 날짜가 맞지 않습니다." : "그달에 "+d+"일이 없을 수 있습니다.")
+        + '</span>';
+      return;
+    }
+    box.innerHTML = "음력 "+y+"년 "+(leap?"윤":"")+m+"월 "+d+"일 → <strong>"+solarLabel(found)+"</strong>"
+      + (isSon(d) ? ' · <span style="color:var(--green);font-weight:900">손없는날</span>' : "");
+    selected = found; viewYear = found.getFullYear(); viewMonth = found.getMonth()+1;
+    renderCalendar(); renderDetail();
+  }
+
+  /* 초기화 */
+  function init(){
+    var yHtml = "", mHtml = "", i;
+    for (i=1990;i<=2040;i++) yHtml += '<option value="'+i+'">'+i+'년</option>';
+    for (i=1;i<=12;i++) mHtml += '<option value="'+i+'">'+i+'월</option>';
+    $("yearSel").innerHTML = yHtml;
+    $("monthSel").innerHTML = mHtml;
+    $("lunarMonth").innerHTML = mHtml;
+    $("lunarYear").value = today.getFullYear();
+    $("lunarMonth").value = String(lunarOf(selectedToday()).month);
+    $("lunarDay").value = lunarOf(selectedToday()).day;
+    var mm = String(today.getMonth()+1).padStart(2,"0"), dd = String(today.getDate()).padStart(2,"0");
+    $("solarInput").value = today.getFullYear()+"-"+mm+"-"+dd;
+
+    $("prevBtn").addEventListener("click", function(){ moveMonth(-1); });
+    $("nextBtn").addEventListener("click", function(){ moveMonth(1); });
+    $("todayBtn").addEventListener("click", function(){
+      var t = selectedToday();
+      viewYear = t.getFullYear(); viewMonth = t.getMonth()+1; selected = t;
+      renderCalendar(); renderDetail();
+    });
+    $("yearSel").addEventListener("change", function(){ viewYear = +this.value; renderCalendar(); });
+    $("monthSel").addEventListener("change", function(){ viewMonth = +this.value; renderCalendar(); });
+    $("solarBtn").addEventListener("click", convertSolar);
+    $("lunarBtn").addEventListener("click", convertLunar);
+    $("copyBtn").addEventListener("click", function(){
+      var l = lunarOf(selected);
+      var text = "양력 "+solarLabel(selected)+" / "+lunarLabel(l)
+               + (isSon(l.day) ? " / 손없는날" : " / 손없는날 아님");
+      function done(){ $("copyMsg").textContent = "복사됐습니다."; }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+      } else fallback();
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch(e) { $("copyMsg").textContent = text; }
+        document.body.removeChild(ta);
+      }
+    });
+
+    renderToday();
+    renderCalendar();
+    renderDetail();
+    renderUpcoming();
+  }
+  init();
+})();
+</script>
+</body>
+</html>

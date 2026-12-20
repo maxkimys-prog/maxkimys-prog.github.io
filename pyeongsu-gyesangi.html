@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="google-adsense-account" content="ca-pub-1898595208920165">
+<meta name="description" content="평과 제곱미터(㎡)를 양방향으로 환산하고, 가로×세로 면적과 아파트 평형별 전용면적을 확인하는 평수 계산기">
+<link rel="icon" href="data:,">
+<title>평수 계산기 — 평 ↔ ㎡ 환산</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1898595208920165" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --surface2:#eef2f7; --ink:#141a22; --muted:#5b6774;
+  --line:#dde4ec; --brand:#0b5ed7; --brand-dark:#0847a3; --accent:#ff7a1a; --accent-soft:#fff1e6;
+  --good:#0a7a42; --shadow:0 10px 30px rgba(16,42,80,.08);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0e1319;--surface:#171f29;--surface2:#1e2936;--ink:#f2f6fb;--muted:#a7b4c2;--line:#2b3948;--brand:#4c9aff;--brand-dark:#2f7de1;--accent:#ff8f3d;--accent-soft:#2a2118;--shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  font-weight:600;line-height:1.55;-webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{font:inherit}
+button{min-height:44px;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
+.hero{padding:26px 4px 18px}
+.hero h1{margin:0;font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;font-weight:900;letter-spacing:-.03em}
+.hero h1 .hl{color:var(--brand)}
+.hero p{margin:12px 0 0;color:var(--muted);font-size:1.05rem;font-weight:700;max-width:42rem}
+.hero .formula{display:inline-block;margin-top:16px;background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;padding:9px 16px;font-weight:900;box-shadow:var(--shadow)}
+.hero .formula b{color:var(--accent)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.grid>*,.stack>*,.card,.field{min-width:0}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1.55fr) minmax(0,.85fr);align-items:start}.side{position:sticky;top:16px}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.card h2{margin:0 0 6px;font-size:1.45rem;font-weight:900;letter-spacing:-.02em}
+.card .sub{margin:0 0 18px;color:var(--muted);font-weight:700;font-size:.95rem}
+.stack{display:grid;gap:18px}
+/* converter */
+.conv{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:stretch}
+@media(min-width:620px){.conv{grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr)}}
+.field{background:var(--surface2);border:2px solid var(--line);border-radius:16px;padding:16px;transition:border-color .15s}
+.field:focus-within{border-color:var(--brand)}
+.field label{display:block;font-size:.92rem;font-weight:900;color:var(--muted);margin-bottom:8px}
+.field .row{display:flex;align-items:baseline;gap:8px}
+.field input{flex:1;min-width:0;width:100%;border:0;background:transparent;color:var(--ink);
+  font-size:clamp(1.9rem,6vw,2.6rem);font-weight:900;letter-spacing:-.02em;outline:none;padding:0;min-height:52px}
+.field .unit{font-size:1.25rem;font-weight:900;color:var(--brand);white-space:nowrap}
+.field .hint{margin-top:6px;font-size:.86rem;color:var(--muted);font-weight:700}
+.swap{align-self:center;justify-self:center;width:52px;height:52px;border-radius:50%;border:0;
+  background:var(--brand);color:#fff;font-size:1.4rem;font-weight:900;line-height:1}
+.swap:active{transform:scale(.94)}
+@media(max-width:619px){.swap{transform:rotate(90deg)}.swap:active{transform:rotate(90deg) scale(.94)}}
+.result-line{margin-top:16px;background:var(--accent-soft);border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;font-size:1.08rem;font-weight:900;text-align:center}
+.result-line b{color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{width:100%;font-size:.88rem;font-weight:900;color:var(--muted)}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+  padding:8px 16px;font-weight:900;min-height:40px}
+.chip:hover,.chip.on{border-color:var(--brand);color:var(--brand);background:var(--surface2)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:900;background:var(--brand);color:#fff}
+.btn.ghost{background:var(--surface2);color:var(--ink);border:1.5px solid var(--line)}
+.btn:active{transform:scale(.97)}
+/* dimension */
+.dim{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:8px;align-items:end}
+.dim .x{text-align:center;font-size:1.5rem;font-weight:900;color:var(--muted);padding-bottom:14px}
+.dim .field input{font-size:1.8rem;min-height:44px}
+.unit-toggle{display:inline-flex;background:var(--surface2);border:1.5px solid var(--line);border-radius:999px;padding:4px;margin-bottom:14px}
+.unit-toggle button{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:7px 18px;font-weight:900;min-height:38px}
+.unit-toggle button.on{background:var(--brand);color:#fff}
+.dim-result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
+.dim-result .box{background:var(--surface2);border-radius:14px;padding:16px;text-align:center}
+.dim-result .box small{display:block;color:var(--muted);font-weight:900;font-size:.85rem}
+.dim-result .box strong{display:block;font-size:1.7rem;font-weight:900;letter-spacing:-.02em;margin-top:2px}
+.dim-result .box strong em{font-style:normal;color:var(--brand);font-size:1.05rem}
+.viz{margin-top:16px;display:flex;align-items:center;gap:16px}
+.viz .rect-wrap{flex:0 0 150px;height:110px;display:flex;align-items:center;justify-content:center;background:var(--surface2);border-radius:14px}
+.viz .rect{background:linear-gradient(135deg,var(--brand),var(--accent));border-radius:6px;min-width:14px;min-height:14px;transition:width .2s,height .2s}
+.viz p{margin:0;color:var(--muted);font-weight:700;font-size:.92rem}
+/* table */
+.table-wrap{overflow:hidden;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:.98rem}
+th,td{padding:12px 14px;text-align:right;font-weight:800}
+th{background:var(--surface2);font-weight:900;color:var(--muted);font-size:.88rem}
+th:first-child,td:first-child{text-align:left}
+tbody tr{border-top:1px solid var(--line);cursor:pointer}
+tbody tr:hover{background:var(--surface2)}
+tbody tr.on{background:var(--accent-soft)}
+td .tag{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:1px 9px;font-size:.76rem;font-weight:900;margin-left:6px;vertical-align:2px}
+.note{margin:14px 2px 0;color:var(--muted);font-size:.9rem;font-weight:700}
+/* quick ref */
+.ref{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:620px){.ref{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ref button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 6px;font-weight:900}
+.ref button small{display:block;color:var(--muted);font-weight:800;font-size:.82rem;margin-top:2px}
+.ref button:hover{border-color:var(--brand)}
+/* faq */
+details{border-top:1px solid var(--line);padding:6px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:900;padding:12px 2px;min-height:44px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--brand);font-size:1.2rem}
+details[open] summary::after{content:"−"}
+details p{margin:0 2px 14px;color:var(--muted);font-weight:700}
+/* ads + coupang */
+.ad{border:1.5px dashed var(--line);border-radius:14px;background:var(--surface);
+  min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  color:var(--muted);text-align:center;padding:18px}
+.ad .ad-label{font-size:.72rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;
+  border:1px solid var(--line);border-radius:4px;padding:1px 7px}
+.ad .ad-body{font-weight:800;font-size:.92rem}
+.ad.tall{min-height:260px}
+.coupang{border:2px solid var(--accent);border-radius:var(--radius);background:var(--surface);padding:20px;box-shadow:var(--shadow)}
+.coupang h2{margin:0 0 4px;font-size:1.2rem;font-weight:900}
+.coupang .cp-label{font-size:.72rem;font-weight:900;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+.coupang ul{margin:12px 0;padding:0;list-style:none;display:grid;gap:8px}
+.coupang li{background:var(--accent-soft);border-radius:10px;padding:11px 14px;font-weight:900}
+.coupang li small{display:block;color:var(--muted);font-weight:700}
+.coupang .disclosure{margin:14px 0 0;font-size:.84rem;color:var(--muted);font-weight:700;line-height:1.6}
+footer{margin-top:28px;color:var(--muted);font-size:.88rem;font-weight:700;text-align:center;line-height:1.7}
+.toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,80px);background:var(--ink);color:var(--bg);font-weight:900;
+  border-radius:999px;padding:12px 22px;opacity:0;transition:.25s;z-index:50;pointer-events:none;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>평수 계산기<br><span class="hl">평 ↔ ㎡</span> 바로 환산</h1>
+    <p>아파트 평형, 방 크기, 땅 면적까지. 숫자를 입력하면 반대쪽이 즉시 계산됩니다.</p>
+    <span class="formula">1평 = <b>3.3058㎡</b> &nbsp;·&nbsp; 1㎡ = <b>0.3025평</b></span>
+  </header>
+
+  <div class="ad" aria-label="광고 영역">
+    <span class="ad-label">광고</span>
+    <span class="ad-body">광고 영역</span>
+  </div>
+
+  <div class="grid" style="margin-top:18px">
+    <main class="stack">
+
+      <!-- 양방향 환산 -->
+      <section class="card" aria-labelledby="conv-title">
+        <h2 id="conv-title">평 ↔ 제곱미터 환산</h2>
+        <p class="sub">어느 쪽에 입력해도 반대쪽이 자동으로 바뀝니다.</p>
+        <div class="conv">
+          <div class="field">
+            <label for="pyeong">평</label>
+            <div class="row"><input id="pyeong" type="text" inputmode="decimal" autocomplete="off" value="34" aria-label="평 입력"><span class="unit">평</span></div>
+            <div class="hint" id="pyeong-hint"></div>
+          </div>
+          <button class="swap" id="swap" type="button" aria-label="평과 제곱미터 자리 바꾸기">⇄</button>
+          <div class="field">
+            <label for="sqm">제곱미터</label>
+            <div class="row"><input id="sqm" type="text" inputmode="decimal" autocomplete="off" aria-label="제곱미터 입력"><span class="unit">㎡</span></div>
+            <div class="hint" id="sqm-hint"></div>
+          </div>
+        </div>
+        <div class="result-line" id="result-line" aria-live="polite"></div>
+        <div class="chips" id="chips">
+          <span>자주 찾는 평수</span>
+        </div>
+        <div class="actions">
+          <button class="btn" id="copy" type="button">결과 복사하기</button>
+          <button class="btn ghost" id="clear" type="button">지우기</button>
+        </div>
+      </section>
+
+      <div class="ad" aria-label="광고 영역">
+        <span class="ad-label">광고</span>
+        <span class="ad-body">광고 영역</span>
+      </div>
+
+      <!-- 가로×세로 -->
+      <section class="card" aria-labelledby="dim-title">
+        <h2 id="dim-title">가로 × 세로 면적 계산</h2>
+        <p class="sub">방·거실·땅의 가로와 세로 길이를 넣으면 면적이 나옵니다.</p>
+        <div class="unit-toggle" role="group" aria-label="길이 단위 선택">
+          <button type="button" id="unit-m" class="on">미터 (m)</button>
+          <button type="button" id="unit-cm">센티미터 (cm)</button>
+        </div>
+        <div class="dim">
+          <div class="field">
+            <label for="width">가로</label>
+            <div class="row"><input id="width" type="text" inputmode="decimal" autocomplete="off" value="4" aria-label="가로 길이"><span class="unit" id="width-unit">m</span></div>
+          </div>
+          <div class="x">×</div>
+          <div class="field">
+            <label for="height">세로</label>
+            <div class="row"><input id="height" type="text" inputmode="decimal" autocomplete="off" value="3" aria-label="세로 길이"><span class="unit" id="height-unit">m</span></div>
+          </div>
+        </div>
+        <div class="dim-result">
+          <div class="box"><small>면적 (제곱미터)</small><strong id="dim-sqm">–</strong></div>
+          <div class="box"><small>면적 (평)</small><strong id="dim-pyeong">–</strong></div>
+        </div>
+        <div class="viz">
+          <div class="rect-wrap"><div class="rect" id="rect"></div></div>
+          <p id="viz-text"></p>
+        </div>
+        <div class="actions">
+          <button class="btn ghost" id="dim-to-conv" type="button">이 면적을 위 환산기에 넣기</button>
+        </div>
+      </section>
+
+      <!-- 아파트 표 -->
+      <section class="card" aria-labelledby="apt-title">
+        <h2 id="apt-title">아파트 평형별 전용면적 표</h2>
+        <p class="sub">행을 누르면 위 환산기에 전용면적이 입력됩니다.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>흔히 부르는 평형</th><th>전용면적</th><th>전용 평수</th></tr></thead>
+            <tbody id="apt-body"></tbody>
+          </table>
+        </div>
+        <p class="note">“34평형”처럼 부르는 평형은 보통 발코니 등을 포함한 <b>공급면적</b> 기준이고, 실제로 쓰는 <b>전용면적</b>은 그보다 작습니다. 전용률(공급면적 대비 전용면적 비율)은 단지·구조마다 달라서, 같은 평형이라도 전용면적이 조금씩 다를 수 있습니다. 계약 전에는 등기부·건축물대장의 전용면적을 확인하세요.</p>
+      </section>
+
+      <div class="ad" aria-label="광고 영역">
+        <span class="ad-label">광고</span>
+        <span class="ad-body">광고 영역</span>
+      </div>
+
+      <!-- 빠른 참조 -->
+      <section class="card" aria-labelledby="ref-title">
+        <h2 id="ref-title">평수 빠른 참조표</h2>
+        <p class="sub">눌러서 바로 환산해 보세요.</p>
+        <div class="ref" id="ref"></div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="card" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <details>
+          <summary>1평은 정확히 몇 ㎡인가요?</summary>
+          <p>1평은 400/121㎡, 즉 약 3.305785㎡입니다. 반대로 1㎡는 0.3025평입니다. 이 계산기는 이 정확한 값을 사용합니다.</p>
+        </details>
+        <details>
+          <summary>34평 아파트의 전용면적은 왜 84㎡인가요?</summary>
+          <p>“34평형”은 공급면적(약 112㎡) 기준 이름이고, 현관 안쪽 실제 생활 공간인 전용면적은 보통 84㎡(약 25.4평)입니다. 그래서 전용 84㎡를 “국민평형”이라고 부릅니다.</p>
+        </details>
+        <details>
+          <summary>전용면적과 공급면적, 계약면적은 뭐가 다른가요?</summary>
+          <p>전용면적은 세대 안에서만 쓰는 면적, 공급면적은 전용면적에 계단·복도 등 공용면적 일부를 더한 면적, 계약면적은 공급면적에 주차장 등 기타 공용면적까지 더한 면적입니다. 분양가·관리비는 주로 공급·계약면적 기준으로 매겨집니다.</p>
+        </details>
+        <details>
+          <summary>방 크기를 재서 평수로 바꾸려면요?</summary>
+          <p>위 “가로 × 세로 면적 계산”에 가로·세로 길이를 미터나 센티미터로 넣으면 ㎡와 평이 함께 나옵니다. 예를 들어 4m × 3m 방은 12㎡, 약 3.63평입니다.</p>
+        </details>
+        <details>
+          <summary>땅 100평은 몇 ㎡인가요?</summary>
+          <p>100평 × 3.305785 = 약 330.58㎡입니다. 위 환산기에 100을 넣으면 바로 확인할 수 있습니다.</p>
+        </details>
+      </section>
+
+    </main>
+
+    <aside class="side stack">
+      <div class="ad tall" aria-label="광고 영역">
+        <span class="ad-label">광고</span>
+        <span class="ad-body">광고 영역</span>
+      </div>
+
+      <section class="coupang" aria-labelledby="cp-title">
+        <span class="cp-label">쿠팡 파트너스</span>
+        <h2 id="cp-title">면적 잴 때 같이 보면 좋은 것</h2>
+        <ul>
+          <li>레이저 거리측정기<small>방 가로·세로를 혼자서도 정확하게</small></li>
+          <li>줄자 · 방수 매트<small>이사 전 가구 배치 실측용</small></li>
+          <li>바닥재 · 장판<small>평수에 맞춰 주문 수량 계산</small></li>
+        </ul>
+        <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </section>
+
+      <div class="ad tall" aria-label="광고 영역">
+        <span class="ad-label">광고</span>
+        <span class="ad-body">광고 영역</span>
+      </div>
+    </aside>
+  </div>
+
+  <div class="ad" style="margin-top:18px" aria-label="광고 영역">
+    <span class="ad-label">광고</span>
+    <span class="ad-body">광고 영역</span>
+  </div>
+
+  <footer>
+    1평 = 3.305785㎡ (400/121㎡) 기준으로 계산합니다.<br>
+    아파트 평형 표는 일반적인 기준이며, 실제 전용면적은 단지마다 다를 수 있습니다.
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var PYEONG_TO_SQM = 400/121;      // 3.305785123966942
+  var SQM_TO_PYEONG = 121/400;      // 0.3025
+
+  var pyeongEl = document.getElementById("pyeong");
+  var sqmEl = document.getElementById("sqm");
+  var resultLine = document.getElementById("result-line");
+  var pyeongHint = document.getElementById("pyeong-hint");
+  var sqmHint = document.getElementById("sqm-hint");
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+
+  function parseNum(v){
+    if (typeof v !== "string") return NaN;
+    var cleaned = v.replace(/,/g,"").trim();
+    if (cleaned === "" || cleaned === "." || cleaned === "-") return NaN;
+    var n = Number(cleaned);
+    return isFinite(n) ? n : NaN;
+  }
+  function fmt(n, digits){
+    if (!isFinite(n)) return "–";
+    var d = (digits === undefined) ? 2 : digits;
+    return n.toLocaleString("ko-KR",{minimumFractionDigits:d, maximumFractionDigits:d});
+  }
+  function fmtTrim(n){
+    if (!isFinite(n)) return "–";
+    var s = n.toLocaleString("ko-KR",{minimumFractionDigits:0, maximumFractionDigits:4});
+    return s;
+  }
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2200);
+  }
+
+  var lastSource = "pyeong"; // which side the user edited last
+
+  function renderResult(p, s){
+    if (isNaN(p) || isNaN(s)){
+      resultLine.innerHTML = "숫자를 입력하면 여기에 결과가 표시됩니다.";
+      pyeongHint.textContent = "";
+      sqmHint.textContent = "";
+      return;
+    }
+    resultLine.innerHTML = "<b>" + fmtTrim(p) + "평</b> = <b>" + fmt(s) + "㎡</b>";
+    pyeongHint.textContent = "약 " + fmt(s) + "㎡";
+    sqmHint.textContent = "약 " + fmt(p) + "평";
+  }
+
+  function fromPyeong(){
+    lastSource = "pyeong";
+    var p = parseNum(pyeongEl.value);
+    if (isNaN(p)){ sqmEl.value = ""; renderResult(NaN, NaN); markChips(NaN); return; }
+    var s = p * PYEONG_TO_SQM;
+    sqmEl.value = fmtTrim(Math.round(s*100)/100);
+    renderResult(p, s);
+    markChips(p);
+  }
+  function fromSqm(){
+    lastSource = "sqm";
+    var s = parseNum(sqmEl.value);
+    if (isNaN(s)){ pyeongEl.value = ""; renderResult(NaN, NaN); markChips(NaN); return; }
+    var p = s * SQM_TO_PYEONG;
+    pyeongEl.value = fmtTrim(Math.round(p*100)/100);
+    renderResult(p, s);
+    markChips(p);
+  }
+
+  pyeongEl.addEventListener("input", fromPyeong);
+  sqmEl.addEventListener("input", fromSqm);
+
+  document.getElementById("swap").addEventListener("click", function(){
+    var p = parseNum(pyeongEl.value), s = parseNum(sqmEl.value);
+    if (isNaN(p) && isNaN(s)) return;
+    // move the sqm value into the pyeong field's role by swapping raw values,
+    // then recompute from the side that now holds the former sqm number
+    var oldP = pyeongEl.value, oldS = sqmEl.value;
+    pyeongEl.value = oldS;
+    sqmEl.value = oldP;
+    if (lastSource === "pyeong") fromSqm(); else fromPyeong();
+    showToast("자리를 바꿨어요.");
+  });
+
+  document.getElementById("clear").addEventListener("click", function(){
+    pyeongEl.value = ""; sqmEl.value = "";
+    renderResult(NaN, NaN); markChips(NaN);
+    pyeongEl.focus();
+  });
+
+  document.getElementById("copy").addEventListener("click", function(){
+    var p = parseNum(pyeongEl.value), s = parseNum(sqmEl.value);
+    if (isNaN(p) || isNaN(s)){ showToast("먼저 숫자를 입력해 주세요."); return; }
+    var text = fmtTrim(p) + "평 = " + fmt(s) + "㎡";
+    function done(){ showToast("복사했어요: " + text); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ showToast(text); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* quick chips */
+  var chipValues = [10, 18, 24, 25, 32, 34, 40, 50, 100];
+  var chipsEl = document.getElementById("chips");
+  var chipBtns = [];
+  chipValues.forEach(function(v){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = v + "평";
+    b.addEventListener("click", function(){
+      pyeongEl.value = String(v);
+      fromPyeong();
+    });
+    chipsEl.appendChild(b);
+    chipBtns.push({v:v, el:b});
+  });
+  function markChips(p){
+    chipBtns.forEach(function(c){
+      c.el.classList.toggle("on", !isNaN(p) && Math.abs(p - c.v) < 0.001);
+    });
+  }
+
+  /* dimension calculator */
+  var widthEl = document.getElementById("width");
+  var heightEl = document.getElementById("height");
+  var dimSqm = document.getElementById("dim-sqm");
+  var dimPyeong = document.getElementById("dim-pyeong");
+  var rect = document.getElementById("rect");
+  var vizText = document.getElementById("viz-text");
+  var unit = "m"; // or "cm"
+  var unitM = document.getElementById("unit-m");
+  var unitCm = document.getElementById("unit-cm");
+
+  function setUnit(u){
+    if (u === unit) return;
+    var w = parseNum(widthEl.value), h = parseNum(heightEl.value);
+    var factor = (u === "cm") ? 100 : 0.01;
+    if (!isNaN(w)) widthEl.value = fmtTrim(Math.round(w*factor*100)/100);
+    if (!isNaN(h)) heightEl.value = fmtTrim(Math.round(h*factor*100)/100);
+    unit = u;
+    unitM.classList.toggle("on", u === "m");
+    unitCm.classList.toggle("on", u === "cm");
+    document.getElementById("width-unit").textContent = u;
+    document.getElementById("height-unit").textContent = u;
+    calcDim();
+  }
+  unitM.addEventListener("click", function(){ setUnit("m"); });
+  unitCm.addEventListener("click", function(){ setUnit("cm"); });
+
+  var dimAreaSqm = NaN;
+  function calcDim(){
+    var w = parseNum(widthEl.value), h = parseNum(heightEl.value);
+    if (isNaN(w) || isNaN(h) || w < 0 || h < 0){
+      dimAreaSqm = NaN;
+      dimSqm.textContent = "–"; dimPyeong.textContent = "–";
+      vizText.textContent = "가로와 세로 길이를 입력해 주세요.";
+      rect.style.width = "14px"; rect.style.height = "14px";
+      return;
+    }
+    var wm = (unit === "cm") ? w/100 : w;
+    var hm = (unit === "cm") ? h/100 : h;
+    dimAreaSqm = wm * hm;
+    var p = dimAreaSqm * SQM_TO_PYEONG;
+    dimSqm.innerHTML = fmt(dimAreaSqm) + " <em>㎡</em>";
+    dimPyeong.innerHTML = fmt(p) + " <em>평</em>";
+    var perimeter = 2*(wm+hm);
+    vizText.innerHTML = "가로 <b>" + fmtTrim(wm) + "m</b> × 세로 <b>" + fmtTrim(hm) + "m</b><br>둘레는 약 " + fmt(perimeter) + "m예요.";
+    var maxW = 130, maxH = 92;
+    var ratio = (hm === 0) ? 1 : wm/hm;
+    var rw, rh;
+    if (ratio >= maxW/maxH){ rw = maxW; rh = Math.max(14, maxW/ratio); }
+    else { rh = maxH; rw = Math.max(14, maxH*ratio); }
+    rect.style.width = rw + "px";
+    rect.style.height = rh + "px";
+  }
+  widthEl.addEventListener("input", calcDim);
+  heightEl.addEventListener("input", calcDim);
+
+  document.getElementById("dim-to-conv").addEventListener("click", function(){
+    if (isNaN(dimAreaSqm)){ showToast("먼저 가로·세로를 입력해 주세요."); return; }
+    sqmEl.value = fmtTrim(Math.round(dimAreaSqm*100)/100);
+    fromSqm();
+    window.scrollTo({top:0, behavior:"smooth"});
+    showToast("환산기에 넣었어요.");
+  });
+
+  /* apartment table */
+  var aptRows = [
+    {name:"16평형", sqm:39},
+    {name:"20평형", sqm:49},
+    {name:"24평형", sqm:59},
+    {name:"30평형", sqm:74},
+    {name:"34평형", sqm:84, tag:"국민평형"},
+    {name:"40평형", sqm:99},
+    {name:"45평형", sqm:114},
+    {name:"52평형", sqm:134},
+    {name:"63평형", sqm:164}
+  ];
+  var aptBody = document.getElementById("apt-body");
+  aptRows.forEach(function(r){
+    var tr = document.createElement("tr");
+    tr.setAttribute("tabindex","0");
+    tr.setAttribute("role","button");
+    tr.setAttribute("aria-label", r.name + " 전용면적 " + r.sqm + "제곱미터 환산하기");
+    var p = r.sqm * SQM_TO_PYEONG;
+    tr.innerHTML =
+      "<td>" + r.name + (r.tag ? '<span class="tag">' + r.tag + "</span>" : "") + "</td>" +
+      "<td>" + r.sqm + "㎡</td>" +
+      "<td>" + fmt(p,1) + "평</td>";
+    function pick(){
+      var rows = aptBody.querySelectorAll("tr");
+      rows.forEach(function(x){ x.classList.remove("on"); });
+      tr.classList.add("on");
+      sqmEl.value = String(r.sqm);
+      fromSqm();
+      window.scrollTo({top:0, behavior:"smooth"});
+      showToast(r.name + " 전용 " + r.sqm + "㎡ = 약 " + fmt(p) + "평");
+    }
+    tr.addEventListener("click", pick);
+    tr.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " "){ e.preventDefault(); pick(); }
+    });
+    aptBody.appendChild(tr);
+  });
+
+  /* quick reference */
+  var refValues = [1,2,3,5,10,15,20,25,30,34,40,50];
+  var refEl = document.getElementById("ref");
+  refValues.forEach(function(v){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = v + "평<small>" + fmt(v*PYEONG_TO_SQM) + "㎡</small>";
+    b.addEventListener("click", function(){
+      pyeongEl.value = String(v);
+      fromPyeong();
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+    refEl.appendChild(b);
+  });
+
+  /* init */
+  fromPyeong();
+  calcDim();
+})();
+</script>
+</body>
+</html>

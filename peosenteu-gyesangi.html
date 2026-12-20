@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="백분율, 증감률, 할인율과 할인가를 바로 계산하는 퍼센트 계산기. 입력하면 결과가 즉시 나옵니다.">
+<meta name="google-adsense-account" content="ca-pub-1898595208920165">
+<link rel="icon" href="data:,">
+<title>퍼센트 계산기 | 백분율·증감률·할인율 계산</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1898595208920165" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#f4f6fb; --card:#fff; --ink:#111827; --sub:#5b6472; --line:#e2e7f0;
+  --blue:#346aff; --blue-dark:#1f4fd6; --blue-soft:#eaf0ff;
+  --red:#e60023; --green:#0a8a4b; --amber:#b45309;
+  --ad-bg:#f8fafc; --shadow:0 10px 30px rgba(17,24,39,.08);
+  --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1117;--card:#161c26;--ink:#f2f5fa;--sub:#a5b0c0;--line:#283244;
+  --blue:#6b93ff;--blue-dark:#8fb0ff;--blue-soft:#1c2a4a;--ad-bg:#121926;
+  --shadow:0 10px 30px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-weight:500;letter-spacing:-.02em;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,select{font:inherit}
+button,[role="button"],input{min-height:44px}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 56px}
+
+/* header */
+.top{display:flex;align-items:center;gap:10px;padding:6px 2px 14px}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--blue);color:#fff;
+  display:grid;place-items:center;font-size:24px;font-weight:900;flex:none}
+.top b{font-size:19px;font-weight:900;letter-spacing:-.04em}
+.top span{display:block;font-size:12.5px;color:var(--sub);font-weight:600}
+.hero{background:linear-gradient(135deg,#346aff,#1f4fd6 55%,#173a9e);color:#fff;
+  border-radius:22px;padding:30px 24px 26px;box-shadow:var(--shadow)}
+.hero h1{margin:0;font-size:clamp(30px,6vw,44px);font-weight:900;letter-spacing:-.05em;line-height:1.12}
+.hero p{margin:10px 0 0;font-size:16px;font-weight:600;opacity:.93;max-width:34em}
+.hero .chips{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.hero .chips a{color:#fff;text-decoration:none;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.35);padding:9px 14px;border-radius:999px;
+  font-weight:800;font-size:14px;display:inline-flex;align-items:center;min-height:40px}
+
+/* ad slots */
+.ad{margin:20px 0;background:var(--ad-bg);border:1.5px dashed var(--line);
+  border-radius:14px;min-height:110px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:4px;padding:18px;text-align:center}
+.ad.tall{min-height:250px}
+.ad .tag{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--sub);
+  border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--card)}
+.ad p{margin:2px 0 0;color:var(--sub);font-size:13.5px;font-weight:600}
+
+/* calculator */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:22px;margin:20px 0;scroll-margin-top:16px}
+.card h2{margin:0;font-size:24px;font-weight:900;letter-spacing:-.04em}
+.card .desc{margin:6px 0 18px;color:var(--sub);font-size:14.5px;font-weight:600}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:2px solid var(--line);background:var(--card);color:var(--sub);
+  border-radius:999px;padding:9px 16px;font-weight:800;font-size:14.5px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.field{min-width:0}
+.field label{display:block;font-size:13.5px;font-weight:800;color:var(--sub);margin-bottom:7px}
+.inputbox{display:flex;align-items:center;border:2px solid var(--line);border-radius:14px;
+  background:var(--card);overflow:hidden;transition:border-color .15s}
+.inputbox:focus-within{border-color:var(--blue)}
+.inputbox input{flex:1;min-width:0;width:100%;border:0;outline:0;background:transparent;color:var(--ink);
+  padding:13px 14px;font-size:20px;font-weight:800;letter-spacing:-.02em;text-align:right}
+.inputbox .unit{padding:0 14px 0 2px;color:var(--sub);font-weight:800;font-size:15px;flex:none}
+.quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.quick button{border:1px solid var(--line);background:var(--blue-soft);color:var(--blue-dark);
+  border-radius:999px;padding:6px 13px;font-size:13px;font-weight:800;cursor:pointer;min-height:36px}
+.result{margin-top:18px;background:var(--blue-soft);border-radius:16px;padding:20px;text-align:center}
+.result .label{font-size:13.5px;font-weight:800;color:var(--blue-dark)}
+.result .value{font-size:clamp(32px,7vw,46px);font-weight:900;letter-spacing:-.05em;
+  color:var(--blue-dark);line-height:1.15;word-break:break-all;margin-top:2px}
+.result .formula{margin-top:8px;font-size:14px;color:var(--sub);font-weight:700;word-break:break-all}
+.result .value.up{color:var(--red)} .result .value.down{color:var(--blue-dark)}
+.subresults{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.subresults div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.subresults span{display:block;font-size:12.5px;font-weight:800;color:var(--sub)}
+.subresults b{font-size:18px;font-weight:900;letter-spacing:-.03em;word-break:break-all}
+.actions{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
+.btn{flex:1;min-width:130px;border:0;border-radius:13px;padding:13px;font-weight:900;
+  font-size:15.5px;cursor:pointer;background:var(--blue);color:#fff}
+.btn.ghost{background:var(--card);color:var(--sub);border:2px solid var(--line)}
+.btn:active{transform:translateY(1px)}
+.err{color:var(--red);font-weight:800;font-size:14px;margin-top:10px;min-height:20px;text-align:center}
+
+/* content */
+.info h3{margin:22px 0 8px;font-size:18px;font-weight:900;letter-spacing:-.03em}
+.info h3:first-child{margin-top:0}
+.info p,.info li{color:var(--sub);font-weight:600;font-size:15px}
+.info ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+th{background:var(--blue-soft);font-weight:900}
+td{font-weight:600;color:var(--sub)} td:first-child{color:var(--ink);font-weight:800}
+details{border:1px solid var(--line);border-radius:13px;padding:4px 16px;margin-top:10px;background:var(--card)}
+summary{font-weight:900;cursor:pointer;padding:12px 0;min-height:44px;display:flex;align-items:center}
+details p{margin:0 0 14px;color:var(--sub);font-weight:600;font-size:14.5px}
+
+/* coupang */
+.coupang{border:2px solid var(--line)}
+.coupang .banner{margin-top:14px;border:1.5px dashed var(--line);border-radius:14px;
+  background:var(--ad-bg);min-height:120px;display:flex;flex-direction:column;gap:4px;
+  align-items:center;justify-content:center;padding:18px;text-align:center}
+.coupang .banner b{font-size:17px;font-weight:900}
+.coupang .banner p{margin:0;color:var(--sub);font-size:13.5px;font-weight:600}
+.disclosure{margin-top:14px;font-size:13px;color:var(--sub);font-weight:600;
+  background:var(--ad-bg);border-radius:10px;padding:12px 14px}
+footer{text-align:center;color:var(--sub);font-size:13px;font-weight:600;padding:26px 10px 6px}
+.toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,80px);background:#111827;color:#fff;font-weight:800;font-size:14.5px;
+  padding:13px 20px;border-radius:999px;opacity:0;transition:.25s;z-index:50;pointer-events:none;
+  max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@media(max-width:560px){
+  .fields{grid-template-columns:minmax(0,1fr)}
+  .card{padding:18px 16px}
+  .hero{padding:24px 18px}
+  .ad.tall{min-height:200px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="logo" aria-hidden="true">%</div>
+    <div><b>퍼센트 계산기</b><span>백분율 · 증감률 · 할인율 한 번에</span></div>
+  </div>
+
+  <header class="hero">
+    <h1>퍼센트 계산기</h1>
+    <p>숫자만 넣으면 백분율, 증감률, 할인율과 할인가가 바로 나옵니다. 계산 버튼을 누를 필요 없이 입력하는 즉시 계산돼요.</p>
+    <nav class="chips">
+      <a href="#percent">백분율 계산</a>
+      <a href="#change">증감률 계산</a>
+      <a href="#discount">할인율·할인가</a>
+    </nav>
+  </header>
+
+  <!-- 광고 1: 상단 -->
+  <div class="ad" aria-label="광고 영역">
+    <span class="tag">AD · 광고</span>
+    <p>광고 영역 (상단 배너)</p>
+  </div>
+
+  <!-- 1. 백분율 -->
+  <section class="card" id="percent">
+    <h2>백분율 계산</h2>
+    <p class="desc">전체의 몇 퍼센트인지, 어떤 수의 몇 퍼센트가 얼마인지 계산합니다.</p>
+    <div class="tabs" role="tablist" aria-label="백분율 계산 방식">
+      <button class="tab" role="tab" aria-selected="true" data-mode="ratio">A는 B의 몇 %?</button>
+      <button class="tab" role="tab" aria-selected="false" data-mode="of">B의 A%는 얼마?</button>
+      <button class="tab" role="tab" aria-selected="false" data-mode="plusminus">A에서 B% 증가·감소</button>
+    </div>
+    <div class="fields">
+      <div class="field">
+        <label id="p-label-a" for="p-a">부분값 (A)</label>
+        <div class="inputbox"><input id="p-a" inputmode="decimal" autocomplete="off" value="30"><span class="unit" id="p-unit-a"></span></div>
+      </div>
+      <div class="field">
+        <label id="p-label-b" for="p-b">전체값 (B)</label>
+        <div class="inputbox"><input id="p-b" inputmode="decimal" autocomplete="off" value="200"><span class="unit" id="p-unit-b"></span></div>
+      </div>
+    </div>
+    <div class="quick" id="p-quick" aria-label="자주 쓰는 퍼센트"></div>
+    <div class="result" aria-live="polite">
+      <div class="label" id="p-result-label">결과</div>
+      <div class="value" id="p-result">15%</div>
+      <div class="formula" id="p-formula"></div>
+      <div class="subresults" id="p-sub"></div>
+    </div>
+    <div class="err" id="p-err"></div>
+    <div class="actions">
+      <button class="btn" data-copy="p">결과 복사하기</button>
+      <button class="btn ghost" data-reset="p">초기화</button>
+    </div>
+  </section>
+
+  <!-- 광고 2: 중간 -->
+  <div class="ad tall" aria-label="광고 영역">
+    <span class="tag">AD · 광고</span>
+    <p>광고 영역 (본문 중간)</p>
+  </div>
+
+  <!-- 2. 증감률 -->
+  <section class="card" id="change">
+    <h2>증감률 계산</h2>
+    <p class="desc">기준값에서 비교값으로 얼마나 늘거나 줄었는지 퍼센트로 계산합니다. 주가·매출·몸무게 변화에 써 보세요.</p>
+    <div class="fields">
+      <div class="field">
+        <label for="c-before">기준값 (이전)</label>
+        <div class="inputbox"><input id="c-before" inputmode="decimal" autocomplete="off" value="100,000"></div>
+      </div>
+      <div class="field">
+        <label for="c-after">비교값 (이후)</label>
+        <div class="inputbox"><input id="c-after" inputmode="decimal" autocomplete="off" value="125,000"></div>
+      </div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="label" id="c-result-label">증감률</div>
+      <div class="value up" id="c-result">+25%</div>
+      <div class="formula" id="c-formula"></div>
+      <div class="subresults" id="c-sub"></div>
+    </div>
+    <div class="err" id="c-err"></div>
+    <div class="actions">
+      <button class="btn" data-copy="c">결과 복사하기</button>
+      <button class="btn ghost" data-reset="c">초기화</button>
+    </div>
+  </section>
+
+  <!-- 광고 3: 중간 -->
+  <div class="ad" aria-label="광고 영역">
+    <span class="tag">AD · 광고</span>
+    <p>광고 영역 (본문 중간)</p>
+  </div>
+
+  <!-- 3. 할인 -->
+  <section class="card" id="discount">
+    <h2>할인율 · 할인가 계산</h2>
+    <p class="desc">정가와 할인율로 실제 결제 금액을 구하거나, 할인가를 보고 할인율이 몇 퍼센트인지 거꾸로 계산합니다.</p>
+    <div class="tabs" role="tablist" aria-label="할인 계산 방식">
+      <button class="tab" role="tab" aria-selected="true" data-dmode="price">정가 + 할인율 → 할인가</button>
+      <button class="tab" role="tab" aria-selected="false" data-dmode="rate">정가 + 할인가 → 할인율</button>
+      <button class="tab" role="tab" aria-selected="false" data-dmode="origin">할인가 + 할인율 → 정가</button>
+    </div>
+    <div class="fields">
+      <div class="field">
+        <label id="d-label-a" for="d-a">정가</label>
+        <div class="inputbox"><input id="d-a" inputmode="decimal" autocomplete="off" value="59,000"><span class="unit" id="d-unit-a">원</span></div>
+      </div>
+      <div class="field">
+        <label id="d-label-b" for="d-b">할인율</label>
+        <div class="inputbox"><input id="d-b" inputmode="decimal" autocomplete="off" value="30"><span class="unit" id="d-unit-b">%</span></div>
+      </div>
+    </div>
+    <div class="quick" id="d-quick" aria-label="자주 쓰는 할인율"></div>
+    <div class="result" aria-live="polite">
+      <div class="label" id="d-result-label">할인가</div>
+      <div class="value" id="d-result">41,300원</div>
+      <div class="formula" id="d-formula"></div>
+      <div class="subresults" id="d-sub"></div>
+    </div>
+    <div class="err" id="d-err"></div>
+    <div class="actions">
+      <button class="btn" data-copy="d">결과 복사하기</button>
+      <button class="btn ghost" data-reset="d">초기화</button>
+    </div>
+  </section>
+
+  <!-- 광고 4: 본문 하단 -->
+  <div class="ad tall" aria-label="광고 영역">
+    <span class="tag">AD · 광고</span>
+    <p>광고 영역 (본문 하단)</p>
+  </div>
+
+  <!-- 사용법 / 공식 -->
+  <section class="card info">
+    <h2>퍼센트 계산 공식</h2>
+    <p class="desc">계산기가 어떤 식으로 계산하는지 정리했어요.</p>
+    <table>
+      <tr><th>계산</th><th>공식</th><th>예시</th></tr>
+      <tr><td>백분율</td><td>부분값 ÷ 전체값 × 100</td><td>30 ÷ 200 × 100 = 15%</td></tr>
+      <tr><td>어떤 수의 몇 %</td><td>기준값 × 퍼센트 ÷ 100</td><td>200의 15% = 30</td></tr>
+      <tr><td>증감률</td><td>(비교값 − 기준값) ÷ 기준값 × 100</td><td>100 → 125 = +25%</td></tr>
+      <tr><td>할인가</td><td>정가 × (1 − 할인율 ÷ 100)</td><td>59,000원 30% 할인 = 41,300원</td></tr>
+      <tr><td>할인율</td><td>(정가 − 할인가) ÷ 정가 × 100</td><td>59,000 → 41,300 = 30% 할인</td></tr>
+    </table>
+
+    <h3>자주 묻는 질문</h3>
+    <details>
+      <summary>50% 할인 후 또 50% 할인하면 100% 할인인가요?</summary>
+      <p>아니요. 첫 할인 후 남은 금액에서 다시 50%가 빠지므로 총 할인율은 75%입니다. 10,000원 상품이면 5,000원이 된 뒤 다시 2,500원이 돼요. 위 계산기에서 &lsquo;A에서 B% 증가·감소&rsquo;로 두 번 계산해 확인할 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>퍼센트(%)와 퍼센트포인트(%p)는 뭐가 다른가요?</summary>
+      <p>금리가 2%에서 3%로 오르면 1%p(퍼센트포인트) 오른 것이고, 비율로는 50% 오른 것입니다. 증감률 계산기에 2와 3을 넣으면 +50%로 나와요.</p>
+    </details>
+    <details>
+      <summary>결과 소수점은 몇 자리까지 나오나요?</summary>
+      <p>소수점 아래 최대 4자리까지 표시하고, 그 뒤는 반올림합니다. 금액은 원 단위로 반올림해 보여 줍니다.</p>
+    </details>
+  </section>
+
+  <!-- 쿠팡 파트너스 -->
+  <section class="card coupang" aria-label="쿠팡 파트너스">
+    <h2>쿠팡에서 할인 상품 보기</h2>
+    <p class="desc">할인율을 계산했다면, 실제 특가 상품도 확인해 보세요.</p>
+    <div class="banner">
+      <span class="tag" style="font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--sub)">쿠팡 파트너스</span>
+      <b>쿠팡 파트너스 배너 영역</b>
+      <p>쿠팡 파트너스 링크·배너가 들어가는 자리입니다.</p>
+    </div>
+    <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
+
+  <!-- 광고 5: 하단 -->
+  <div class="ad" aria-label="광고 영역">
+    <span class="tag">AD · 광고</span>
+    <p>광고 영역 (하단 배너)</p>
+  </div>
+
+  <footer>퍼센트 계산기 · 백분율 / 증감률 / 할인율·할인가<br>입력한 숫자는 저장되지 않고 브라우저 안에서만 계산됩니다.</footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  function parse(v){
+    if(v == null) return NaN;
+    var s = String(v).replace(/,/g,"").replace(/\s/g,"").trim();
+    if(s === "" || s === "-" || s === ".") return NaN;
+    var n = Number(s);
+    return isFinite(n) ? n : NaN;
+  }
+  // 소수 최대 4자리, 불필요한 0 제거
+  function trim(n, digits){
+    if(!isFinite(n)) return "-";
+    var d = (digits == null ? 4 : digits);
+    var r = Math.round(n * Math.pow(10,d)) / Math.pow(10,d);
+    var parts = String(r).split(".");
+    parts[0] = Number(parts[0]).toLocaleString("ko-KR");
+    return parts.join(".");
+  }
+  function won(n){ return Math.round(n).toLocaleString("ko-KR") + "원"; }
+  function pct(n){ return trim(n) + "%"; }
+  function signedPct(n){ return (n > 0 ? "+" : "") + trim(n) + "%"; }
+
+  // 입력 중 천 단위 콤마 자동 적용 (소수점·음수 유지)
+  function commafy(input){
+    var raw = input.value.replace(/,/g,"");
+    if(!/^-?\d*\.?\d*$/.test(raw)) return;
+    var neg = raw.charAt(0) === "-";
+    var body = neg ? raw.slice(1) : raw;
+    var dot = body.indexOf(".");
+    var int = dot >= 0 ? body.slice(0,dot) : body;
+    var dec = dot >= 0 ? body.slice(dot) : "";
+    if(int.length > 1) int = int.replace(/^0+(?=\d)/,"");
+    var grouped = int === "" ? "" : Number(int).toLocaleString("ko-KR");
+    input.value = (neg ? "-" : "") + grouped + dec;
+  }
+
+  var toastTimer;
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+  }
+
+  var copyText = { p:"", c:"", d:"" };
+
+  /* ---------- 1. 백분율 ---------- */
+  var pMode = "ratio";
+  var pCfg = {
+    ratio:     { la:"부분값 (A)", lb:"전체값 (B)", ua:"",  ub:"",  ex:["30","200"] },
+    of:        { la:"퍼센트 (A)", lb:"기준값 (B)", ua:"%", ub:"",  ex:["15","200"] },
+    plusminus: { la:"기준값 (A)", lb:"증감 퍼센트 (B)", ua:"", ub:"%", ex:["50000","10"] }
+  };
+  function calcPercent(){
+    var a = parse($("p-a").value), b = parse($("p-b").value);
+    var err = $("p-err"), res = $("p-result"), sub = $("p-sub");
+    err.textContent = ""; res.className = "value";
+    if(isNaN(a) || isNaN(b)){
+      res.textContent = "-"; $("p-formula").textContent = "두 칸 모두 숫자를 입력해 주세요.";
+      sub.innerHTML = ""; copyText.p = ""; return;
+    }
+    if(pMode === "ratio"){
+      if(b === 0){ err.textContent = "전체값(B)이 0이면 백분율을 계산할 수 없어요."; res.textContent="-"; $("p-formula").textContent=""; sub.innerHTML=""; copyText.p=""; return; }
+      var r = a / b * 100;
+      $("p-result-label").textContent = trim(a) + "은(는) " + trim(b) + "의";
+      res.textContent = pct(r);
+      $("p-formula").textContent = trim(a) + " ÷ " + trim(b) + " × 100 = " + pct(r);
+      sub.innerHTML =
+        "<div><span>나머지 비율</span><b>" + pct(100 - r) + "</b></div>" +
+        "<div><span>나머지 값</span><b>" + trim(b - a) + "</b></div>" +
+        "<div><span>소수 비율</span><b>" + trim(a / b) + "</b></div>";
+      copyText.p = trim(a) + "은(는) " + trim(b) + "의 " + pct(r);
+    } else if(pMode === "of"){
+      var v = b * a / 100;
+      $("p-result-label").textContent = trim(b) + "의 " + trim(a) + "%는";
+      res.textContent = trim(v);
+      $("p-formula").textContent = trim(b) + " × " + trim(a) + " ÷ 100 = " + trim(v);
+      sub.innerHTML =
+        "<div><span>남은 값 (" + trim(100 - a) + "%)</span><b>" + trim(b - v) + "</b></div>" +
+        "<div><span>더하면 (" + trim(100 + a) + "%)</span><b>" + trim(b + v) + "</b></div>";
+      copyText.p = trim(b) + "의 " + trim(a) + "% = " + trim(v);
+    } else {
+      var up = a * (1 + b / 100), down = a * (1 - b / 100);
+      $("p-result-label").textContent = trim(a) + "에서 " + trim(b) + "% 증가하면";
+      res.textContent = trim(up);
+      $("p-formula").textContent = trim(a) + " × (1 + " + trim(b) + " ÷ 100) = " + trim(up);
+      sub.innerHTML =
+        "<div><span>" + trim(b) + "% 감소하면</span><b>" + trim(down) + "</b></div>" +
+        "<div><span>증가분</span><b>+" + trim(a * b / 100) + "</b></div>" +
+        "<div><span>감소분</span><b>−" + trim(a * b / 100) + "</b></div>";
+      copyText.p = trim(a) + "에서 " + trim(b) + "% 증가 = " + trim(up) + ", " + trim(b) + "% 감소 = " + trim(down);
+    }
+  }
+  function setPercentMode(mode){
+    pMode = mode;
+    var tabs = document.querySelectorAll("[data-mode]");
+    for(var i=0;i<tabs.length;i++) tabs[i].setAttribute("aria-selected", tabs[i].getAttribute("data-mode") === mode ? "true" : "false");
+    var cfg = pCfg[mode];
+    $("p-label-a").textContent = cfg.la; $("p-label-b").textContent = cfg.lb;
+    $("p-unit-a").textContent = cfg.ua;  $("p-unit-b").textContent = cfg.ub;
+    $("p-a").value = cfg.ex[0]; $("p-b").value = cfg.ex[1];
+    commafy($("p-a")); commafy($("p-b"));
+    buildQuick("p-quick", mode === "ratio" ? null : (mode === "of" ? "p-a" : "p-b"));
+    calcPercent();
+  }
+
+  /* ---------- 2. 증감률 ---------- */
+  function calcChange(){
+    var before = parse($("c-before").value), after = parse($("c-after").value);
+    var err = $("c-err"), res = $("c-result"), sub = $("c-sub");
+    err.textContent = "";
+    if(isNaN(before) || isNaN(after)){
+      res.textContent = "-"; res.className = "value";
+      $("c-formula").textContent = "기준값과 비교값을 모두 입력해 주세요.";
+      sub.innerHTML = ""; copyText.c = ""; return;
+    }
+    if(before === 0){
+      err.textContent = "기준값이 0이면 증감률을 계산할 수 없어요.";
+      res.textContent = "-"; res.className = "value";
+      $("c-formula").textContent = ""; sub.innerHTML = ""; copyText.c = ""; return;
+    }
+    var diff = after - before, rate = diff / before * 100;
+    $("c-result-label").textContent = rate > 0 ? "증가율" : (rate < 0 ? "감소율" : "변화 없음");
+    res.textContent = signedPct(rate);
+    res.className = "value " + (rate > 0 ? "up" : "down");
+    $("c-formula").textContent = "(" + trim(after) + " − " + trim(before) + ") ÷ " + trim(before) + " × 100 = " + signedPct(rate);
+    sub.innerHTML =
+      "<div><span>변화량</span><b>" + (diff > 0 ? "+" : "") + trim(diff) + "</b></div>" +
+      "<div><span>기준값 대비</span><b>" + pct(after / before * 100) + "</b></div>" +
+      "<div><span>배율</span><b>" + trim(after / before) + "배</b></div>";
+    copyText.c = trim(before) + " → " + trim(after) + " : " + signedPct(rate) + " (" + (diff > 0 ? "+" : "") + trim(diff) + ")";
+  }
+
+  /* ---------- 3. 할인 ---------- */
+  var dMode = "price";
+  var dCfg = {
+    price:  { la:"정가",   lb:"할인율", ua:"원", ub:"%", ex:["59000","30"], quick:"d-b" },
+    rate:   { la:"정가",   lb:"할인가", ua:"원", ub:"원", ex:["59000","41300"], quick:null },
+    origin: { la:"할인가", lb:"할인율", ua:"원", ub:"%", ex:["41300","30"], quick:"d-b" }
+  };
+  function calcDiscount(){
+    var a = parse($("d-a").value), b = parse($("d-b").value);
+    var err = $("d-err"), res = $("d-result"), sub = $("d-sub");
+    err.textContent = ""; res.className = "value";
+    function fail(msg){ err.textContent = msg; res.textContent = "-"; $("d-formula").textContent = ""; sub.innerHTML = ""; copyText.d = ""; }
+    if(isNaN(a) || isNaN(b)){ res.textContent = "-"; $("d-formula").textContent = "두 칸 모두 숫자를 입력해 주세요."; sub.innerHTML = ""; copyText.d = ""; return; }
+
+    if(dMode === "price"){
+      if(a < 0) return fail("정가는 0 이상으로 입력해 주세요.");
+      if(b < 0 || b > 100) return fail("할인율은 0~100% 사이로 입력해 주세요.");
+      var sale = a * (1 - b / 100), saved = a - sale;
+      $("d-result-label").textContent = "할인가 (결제 금액)";
+      res.textContent = won(sale);
+      $("d-formula").textContent = won(a) + " × (1 − " + trim(b) + " ÷ 100) = " + won(sale);
+      sub.innerHTML =
+        "<div><span>할인 금액</span><b>" + won(saved) + "</b></div>" +
+        "<div><span>정가 대비</span><b>" + pct(100 - b) + "</b></div>" +
+        "<div><span>추가 10% 쿠폰 적용 시</span><b>" + won(sale * 0.9) + "</b></div>";
+      copyText.d = "정가 " + won(a) + ", " + trim(b) + "% 할인 → 할인가 " + won(sale) + " (" + won(saved) + " 할인)";
+    } else if(dMode === "rate"){
+      if(a <= 0) return fail("정가는 0보다 크게 입력해 주세요.");
+      if(b < 0) return fail("할인가는 0 이상으로 입력해 주세요.");
+      var rate = (a - b) / a * 100;
+      $("d-result-label").textContent = b > a ? "할인율 (정가보다 비쌈)" : "할인율";
+      res.textContent = pct(rate);
+      if(rate < 0) res.className = "value up";
+      $("d-formula").textContent = "(" + won(a) + " − " + won(b) + ") ÷ " + won(a) + " × 100 = " + pct(rate);
+      sub.innerHTML =
+        "<div><span>할인 금액</span><b>" + won(a - b) + "</b></div>" +
+        "<div><span>정가 대비</span><b>" + pct(b / a * 100) + "</b></div>";
+      copyText.d = "정가 " + won(a) + " → 할인가 " + won(b) + " : 할인율 " + pct(rate);
+    } else {
+      if(a < 0) return fail("할인가는 0 이상으로 입력해 주세요.");
+      if(b < 0 || b >= 100) return fail("할인율이 100%면 정가를 역산할 수 없어요. 0~99.99%로 입력해 주세요.");
+      var origin = a / (1 - b / 100);
+      $("d-result-label").textContent = "원래 정가";
+      res.textContent = won(origin);
+      $("d-formula").textContent = won(a) + " ÷ (1 − " + trim(b) + " ÷ 100) = " + won(origin);
+      sub.innerHTML =
+        "<div><span>할인 금액</span><b>" + won(origin - a) + "</b></div>" +
+        "<div><span>할인가</span><b>" + won(a) + "</b></div>";
+      copyText.d = "할인가 " + won(a) + " (" + trim(b) + "% 할인) → 정가 " + won(origin);
+    }
+  }
+  function setDiscountMode(mode){
+    dMode = mode;
+    var tabs = document.querySelectorAll("[data-dmode]");
+    for(var i=0;i<tabs.length;i++) tabs[i].setAttribute("aria-selected", tabs[i].getAttribute("data-dmode") === mode ? "true" : "false");
+    var cfg = dCfg[mode];
+    $("d-label-a").textContent = cfg.la; $("d-label-b").textContent = cfg.lb;
+    $("d-unit-a").textContent = cfg.ua;  $("d-unit-b").textContent = cfg.ub;
+    $("d-a").value = cfg.ex[0]; $("d-b").value = cfg.ex[1];
+    commafy($("d-a")); commafy($("d-b"));
+    buildQuick("d-quick", cfg.quick);
+    calcDiscount();
+  }
+
+  /* ---------- 빠른 선택 칩 ---------- */
+  function buildQuick(containerId, targetId){
+    var box = $(containerId); box.innerHTML = "";
+    if(!targetId) return;
+    [5,10,15,20,30,50,70].forEach(function(v){
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.textContent = v + "%";
+      btn.addEventListener("click", function(){
+        $(targetId).value = String(v);
+        if(targetId.charAt(0) === "p") calcPercent(); else calcDiscount();
+      });
+      box.appendChild(btn);
+    });
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function bind(inputId, fn){
+    var el = $(inputId);
+    el.addEventListener("input", function(){ commafy(el); fn(); });
+  }
+  bind("p-a", calcPercent); bind("p-b", calcPercent);
+  bind("c-before", calcChange); bind("c-after", calcChange);
+  bind("d-a", calcDiscount); bind("d-b", calcDiscount);
+
+  document.querySelectorAll("[data-mode]").forEach(function(t){
+    t.addEventListener("click", function(){ setPercentMode(t.getAttribute("data-mode")); });
+  });
+  document.querySelectorAll("[data-dmode]").forEach(function(t){
+    t.addEventListener("click", function(){ setDiscountMode(t.getAttribute("data-dmode")); });
+  });
+
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var text = copyText[btn.getAttribute("data-copy")];
+      if(!text){ toast("먼저 숫자를 입력해 결과를 만들어 주세요."); return; }
+      function done(){ toast("복사했어요: " + text); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+      } else fallback();
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand("copy"); done(); }
+        catch(e){ toast(text); }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-reset]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var k = btn.getAttribute("data-reset");
+      if(k === "p"){ $("p-a").value = ""; $("p-b").value = ""; calcPercent(); $("p-a").focus(); }
+      if(k === "c"){ $("c-before").value = ""; $("c-after").value = ""; calcChange(); $("c-before").focus(); }
+      if(k === "d"){ $("d-a").value = ""; $("d-b").value = ""; calcDiscount(); $("d-a").focus(); }
+    });
+  });
+
+  setPercentMode("ratio");
+  calcChange();
+  setDiscountMode("price");
+})();
+</script>
+</body>
+</html>

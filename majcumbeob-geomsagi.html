@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="되/돼, 안/않, 데/대, 왠/웬, 금세, 며칠, 역할, 설렘, 희한하다 등 자주 틀리는 표현을 검사해 틀린 부분과 올바른 표현, 이유를 보여 주는 무료 맞춤법 검사기">
+<meta name="google-adsense-account" content="ca-pub-1898595208920165">
+<meta property="og:title" content="맞춤법 검사기 — 자주 틀리는 표현 검사">
+<meta property="og:description" content="글을 붙여넣으면 되/돼, 안/않, 왠/웬 등 자주 틀리는 표현을 찾아 고친 글과 이유를 보여 드립니다.">
+<link rel="icon" href="data:,">
+<title>맞춤법 검사기 — 되/돼·안/않·왠/웬 자주 틀리는 표현 검사</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1898595208920165" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --ink:#111827; --sub:#5b6474; --line:#e2e7f0;
+  --blue:#346aff; --blue-dark:#1f4fd6; --blue-soft:#eaf0ff;
+  --red:#e5484d; --red-soft:#fdecec; --amber:#b7791f; --amber-soft:#fdf3e0;
+  --green:#12805c; --green-soft:#e6f6f0; --mark:#ffe3e3; --mark-warn:#ffefc2;
+  --ad-bg:#eef1f7; --shadow:0 6px 24px rgba(17,24,39,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1220; --card:#171d2e; --ink:#eef1f8; --sub:#a6b0c4; --line:#2a3350;
+    --blue:#6f97ff; --blue-dark:#9db8ff; --blue-soft:#1d2a4d;
+    --red:#ff8589; --red-soft:#3d1d22; --amber:#f2c14e; --amber-soft:#3a2f14;
+    --green:#4ade9e; --green-soft:#123528; --mark:#5a2329; --mark-warn:#57451a;
+    --ad-bg:#141a2c; --shadow:0 6px 24px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-weight:500; line-height:1.6; letter-spacing:-.01em;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input,select,textarea{font:inherit}
+button{min-height:40px;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.hero{padding:34px 0 18px;text-align:center}
+.hero h1{margin:0;font-size:clamp(34px,6vw,52px);font-weight:900;letter-spacing:-.04em;line-height:1.15}
+.hero h1 .accent{color:var(--blue)}
+.hero p{margin:12px auto 0;max-width:680px;color:var(--sub);font-size:16px;font-weight:600}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.badge{background:var(--blue-soft);color:var(--blue-dark);font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px}
+.ad{margin:18px 0;background:var(--ad-bg);border:1px dashed var(--line);border-radius:14px;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--sub);text-align:center;padding:14px}
+.ad .ad-label{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.ad .ad-text{font-size:13px;font-weight:600}
+.ad.tall{min-height:250px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px;margin:18px 0}
+.card h2{margin:0 0 6px;font-size:24px;font-weight:900;letter-spacing:-.03em}
+.card h3{margin:22px 0 8px;font-size:18px;font-weight:900;letter-spacing:-.02em}
+.card .desc{margin:0 0 16px;color:var(--sub);font-weight:600;font-size:14.5px}
+textarea#input{
+  width:100%;min-height:220px;resize:vertical;border:2px solid var(--line);border-radius:14px;
+  padding:16px;font-size:17px;line-height:1.75;background:var(--card);color:var(--ink);font-weight:500;
+}
+textarea#input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;border-radius:12px;padding:9px 16px;font-size:15px;white-space:nowrap}
+.btn:hover{border-color:var(--blue);color:var(--blue-dark)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-size:16px;padding:10px 26px}
+.btn.primary:hover{background:var(--blue-dark);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.counts{margin-left:auto;color:var(--sub);font-size:13.5px;font-weight:700;text-align:right}
+.live{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:14px;padding:8px 6px;min-height:40px;cursor:pointer}
+.live input{width:20px;height:20px;accent-color:var(--blue)}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 16px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-size:28px;font-weight:900;letter-spacing:-.03em;line-height:1.2}
+.stat span{font-size:13px;font-weight:800;color:var(--sub)}
+.stat.err b{color:var(--red)} .stat.warn b{color:var(--amber)} .stat.score b{color:var(--blue)}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.result-grid h3{margin-top:0}
+.preview,.corrected{
+  border:1px solid var(--line);border-radius:14px;padding:16px;min-height:150px;
+  white-space:pre-wrap;word-break:break-word;font-size:16px;line-height:1.85;background:var(--card);
+}
+.preview:empty::before,.corrected:empty::before{content:"검사 결과가 여기에 표시됩니다.";color:var(--sub);font-weight:600}
+mark{background:var(--mark);color:inherit;border-bottom:3px solid var(--red);border-radius:3px;padding:0 1px;font-weight:800}
+mark.warn{background:var(--mark-warn);border-bottom-color:var(--amber)}
+.findings{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.finding{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.finding .pair{font-size:17px;font-weight:900;letter-spacing:-.02em}
+.finding .wrong{color:var(--red);text-decoration:line-through;text-decoration-thickness:2px}
+.finding .arrow{color:var(--sub);margin:0 6px}
+.finding .right{color:var(--green)}
+.finding .why{flex:1 1 260px;color:var(--sub);font-size:14px;font-weight:600;margin:2px 0 0}
+.tag{font-size:12px;font-weight:900;padding:3px 9px;border-radius:999px;background:var(--blue-soft);color:var(--blue-dark);white-space:nowrap}
+.tag.warn{background:var(--amber-soft);color:var(--amber)}
+.tag.err{background:var(--red-soft);color:var(--red)}
+.finding .apply{margin-left:auto}
+.ok-box{background:var(--green-soft);border:1px solid var(--line);border-radius:14px;padding:18px;font-weight:800;color:var(--green);text-align:center;font-size:16px}
+.search-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.search-row input{flex:1 1 220px;min-width:0;width:100%;min-height:44px;border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card);color:var(--ink);font-weight:600}
+.search-row input:focus{outline:none;border-color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.dict-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.dict{border:1px solid var(--line);border-radius:14px;padding:15px;background:var(--card)}
+.dict .pair{font-weight:900;font-size:16.5px;letter-spacing:-.02em}
+.dict .wrong{color:var(--red);text-decoration:line-through;text-decoration-thickness:2px}
+.dict .right{color:var(--green)}
+.dict p{margin:7px 0 0;color:var(--sub);font-size:13.5px;font-weight:600}
+.dict .tag{margin-bottom:8px;display:inline-block}
+.rule-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rule-box{border:1px solid var(--line);border-radius:14px;padding:17px}
+.rule-box h3{margin:0 0 8px;font-size:18px}
+.rule-box p{margin:0 0 8px;color:var(--sub);font-weight:600;font-size:14.5px}
+.rule-box ul{margin:0;padding-left:19px;font-weight:600;font-size:14.5px}
+.rule-box li{margin:4px 0}
+.good{color:var(--green);font-weight:900}.bad{color:var(--red);font-weight:900}
+.quiz-q{border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:12px}
+.quiz-q p{margin:0 0 12px;font-weight:900;font-size:16.5px}
+.quiz-opts{display:flex;flex-wrap:wrap;gap:8px}
+.quiz-opts button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 18px;font-weight:900;font-size:15.5px}
+.quiz-opts button.correct{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+.quiz-opts button.incorrect{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+.quiz-why{margin:11px 0 0;color:var(--sub);font-weight:700;font-size:14px;display:none}
+.quiz-why.show{display:block}
+.coupang{border:2px solid var(--blue);border-radius:20px;padding:22px;margin:18px 0;background:var(--card)}
+.coupang h2{margin:0 0 6px;font-size:22px;font-weight:900;letter-spacing:-.03em}
+.coupang p{margin:0;color:var(--sub);font-weight:600}
+.coupang .disclosure{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--sub);font-weight:700}
+details{border:1px solid var(--line);border-radius:14px;padding:4px 17px;margin-bottom:10px;background:var(--card)}
+summary{font-weight:900;font-size:16px;padding:13px 0;cursor:pointer;min-height:40px}
+details p{margin:0 0 15px;color:var(--sub);font-weight:600}
+footer{color:var(--sub);font-size:13.5px;font-weight:600;text-align:center;padding:10px 0 0;line-height:1.8}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(16px);background:var(--ink);color:var(--bg);font-weight:800;padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media (max-width:760px){
+  .card{padding:17px}
+  .summary{grid-template-columns:repeat(2,1fr)}
+  .result-grid,.rule-grid{grid-template-columns:1fr}
+  .counts{margin-left:0;width:100%;text-align:left}
+  .toolbar .btn.primary{flex:1 1 100%}
+  .result-grid .btn.primary{flex:1 1 auto}
+  textarea#input{min-height:190px;font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>맞춤법 <span class="accent">검사기</span></h1>
+    <p>되/돼, 안/않, -데/-대, 왠/웬처럼 자주 틀리는 표현을 찾아 틀린 부분과 올바른 표현, 이유까지 한 번에 보여 드립니다.</p>
+    <div class="badges">
+      <span class="badge">자주 틀리는 표현 위주 검사</span>
+      <span class="badge">띄어쓰기 검사 포함</span>
+      <span class="badge">입력한 글은 브라우저 안에서만 처리</span>
+    </div>
+  </header>
+
+  <div class="ad" aria-label="광고"><span class="ad-label">광고</span><span class="ad-text">광고 영역</span></div>
+
+  <main>
+  <section class="card" aria-label="맞춤법 검사">
+    <h2>글을 붙여넣고 검사하세요</h2>
+    <p class="desc">자기소개서, 보고서, 블로그 글, 메시지까지. 검사하기를 누르면 틀린 부분에 표시하고 고친 글을 만들어 드립니다.</p>
+    <label for="input" style="font-weight:900;display:block;margin-bottom:8px">검사할 글</label>
+    <textarea id="input" placeholder="예) 안되요, 몇일 뒤에 금새 갈께요. 왠지 설레이는 마음으로 역활을 맡았어요."></textarea>
+    <div class="toolbar">
+      <button class="btn primary" id="checkBtn" type="button">맞춤법 검사하기</button>
+      <button class="btn" id="sampleBtn" type="button">예시 문장 넣기</button>
+      <button class="btn" id="clearBtn" type="button">지우기</button>
+      <label class="live"><input type="checkbox" id="liveChk" checked> 입력하면 바로 검사</label>
+      <div class="counts" id="counts">공백 포함 0자 · 공백 제외 0자 · 0단어 · 0문장</div>
+    </div>
+  </section>
+
+  <section class="card" id="resultCard" aria-label="검사 결과">
+    <h2>검사 결과</h2>
+    <p class="desc" id="resultDesc">글을 입력하면 결과가 여기에 표시됩니다. 노란 표시는 문맥에 따라 달라질 수 있어 확인이 필요한 부분입니다.</p>
+    <div class="summary">
+      <div class="stat err"><b id="errCount">–</b><span>틀린 표현</span></div>
+      <div class="stat warn"><b id="warnCount">–</b><span>확인 필요</span></div>
+      <div class="stat"><b id="totalCount">–</b><span>전체 지적</span></div>
+      <div class="stat score"><b id="score">–</b><span>맞춤법 점수</span></div>
+    </div>
+    <div class="result-grid">
+      <div>
+        <h3>틀린 부분 표시</h3>
+        <div class="preview" id="preview"></div>
+      </div>
+      <div>
+        <h3>고친 글</h3>
+        <div class="corrected" id="corrected"></div>
+        <div class="toolbar">
+          <button class="btn primary" id="copyFixedBtn" type="button" disabled>고친 글 복사</button>
+          <button class="btn" id="applyAllBtn" type="button" disabled>고친 글로 바꾸기</button>
+        </div>
+      </div>
+    </div>
+    <h3 style="margin-top:24px">무엇이 왜 틀렸나요?</h3>
+    <div class="findings" id="findings"></div>
+  </section>
+
+  <div class="ad" aria-label="광고"><span class="ad-label">광고</span><span class="ad-text">광고 영역</span></div>
+
+  <section class="card" aria-label="자주 틀리는 표현 사전">
+    <h2>자주 틀리는 표현 사전</h2>
+    <p class="desc">헷갈리는 표현을 검색하거나 분류별로 골라 보세요. 이 검사기가 실제로 검사하는 표현들입니다.</p>
+    <div class="search-row">
+      <input id="dictSearch" type="search" placeholder="예) 돼요, 며칠, 역할, 금세" aria-label="표현 검색">
+    </div>
+    <div class="chips" id="dictChips"></div>
+    <div class="dict-grid" id="dictGrid"></div>
+    <p class="desc" id="dictEmpty" style="display:none;margin-top:14px">검색 결과가 없습니다. 다른 표현으로 검색해 보세요.</p>
+  </section>
+
+  <div class="ad tall" aria-label="광고"><span class="ad-label">광고</span><span class="ad-text">광고 영역</span></div>
+
+  <section class="card" aria-label="헷갈리는 맞춤법 구별법">
+    <h2>헷갈리는 맞춤법, 이렇게 구별하세요</h2>
+    <p class="desc">검사 결과만 고치는 것보다 구별법을 알아 두면 다음 글부터 틀리지 않습니다.</p>
+    <div class="rule-grid">
+      <div class="rule-box">
+        <h3>되 / 돼</h3>
+        <p>‘돼’는 ‘되어’의 준말입니다. ‘하/해’를 넣어 말이 되면 ‘되/돼’를 같은 자리에 넣으면 됩니다.</p>
+        <ul>
+          <li><span class="bad">안되요</span> → <span class="good">안 돼요</span> (안 해요 ○)</li>
+          <li><span class="bad">됬어요</span> → <span class="good">됐어요</span></li>
+          <li><span class="bad">돼다, 돼고, 돼면</span> → <span class="good">되다, 되고, 되면</span></li>
+          <li>해야 <span class="good">돼</span>, 하면 <span class="good">돼</span>처럼 문장 끝은 ‘돼’</li>
+        </ul>
+      </div>
+      <div class="rule-box">
+        <h3>안 / 않</h3>
+        <p>‘안’은 ‘아니’의 준말로 동사·형용사 앞에 띄어 쓰고, ‘않’은 ‘아니하-’의 준말이라 ‘-지 않다’ 형태로만 씁니다.</p>
+        <ul>
+          <li><span class="bad">않해요</span> → <span class="good">안 해요</span></li>
+          <li><span class="bad">하지않아요</span> → <span class="good">하지 않아요</span></li>
+          <li><span class="bad">않되요</span> → <span class="good">안 돼요</span></li>
+          <li>‘않’ 뒤에는 ‘-고, -아, -으면’처럼 어미가 붙습니다</li>
+        </ul>
+      </div>
+      <div class="rule-box">
+        <h3>-데 / -대</h3>
+        <p>직접 겪은 일을 말할 때는 ‘-데’, 남에게 전해 들은 말을 전할 때는 ‘-대’를 씁니다.</p>
+        <ul>
+          <li>직접 경험: 그 집 음식이 맛있<span class="good">데</span>요.</li>
+          <li>전해 들음: 그 집 음식이 맛있<span class="good">대</span>요.</li>
+          <li><span class="bad">뭔대요?</span> → <span class="good">뭔데요?</span></li>
+          <li><span class="bad">그런대</span> → <span class="good">그런데</span></li>
+        </ul>
+      </div>
+      <div class="rule-box">
+        <h3>왠 / 웬</h3>
+        <p>‘왠’은 ‘왠지’ 하나에만 씁니다. 나머지는 모두 ‘웬’입니다.</p>
+        <ul>
+          <li><span class="bad">웬지</span> → <span class="good">왠지</span> (왜인지의 준말)</li>
+          <li><span class="bad">왠일, 왠만하면</span> → <span class="good">웬일, 웬만하면</span></li>
+          <li><span class="good">웬걸, 웬 떡, 웬 사람</span></li>
+        </ul>
+      </div>
+      <div class="rule-box">
+        <h3>-든지 / -던지</h3>
+        <p>선택을 나타내면 ‘-든지’, 과거를 회상하면 ‘-던지’를 씁니다.</p>
+        <ul>
+          <li>가<span class="good">든지</span> 말<span class="good">든지</span> 해라. (선택)</li>
+          <li>어제 먹<span class="good">던</span> 음식, 맛있<span class="good">던데</span>요. (회상)</li>
+          <li><span class="bad">먹든데요</span> → <span class="good">먹던데요</span></li>
+        </ul>
+      </div>
+      <div class="rule-box">
+        <h3>로서 / 로써</h3>
+        <p>자격·신분을 나타내면 ‘로서’, 수단·도구를 나타내면 ‘로써’를 씁니다.</p>
+        <ul>
+          <li>학생<span class="good">으로서</span>, 대표<span class="good">로서</span> (자격)</li>
+          <li>대화로<span class="good">써</span>, 노력으로<span class="good">써</span> (수단)</li>
+          <li>헷갈리면 ‘자격이면 로서, 수단이면 로써’로 기억하세요</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad" aria-label="광고"><span class="ad-label">광고</span><span class="ad-text">광고 영역</span></div>
+
+  <section class="card" aria-label="맞춤법 퀴즈">
+    <h2>맞춤법 퀴즈</h2>
+    <p class="desc">올바른 표현을 골라 보세요. 누르면 바로 정답과 이유를 알려 드립니다. <b id="quizScore"></b></p>
+    <div id="quiz"></div>
+  </section>
+
+  <div class="ad" aria-label="광고"><span class="ad-label">광고</span><span class="ad-text">광고 영역</span></div>
+
+  <section class="coupang" aria-label="쿠팡 파트너스">
+    <h2>쿠팡 파트너스 추천</h2>
+    <p>맞춤법·글쓰기 도서와 문구용품을 쿠팡에서 살펴보세요.</p>
+    <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
+
+  <section aria-label="자주 묻는 질문">
+    <div class="card" style="margin-bottom:14px">
+      <h2>자주 묻는 질문</h2>
+      <p class="desc">검사 방식과 한계를 솔직하게 알려 드립니다.</p>
+      <details>
+        <summary>어떤 표현을 검사하나요?</summary>
+        <p>되/돼, 안/않, -데/-대, 왠/웬, -든지/-던지처럼 자주 틀리는 표현과 금세, 며칠, 역할, 설렘, 희한하다 같은 헷갈리는 단어, 할 수 있다·것 같다·하고 싶다 같은 띄어쓰기, 컨텐츠→콘텐츠 같은 외래어 표기까지 폭넓게 검사합니다.</p>
+      </details>
+      <details>
+        <summary>입력한 글이 서버로 전송되나요?</summary>
+        <p>아니요. 검사는 전부 지금 보고 계신 브라우저 안에서 이루어지며, 입력한 글은 어디에도 전송·저장되지 않습니다.</p>
+      </details>
+      <details>
+        <summary>검사 결과가 항상 정확한가요?</summary>
+        <p>이 검사기는 자주 틀리는 표현 위주로 검사합니다. 문맥을 읽어야 판단할 수 있는 표현(예: 직접 경험한 ‘-데’와 전해 들은 ‘-대’)은 ‘확인 필요’로 표시하니 이유를 보고 직접 판단해 주세요. 중요한 문서는 국립국어원의 표준국어대사전·우리말샘에서도 한 번 더 확인하시는 것이 좋습니다.</p>
+      </details>
+      <details>
+        <summary>‘확인 필요’는 고친 글에 반영되나요?</summary>
+        <p>아니요. 문맥에 따라 달라질 수 있는 ‘확인 필요’ 항목은 고친 글에 자동으로 반영하지 않습니다. 각 항목의 ‘이 부분만 고치기’ 버튼을 누르면 그 부분만 골라 고칠 수 있습니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <div class="ad" aria-label="광고"><span class="ad-label">광고</span><span class="ad-text">광고 영역</span></div>
+  </main>
+
+  <footer>
+    자주 틀리는 표현 위주로 검사하는 맞춤법 검사기입니다. 문맥 판단이 필요한 표현은 ‘확인 필요’로 표시합니다.<br>
+    입력한 글은 브라우저 안에서만 처리되며 전송·저장되지 않습니다.
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- 검사 규칙 ----------
+   [패턴, 바꿀 말, 분류, 이유, 수준]  수준: err=확실한 오류, warn=문맥 확인 필요
+   패턴은 정규식 문자열, 바꿀 말의 $1 등은 그룹 참조 */
+var RULES = [];
+function R(pat, rep, cat, why, level){ RULES.push({pat:pat, rep:rep, cat:cat, why:why, level:level||"err"}); }
+function pairs(list, cat, why){
+  list.forEach(function(p){ R(esc(p[0]), p[1], cat, p[2]||why); });
+}
+function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }
+
+/* 되/돼 */
+R("안되요","안 돼요","되/돼","‘돼’는 ‘되어’의 준말입니다. ‘안 해요’가 되므로 ‘안 돼요’가 맞습니다.");
+R("안되서","안 돼서","되/돼","‘되어서’의 준말은 ‘돼서’입니다.");
+R("안되야","안 돼야","되/돼","‘되어야’의 준말은 ‘돼야’입니다.");
+R("안됬","안 됐","되/돼","‘되었다’의 준말은 ‘됐다’입니다. ‘됬’이라는 글자는 없습니다.");
+R("되요","돼요","되/돼","‘되어요’의 준말은 ‘돼요’입니다. ‘하/해’를 넣어 ‘해요’가 되면 ‘돼요’입니다.");
+R("됬","됐","되/돼","‘되었다’의 준말은 ‘됐다’입니다. ‘됬’이라는 글자는 없습니다.");
+R("됀","된","되/돼","‘됀’이라는 글자는 없습니다. ‘된’이 맞습니다.");
+R("되서","돼서","되/돼","‘되어서’의 준말은 ‘돼서’입니다.");
+R("되야","돼야","되/돼","‘되어야’의 준말은 ‘돼야’입니다.");
+R("되여","되어","되/돼","‘되여’는 옛 표기입니다. 지금은 ‘되어’ 또는 준말 ‘돼’로 씁니다.");
+R("돼었","되었","되/돼","‘돼었’은 틀린 표기입니다. ‘되었’ 또는 준말 ‘됐’으로 씁니다.");
+pairs([["돼다","되다"],["돼고","되고"],["돼면","되면"],["돼는","되는"],["돼니","되니"],["돼자","되자"],
+["돼도록","되도록"],["돼게","되게"],["돼려","되려"],["돼었","되었"]],
+"되/돼","‘돼’는 ‘되어’의 준말이라 어미 앞에서는 쓸 수 없습니다. ‘되-’로 써야 합니다.");
+R("(도|야|면|서)되(?=[\\s.!?~…]|$)","$1 돼","되/돼","문장 끝의 ‘되’는 ‘되어’의 준말 ‘돼’로 쓰고 앞말과 띄어 씁니다. 예) 해야 돼, 해도 돼");
+
+/* 안/않 */
+pairs([["않되요","안 돼요"],["않돼","안 돼"],["않되","안 돼"],
+["않해요","안 해요"],["않해","안 해"],["않하고","안 하고"],["않하면","안 하면"],["않한다","안 한다"],
+["않하니","안 하니"],["않하자","안 하자"],["않하겠","안 하겠"],["않먹","안 먹"],["않가","안 가"],
+["않봐","안 봐"],["않좋","안 좋"],["않맞","안 맞"],["않알아","안 알아"],["않몰라","안 몰라"],["않있","안 있"]],
+"안/않","‘않’은 ‘-지 않다’ 형태로만 씁니다. 동사·형용사 앞에서는 ‘안’을 띄어 씁니다.");
+R("지않","지 않","안/않","‘-지 않다’는 띄어 씁니다. 예) 하지 않아요, 먹지 않고");
+
+/* 데/대, 든지/던지 */
+pairs([["뭔대","뭔데"],["어딘대","어딘데"],["누군대","누군데"],["언젠대","언젠데"],
+["그건대","그건데"],["이건대","이건데"],["저건대","저건데"],["그런대","그런데"]],
+"-데/-대","‘-대’는 전해 들은 말을 전할 때 씁니다. 묻거나 직접 말할 때는 ‘-데’입니다.");
+R("든데","던데","-든지/-던지","과거를 회상할 때는 ‘-던데’를 씁니다. ‘-든’은 선택을 나타냅니다.");
+R("(가|오|하|먹|보|되|있|없|살)던지","$1든지","-든지/-던지","선택을 나타내면 ‘-든지’입니다. 과거 회상일 때만 ‘-던지’를 씁니다.","warn");
+R("(가|오|하|먹|보)던가","$1든가","-든지/-던지","선택을 나타내면 ‘-든가’입니다. 과거 회상일 때만 ‘-던가’를 씁니다.","warn");
+
+/* 왠/웬 */
+R("웬지","왠지","왠/웬","‘왠지’는 ‘왜인지’의 준말이라 ‘왠’을 쓰는 유일한 경우입니다.");
+R("왠(?!지)","웬","왠/웬","‘왠’은 ‘왠지’에만 씁니다. ‘웬일, 웬만하면’처럼 나머지는 모두 ‘웬’입니다.");
+
+/* 대표 단어들 */
+pairs([
+["금새","금세","‘금세’는 ‘금시에’의 준말입니다. ‘금새’는 틀린 표기입니다."],
+["몇일","며칠","‘며칠’이 바른 표기입니다. ‘몇일’이라고 쓰지 않습니다."],
+["역활","역할","‘역할’이 바른 표기입니다."],
+["설레임","설렘","명사는 ‘설렘’입니다. ‘설레임’은 비표준어입니다."],
+["설레였","설렜","‘설레다’의 과거형은 ‘설렜다’입니다."],
+["설레인다","설렌다","‘설레다’의 현재형은 ‘설렌다’입니다."],
+["설레이","설레","기본형은 ‘설레다’입니다. 예) 설레는 마음"],
+["희안","희한","‘희한하다’가 바른 표기입니다."],
+["어의없","어이없","‘어이없다’가 바른 표기입니다. ‘어의’는 임금의 주치의를 뜻합니다."],
+["어의가 없","어이가 없","‘어이가 없다’가 바른 표현입니다."],
+["오랫만","오랜만","‘오랜만’이 맞습니다. 단, ‘오랫동안’은 ‘오랫-’이 맞습니다."],
+["오랜동안","오랫동안","‘오랫동안’이 맞습니다. ‘오랜만’과 헷갈리지 마세요."],
+["어떻해","어떡해","‘어떻게 해’의 준말은 ‘어떡해’입니다."],
+["어떻하지","어떡하지","‘어떻게 하지’의 준말은 ‘어떡하지’입니다."],
+["어떻하면","어떡하면","‘어떻게 하면’의 준말은 ‘어떡하면’입니다."],
+["어쨋든","어쨌든","‘어쨌든’이 바른 표기입니다."],
+["어쨋건","어쨌건","‘어쨌건’이 바른 표기입니다."],
+["어쨋거나","어쨌거나","‘어쨌거나’가 바른 표기입니다."],
+["하마트면","하마터면","‘하마터면’이 바른 표기입니다."],
+["두리뭉실","두루뭉술","‘두루뭉술하다’가 바른 표기입니다."],
+["애띤","앳된","‘앳되다’가 바른 표기입니다. 예) 앳된 얼굴"],
+["애띠","앳되","‘앳되다’가 바른 표기입니다."],
+["생각컨대","생각건대","‘생각건대’가 바른 표기입니다."],
+["하컨대","하건대","‘하건대’가 바른 표기입니다."],
+["뒤쳐지","뒤처지","‘뒤처지다’가 바른 표기입니다."],
+["뒤쳐진","뒤처진","‘뒤처진’이 바른 표기입니다."],
+["자기개발","자기계발","잠재력을 깨우는 것은 ‘계발’입니다. ‘자기계발’이 맞습니다."],
+["곤혹을 치르","곤욕을 치르","‘곤욕을 치르다’가 맞습니다. ‘곤혹’은 ‘곤혹스럽다’로 씁니다."],
+["곤욕스럽","곤혹스럽","‘곤혹스럽다’가 맞습니다."],
+["처가집","처갓집","사이시옷을 넣어 ‘처갓집’으로 씁니다."],
+["외가집","외갓집","사이시옷을 넣어 ‘외갓집’으로 씁니다."],
+["마춤법","맞춤법","‘맞춤법’이 바른 표기입니다."],
+["띄여쓰기","띄어쓰기","‘띄어쓰기’가 바른 표기입니다."],
+["서슴치","서슴지","‘서슴지 않다’가 맞습니다."],
+["넉넉치","넉넉지","‘넉넉지 않다’가 맞습니다."],
+["익숙치","익숙지","‘익숙지 않다’가 맞습니다."],
+["깨끗치","깨끗지","‘깨끗지 않다’가 맞습니다."]
+],"자주 틀리는 단어");
+
+/* 동사 활용 */
+pairs([
+["가르키","가리키","손가락으로 짚는 것은 ‘가리키다’, 알려 주는 것은 ‘가르치다’입니다."],
+["가르켜","가리켜","손가락으로 짚는 것은 ‘가리키다’입니다."],
+["가르킨","가리킨","손가락으로 짚는 것은 ‘가리키다’입니다."],
+["가르킬","가리킬","손가락으로 짚는 것은 ‘가리키다’입니다."],
+["삼가해","삼가","‘삼가다’가 기본형입니다. 예) 삼가 주세요"],
+["삼가하고","삼가고","‘삼가다’가 기본형입니다."],
+["삼가합니다","삼갑니다","‘삼가다’의 활용은 ‘삼갑니다’입니다."],
+["잠궈","잠가","‘잠그다’의 활용은 ‘잠가’입니다."],
+["잠궜","잠갔","‘잠그다’의 과거형은 ‘잠갔다’입니다."],
+["잠구","잠그","기본형은 ‘잠그다’입니다."],
+["담궈","담가","‘담그다’의 활용은 ‘담가’입니다."],
+["담궜","담갔","‘담그다’의 과거형은 ‘담갔다’입니다."],
+["담구","담그","기본형은 ‘담그다’입니다."],
+["치뤄","치러","‘치르다’의 활용은 ‘치러’입니다. 예) 시험을 치러 가다"],
+["치뤘","치렀","‘치르다’의 과거형은 ‘치렀다’입니다."],
+["치루","치르","기본형은 ‘치르다’입니다. 예) 시험을 치르다"],
+["뵈요","봬요","‘뵈어요’의 준말은 ‘봬요’입니다."],
+["뵈어요","봬요","‘뵈어요’의 준말은 ‘봬요’입니다."],
+["뵙요","봬요","‘봬요’가 맞습니다. ‘뵙겠습니다’는 그대로 씁니다."],
+["사겨요","사귀어요","‘사귀다’의 활용은 ‘사귀어요’입니다."],
+["사겨","사귀어","‘사귀다’의 활용은 ‘사귀어’입니다."]
+],"동사 활용");
+
+/* 문맥 쌍 */
+pairs([
+["정답을 맞추","정답을 맞히","정답을 알아맞히는 것은 ‘맞히다’, 서로 대어 보는 것은 ‘맞추다’입니다."],
+["퀴즈를 맞추","퀴즈를 맞히","정답을 알아맞히는 것은 ‘맞히다’입니다."],
+["문제를 맞추","문제를 맞히","정답을 알아맞히는 것은 ‘맞히다’입니다."],
+["답을 맞추","답을 맞히","정답을 알아맞히는 것은 ‘맞히다’입니다."],
+["병이 낳","병이 나","병이 좋아지는 것은 ‘낫다(나아)’입니다. ‘낳다’는 아이를 낳을 때 씁니다."],
+["감기가 낳","감기가 나","병이 좋아지는 것은 ‘낫다(나아)’입니다."],
+["상처가 낳","상처가 나","상처가 아물어 좋아지는 것은 ‘낫다(나아)’입니다."],
+["아이를 나았","아이를 낳았","아이를 출산하는 것은 ‘낳다’입니다."],
+["아기를 나았","아기를 낳았","아기를 출산하는 것은 ‘낳다’입니다."],
+["길을 잊어버렸","길을 잃어버렸","물건·길은 ‘잃어버리다’, 기억·약속은 ‘잊어버리다’입니다."],
+["지갑을 잊어버렸","지갑을 잃어버렸","물건은 ‘잃어버리다’입니다."],
+["열쇠를 잊어버렸","열쇠를 잃어버렸","물건은 ‘잃어버리다’입니다."],
+["휴대폰을 잊어버렸","휴대폰을 잃어버렸","물건은 ‘잃어버리다’입니다."],
+["약속을 잃어버렸","약속을 잊어버렸","약속·기억은 ‘잊어버리다’입니다."],
+["이름을 잃어버렸","이름을 잊어버렸","이름·기억은 ‘잊어버리다’입니다."],
+["편지를 붙였","편지를 부쳤","편지를 보내는 것은 ‘부치다’, 달라붙게 하는 것은 ‘붙이다’입니다."],
+["소포를 붙였","소포를 부쳤","소포를 보내는 것은 ‘부치다’입니다."],
+["꿈을 쫓","꿈을 좇","꿈·이상을 따르는 것은 ‘좇다’, 뒤따라 잡으려는 것은 ‘쫓다’입니다."],
+["이상을 쫓","이상을 좇","이상을 따르는 것은 ‘좇다’입니다."],
+["도둑을 좇","도둑을 쫓","뒤따라 잡으려는 것은 ‘쫓다’입니다."],
+["범인을 좇","범인을 쫓","뒤따라 잡으려는 것은 ‘쫓다’입니다."],
+["카드 결재","카드 결제","돈을 치르는 것은 ‘결제’, 서류를 승인하는 것은 ‘결재’입니다."],
+["현금 결재","현금 결제","돈을 치르는 것은 ‘결제’입니다."],
+["온라인 결재","온라인 결제","돈을 치르는 것은 ‘결제’입니다."],
+["서류 결제","서류 결재","서류를 승인하는 것은 ‘결재’입니다."],
+["문서 결제","문서 결재","문서를 승인하는 것은 ‘결재’입니다."],
+["수단으로서","수단으로써","수단·도구를 나타내면 ‘로써’, 자격을 나타내면 ‘로서’입니다."],
+["방법으로서","방법으로써","수단·방법을 나타내면 ‘로써’입니다."],
+["도구로서","도구로써","도구를 나타내면 ‘로써’입니다."],
+["한참 바쁘","한창 바쁘","일이 한창인 때는 ‘한창’, 오래 기다리는 것은 ‘한참’입니다."],
+["한창 기다리","한참 기다리","오래 기다리는 것은 ‘한참’입니다."],
+["한창 동안","한참 동안","시간이 오래인 것은 ‘한참’입니다."],
+["승부를 갈음","승부를 가름","승부를 정하는 것은 ‘가름’, 다른 것으로 바꾸는 것은 ‘갈음’입니다."],
+["밥을 시켰","밥을 식혔","뜨거운 것을 차게 하는 것은 ‘식히다’입니다."],
+["국을 시키","국을 식히","뜨거운 것을 차게 하는 것은 ‘식히다’입니다."],
+["양을 늘여","양을 늘려","양·수를 많게 하는 것은 ‘늘리다’, 길이를 길게 하는 것은 ‘늘이다’입니다."],
+["수량을 늘여","수량을 늘려","수량을 많게 하는 것은 ‘늘리다’입니다."],
+["인원을 늘여","인원을 늘려","인원을 많게 하는 것은 ‘늘리다’입니다."]
+],"헷갈리는 쌍");
+R("반듯이(?=\\s*(해야|먹어야|지켜야|가야|해야만))","반드시","헷갈리는 쌍","‘꼭’이라는 뜻이면 ‘반드시’, 곧게라는 뜻이면 ‘반듯이’입니다.","warn");
+R("반드히","반드시","헷갈리는 쌍","‘반드시’가 바른 표기입니다.");
+
+/* -이/-히 부사 */
+pairs([["일일히","일일이"],["곰곰히","곰곰이"],["번번히","번번이"],["틈틈히","틈틈이"],["겹겹히","겹겹이"],
+["꼼꼼이","꼼꼼히"],["깨끗히","깨끗이"],["솔직이","솔직히"],["정확이","정확히"],["확실이","확실히"],
+["분명이","분명히"],["당연이","당연히"],["열심이","열심히"],["조용이","조용히"],["천천이","천천히"],
+["기꺼히","기꺼이"],["더우기","더욱이"],["가만이","가만히"],["부지런이","부지런히"]],
+"부사 표기","부사의 끝 표기가 틀렸습니다. 올바른 표기를 확인하세요.");
+
+/* -쟁이/-장이, 사이시옷, 수사 */
+pairs([["멋장이","멋쟁이","성격을 나타내면 ‘-쟁이’, 기술자를 나타내면 ‘-장이’입니다. 예) 땜장이, 양복장이"],
+["고집장이","고집쟁이","성격을 나타내면 ‘-쟁이’입니다."],
+["겁장이","겁쟁이","성격을 나타내면 ‘-쟁이’입니다."],
+["심술장이","심술쟁이","성격을 나타내면 ‘-쟁이’입니다."],
+["이몸","잇몸"],["해빛","햇빛"],["윗층","위층"],["아랫층","아래층"],["깨잎","깻잎"],["고추가루","고춧가루"],
+["첫재","첫째"],["두재","둘째"],["두째","둘째"],["세재","셋째"],["세째","셋째"],["네재","넷째"],["네째","넷째"],
+["다섯재","다섯째"],["여섯재","여섯째"],["일곱재","일곱째"],["여덟재","여덟째"],["아홉재","아홉째"],["열재","열째"],["몇재","몇째"]],
+"단어 표기","바른 표기를 확인하세요.");
+
+/* 음식·외래어 */
+pairs([["떡볶기","떡볶이"],["김치찌게","김치찌개"],["부대찌게","부대찌개"],["된장찌게","된장찌개"],["순두부찌게","순두부찌개"],
+["육계장","육개장"],["깍뚜기","깍두기"],["닭도리탕","닭볶음탕"]],
+"음식 이름","음식 이름의 바른 표기입니다.");
+pairs([["컨텐츠","콘텐츠"],["악세사리","액세서리"],["악세서리","액세서리"],["메세지","메시지"],["스케쥴","스케줄"],
+["쥬스","주스"],["케익","케이크"],["쇼파","소파"],["비젼","비전"],["버젼","버전"],["데이타","데이터"],
+["네비게이션","내비게이션"],["후라이팬","프라이팬"],["라이센스","라이선스"],["렌트카","렌터카"],["타겟","타깃"],
+["마켓팅","마케팅"],["카운셀링","카운슬링"],["썬글라스","선글라스"],["썬크림","선크림"],["써비스","서비스"],
+["까페","카페"],["쵸콜릿","초콜릿"],["바베큐","바비큐"],["로보트","로봇"],["텔레비젼","텔레비전"],
+["에어콘","에어컨"],["리모콘","리모컨"],["앙케이트","앙케트"]],
+"외래어 표기","외래어 표기법에 맞는 표기입니다.");
+
+/* 어미 */
+pairs([["아니예요","아니에요","‘아니에요’가 맞습니다."],
+["거에요","거예요","‘것이에요’의 준말은 ‘거예요’입니다."],
+["꺼에요","거예요","‘거예요’가 맞습니다."],
+["이예요","이에요","받침 뒤에서는 ‘이에요’입니다. 예) 책이에요"],
+["해여","해요"],["세여","세요"],["예여","예요"],
+["할레요","할래요"],["갈레요","갈래요"],["먹을레요","먹을래요"],["볼레요","볼래요"],
+["할레","할래"],["갈레","갈래"]],
+"어미 표기","어미의 바른 표기를 확인하세요.");
+R("(할|갈|먹을|마실|줄|볼|올|살|만들|읽을|들을|입을|신을|앉을|뛸|웃을|울|낼|보낼|받을|적을|찾을)께","$1게","어미 표기","약속을 나타내는 ‘-ㄹ게’는 ‘게’로 씁니다. ‘께’는 ‘선생님께’처럼 존대의 대상에 씁니다.");
+R("(할|갈|먹을|볼|올|줄|살|했을|먹었을|갔을)껄","$1걸","어미 표기","후회를 나타내는 ‘-ㄹ걸’은 ‘걸’로 씁니다.");
+R("읍니다","습니다","어미 표기","‘-읍니다’는 옛 표기입니다. 지금은 ‘-습니다’로 씁니다.");
+
+/* -려고 / -으러 / -라고요 */
+pairs([["할려고","하려고"],["갈려고","가려고"],["먹을려고","먹으려고"],["볼려고","보려고"],["올려고","오려고"],
+["끝낼려고","끝내려고"],["낼려고","내려고"],["보낼려고","보내려고"],["받을려고","받으려고"],["읽을려고","읽으려고"],
+["들을려고","들으려고"],["입을려고","입으려고"],["앉을려고","앉으려고"],["찾을려고","찾으려고"],["적을려고","적으려고"],
+["먹으로","먹으러"],["읽으로","읽으러"],["찾으로","찾으러"],["받으로","받으러"],
+["라구요","라고요"],["다구요","다고요"],["냐구요","냐고요"],["자구요","자고요"]],
+"동사 활용","어미의 바른 표기를 확인하세요. 예) 하려고, 먹으러, 하더라고요");
+pairs([["해야할때","해야 할 때"],["해야할","해야 할"]],
+"띄어쓰기","‘해야 할’은 띄어 씁니다. 예) 해야 할지, 해야 할 것");
+
+/* 띄어쓰기 */
+R("(할|갈|먹을|볼|올|될|있을|없을|만들|읽을)수밖에없","$1 수밖에 없","띄어쓰기","‘수밖에 없다’는 띄어 씁니다. 예) 할 수밖에 없다");
+R("(할|갈|먹을|볼|올|될|있을|없을|만들|읽을)수있","$1 수 있","띄어쓰기","의존명사 ‘수’는 띄어 씁니다. 예) 할 수 있다");
+R("(할|갈|먹을|볼|올|될|있을|없을|만들|읽을)수없","$1 수 없","띄어쓰기","의존명사 ‘수’는 띄어 씁니다. 예) 할 수 없다");
+R("(할|갈|먹을|볼|올|될)것같","$1 것 같","띄어쓰기","의존명사 ‘것’은 띄어 씁니다. 예) 할 것 같다");
+R("수밖에없","수밖에 없","띄어쓰기","‘수밖에 없다’는 띄어 씁니다.");
+R("수있다","수 있다","띄어쓰기","의존명사 ‘수’는 띄어 씁니다. 예) 할 수 있다");
+R("수없다","수 없다","띄어쓰기","의존명사 ‘수’는 띄어 씁니다. 예) 할 수 없다");
+R("수있는","수 있는","띄어쓰기","의존명사 ‘수’는 띄어 씁니다.");
+R("수없는","수 없는","띄어쓰기","의존명사 ‘수’는 띄어 씁니다.");
+R("수도있다","수도 있다","띄어쓰기","‘수도 있다’는 띄어 씁니다.");
+R("(할|갈|먹을|볼|올|될|있을|없을|만들|읽을)수(?=도|밖에|\\s|$)","$1 수","띄어쓰기","의존명사 ‘수’는 띄어 씁니다. 예) 할 수도, 할 수밖에");
+R("것같","것 같","띄어쓰기","의존명사 ‘것’은 띄어 씁니다. 예) 올 것 같다");
+R("거같","거 같","띄어쓰기","‘거 같다’로 띄어 씁니다.");
+R("고싶","고 싶","띄어쓰기","‘-고 싶다’는 띄어 씁니다. 예) 먹고 싶다");
+R("고나서","고 나서","띄어쓰기","‘-고 나서’는 띄어 씁니다.");
+R("지않","지 않","띄어쓰기","‘-지 않다’는 띄어 씁니다.");
+R("(할|갈|먹을|볼|올|있을|없을|했을|됐을|그럴|이럴|저럴|잘|살|만들|읽을|들을|입을|어릴|젊을)때","$1 때","띄어쓰기","의존명사 ‘때’는 띄어 씁니다. 단, ‘그때·이때·저때’는 붙여 씁니다.");
+R("(할|먹을|갈|볼|그럴|있을)뿐","$1 뿐","띄어쓰기","의존명사 ‘뿐’은 띄어 씁니다. 단, ‘그뿐’은 붙여 씁니다.");
+R("(은|는|할|먹을|본|간|먹은)만큼","$1 만큼","띄어쓰기","의존명사 ‘만큼’은 띄어 씁니다. 단, ‘그만큼’은 붙여 씁니다.");
+R("(한|된|본|간|먹은|말한)대로","$1 대로","띄어쓰기","의존명사 ‘대로’는 띄어 씁니다. 단, ‘그대로·마음대로’는 붙여 씁니다.");
+R("(할|갈|먹을|볼|올|될|있을|없을|만들)것","$1 것","띄어쓰기","의존명사 ‘것’은 띄어 씁니다. 예) 할 것");
+R("(는|은|던)것","$1 것","띄어쓰기","의존명사 ‘것’은 띄어 씁니다. 예) 먹는 것");
+R("(할|먹을|갈|볼|올)줄","$1 줄","띄어쓰기","의존명사 ‘줄’은 띄어 씁니다. 예) 할 줄 안다");
+R("(는|은|던)줄","$1 줄","띄어쓰기","의존명사 ‘줄’은 띄어 씁니다. 예) 오는 줄 몰랐다");
+R("(할|먹을|갈|볼|올|있을|없을)데(?=\\s|가|는|도|$)","$1 데","띄어쓰기","장소·경우를 나타내는 의존명사 ‘데’는 띄어 씁니다. 예) 갈 데가 없다","warn");
+R("(할|먹을|갈|볼|올|어릴|젊을|있을)적","$1 적","띄어쓰기","의존명사 ‘적’은 띄어 씁니다. 예) 어릴 적");
+R("(할|먹을|갈|볼)겸","$1 겸","띄어쓰기","의존명사 ‘겸’은 띄어 씁니다.");
+R("(할|먹을|갈|볼|올)듯","$1 듯","띄어쓰기","의존명사 ‘듯’은 띄어 씁니다. 예) 올 듯하다");
+R("(할|먹을|볼|갈)만(?=하|해|한|했)","$1 만","띄어쓰기","‘-ㄹ 만하다’는 띄어 씁니다. 예) 볼 만하다");
+R("(할|갈|먹을|볼|올)테","$1 테","띄어쓰기","의존명사 ‘테’는 띄어 씁니다. 예) 할 테야","warn");
+R("(할|먹을|갈|볼|넘어질|죽을|울)뻔","$1 뻔","띄어쓰기","의존명사 ‘뻔’은 띄어 씁니다. 예) 넘어질 뻔했다");
+R("(할|먹을|갈|볼|있을)리(?=\\s|가|는|도|$)","$1 리","띄어쓰기","의존명사 ‘리’는 띄어 씁니다. 예) 그럴 리가 없다");
+R("(는|은|던)동안","$1 동안","띄어쓰기","의존명사 ‘동안’은 띄어 씁니다. 단, ‘그동안’은 붙여 씁니다.");
+R("(한|먹은|간|본|된|끝난)후","$1 후","띄어쓰기","의존명사 ‘후’는 띄어 씁니다.");
+R("(한|먹은|간|본|된)뒤","$1 뒤","띄어쓰기","의존명사 ‘뒤’는 띄어 씁니다.","warn");
+pairs([["하기전","하기 전"],["먹기전","먹기 전"],["가기전","가기 전"],["보기전","보기 전"],["오기전","오기 전"],["자기전","자기 전"]],
+"띄어쓰기","의존명사 ‘전’은 띄어 씁니다.");
+R("(입은|신은|선|앉은|누운|든)채","$1 채","띄어쓰기","의존명사 ‘채’는 띄어 씁니다. 예) 입은 채로");
+R("뿐만아니라","뿐만 아니라","띄어쓰기","‘뿐만 아니라’로 띄어 씁니다.");
+R("에도불구하고","에도 불구하고","띄어쓰기","‘에도 불구하고’로 띄어 씁니다.");
+pairs([["에대해","에 대해"],["에대한","에 대한"],["에대하여","에 대하여"],["에대해서","에 대해서"],
+["을위해","을 위해"],["를위해","를 위해"],["을위한","을 위한"],["를위한","를 위한"],
+["으로인해","으로 인해"],["로인해","로 인해"],["으로인한","으로 인한"],["로인한","로 인한"],
+["에따라","에 따라"],["에따른","에 따른"],["에따르면","에 따르면"],
+["에의해","에 의해"],["에의한","에 의한"],["에의하면","에 의하면"],
+["에관해","에 관해"],["에관한","에 관한"],["에관하여","에 관하여"],
+["을통해","을 통해"],["를통해","를 통해"],["을통한","을 통한"],["를통한","를 통한"],
+["에있어","에 있어"],["에있어서","에 있어서"]],
+"띄어쓰기","조사 뒤의 말은 띄어 씁니다.");
+R("(\\d+)\\s*(일|년|개월|시간|분)만에","$1$2 만에","띄어쓰기","기간 뒤의 ‘만에’는 띄어 씁니다. 예) 3일 만에");
+R("(한|된|간|본|먹은)지\\s+(오래|얼마|며칠)","$1 지 $2","띄어쓰기","시간이 지났음을 나타내는 의존명사 ‘지’는 띄어 씁니다. 예) 한 지 오래됐다");
+R("(할|갈|먹을|볼|될|있을) 수록","$1수록","띄어쓰기","‘-ㄹ수록’은 붙여 씁니다. 예) 할수록");
+R("(할|갈|먹을|볼) 지라도","$1지라도","띄어쓰기","‘-ㄹ지라도’는 붙여 씁니다.");
+pairs([["안녕 하세요","안녕하세요"],["감사 합니다","감사합니다"],["죄송 합니다","죄송합니다"],
+["축하 합니다","축하합니다"],["말씀 드립니다","말씀드립니다"],["축하 드립니다","축하드립니다"],
+["감사 드립니다","감사드립니다"],["한개","한 개"],["두개","두 개"],["세개","세 개"],["네개","네 개"],
+["다섯개","다섯 개"],["여섯개","여섯 개"],["일곱개","일곱 개"],["여덟개","여덟 개"],["아홉개","아홉 개"],["열개","열 개"],
+["한명","한 명"],["두명","두 명"],["세명","세 명"],["네명","네 명"],["다섯명","다섯 명"],["여섯명","여섯 명"],
+["일곱명","일곱 명"],["여덟명","여덟 명"],["아홉명","아홉 명"],["열명","열 명"],
+["첫번째","첫 번째"],["두번째","두 번째"],["세번째","세 번째"],["네번째","네 번째"],["다섯번째","다섯 번째"],
+["여섯번째","여섯 번째"],["일곱번째","일곱 번째"],["여덟번째","여덟 번째"],["아홉번째","아홉 번째"],["열번째","열 번째"],
+["한가지","한 가지"],["두가지","두 가지"],["세가지","세 가지"],["여러가지","여러 가지"],
+["스무살","스무 살"],["열살","열 살"],["스무개","스무 개"]],
+"띄어쓰기","단위를 나타내는 말은 띄어 씁니다.");
+
+/* 겹말·문장부호 */
+R("역전\\s*앞","역 앞","겹말","‘역전’이 이미 ‘역 앞’이라는 뜻이라 ‘역전 앞’은 겹말입니다.","warn");
+R("과반수\\s+이상","과반수","겹말","‘과반수’가 이미 절반을 넘는다는 뜻이라 ‘이상’은 겹말입니다.","warn");
+R("남은\\s+잔액","잔액","겹말","‘잔액’이 이미 남은 금액이라는 뜻이라 ‘남은’은 겹말입니다.","warn");
+R("다시\\s+재검토","재검토","겹말","‘재검토’에 이미 ‘다시’라는 뜻이 있어 겹말입니다.","warn");
+R("\\s+([,.!?])","$1","문장부호","문장부호 앞은 띄어 쓰지 않습니다.");
+R("([.!?])([가-힣])","$1 $2","문장부호","문장이 끝나면 다음 문장과 띄어 씁니다.","warn");
+R("([^\\S\\n]){2,}"," ","문장부호","띄어쓰기가 두 번 이상 들어갔습니다.","warn");
+R("(\\S{2,})\\s+\\1(?=\\s|$)","$1","문장부호","같은 단어가 두 번 반복됐습니다.","warn");
+
+/* ---------- 검사 엔진 ---------- */
+function check(text){
+  var found = [];
+  RULES.forEach(function(rule, idx){
+    var re = new RegExp(rule.pat, "g");
+    var m;
+    while((m = re.exec(text)) !== null){
+      if(m[0].length === 0){ re.lastIndex++; continue; }
+      var fixed = m[0].replace(new RegExp(rule.pat), rule.rep);
+      if(fixed !== m[0]){
+        found.push({start:m.index, end:m.index+m[0].length, wrong:m[0], right:fixed,
+                    cat:rule.cat, why:rule.why, level:rule.level, pri:idx});
+      }
+      if(re.lastIndex === m.index) re.lastIndex++;
+    }
+  });
+  found.sort(function(a,b){
+    if(a.start !== b.start) return a.start - b.start;
+    if((b.end-b.start) !== (a.end-a.start)) return (b.end-b.start)-(a.end-a.start);
+    return a.pri - b.pri;
+  });
+  var out = [], lastEnd = -1;
+  found.forEach(function(f){
+    if(f.start >= lastEnd){ out.push(f); lastEnd = f.end; }
+  });
+  return out;
+}
+function correctedText(text, findings){
+  var s = text;
+  findings.filter(function(f){return f.level==="err";})
+    .slice().sort(function(a,b){return b.start-a.start;})
+    .forEach(function(f){ s = s.slice(0,f.start) + f.right + s.slice(f.end); });
+  return s;
+}
+function escHtml(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+/* ---------- 화면 ---------- */
+var input = document.getElementById("input");
+var preview = document.getElementById("preview");
+var corrected = document.getElementById("corrected");
+var findingsEl = document.getElementById("findings");
+var countsEl = document.getElementById("counts");
+var copyBtn = document.getElementById("copyFixedBtn");
+var applyBtn = document.getElementById("applyAllBtn");
+var current = {text:"", findings:[], fixed:""};
+
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+}
+function updateCounts(text){
+  var noSpace = text.replace(/\s/g,"").length;
+  var words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  var sentences = text.trim() ? text.split(/[.!?…]+/).filter(function(s){return s.trim();}).length : 0;
+  countsEl.textContent = "공백 포함 " + text.length + "자 · 공백 제외 " + noSpace + "자 · " + words + "단어 · " + sentences + "문장";
+}
+function render(){
+  var text = input.value;
+  updateCounts(text);
+  var findings = text.trim() ? check(text) : [];
+  var fixed = correctedText(text, findings);
+  current = {text:text, findings:findings, fixed:fixed};
+
+  var errs = findings.filter(function(f){return f.level==="err";}).length;
+  var warns = findings.length - errs;
+  document.getElementById("errCount").textContent = text.trim() ? errs : "–";
+  document.getElementById("warnCount").textContent = text.trim() ? warns : "–";
+  document.getElementById("totalCount").textContent = text.trim() ? findings.length : "–";
+  document.getElementById("score").textContent = text.trim() ? Math.max(0, 100 - errs*7 - warns*3) + "점" : "–";
+
+  if(!text.trim()){
+    preview.innerHTML = ""; corrected.innerHTML = ""; findingsEl.innerHTML = "";
+    document.getElementById("resultDesc").textContent = "글을 입력하면 결과가 여기에 표시됩니다. 노란 표시는 문맥에 따라 달라질 수 있어 확인이 필요한 부분입니다.";
+    copyBtn.disabled = true; applyBtn.disabled = true;
+    return;
+  }
+  document.getElementById("resultDesc").textContent =
+    findings.length === 0 ? "자주 틀리는 표현이 발견되지 않았습니다." :
+    "틀린 표현 " + errs + "개" + (warns ? ", 확인이 필요한 표현 " + warns + "개" : "") + "를 찾았습니다. 고친 글에는 확실한 오류만 반영했습니다.";
+
+  var html = "", pos = 0;
+  findings.forEach(function(f){
+    html += escHtml(text.slice(pos, f.start));
+    html += '<mark class="' + (f.level==="warn" ? "warn" : "") + '" title="' + escHtml(f.right) + '">' + escHtml(text.slice(f.start, f.end)) + "</mark>";
+    pos = f.end;
+  });
+  html += escHtml(text.slice(pos));
+  preview.innerHTML = html;
+  corrected.textContent = fixed;
+  copyBtn.disabled = false;
+  applyBtn.disabled = (fixed === text);
+
+  if(findings.length === 0){
+    findingsEl.innerHTML = '<div class="ok-box">검사한 범위에서는 틀린 표현이 없습니다. 잘 쓰셨어요!</div>';
+    return;
+  }
+  findingsEl.innerHTML = findings.map(function(f, i){
+    return '<div class="finding">' +
+      '<span class="tag ' + (f.level==="warn" ? "warn" : "err") + '">' + (f.level==="warn" ? "확인 필요" : "틀린 표현") + "</span>" +
+      '<span class="tag">' + escHtml(f.cat) + "</span>" +
+      '<span class="pair"><span class="wrong">' + escHtml(f.wrong.trim() || f.wrong) + '</span><span class="arrow">→</span><span class="right">' + escHtml(f.right.trim() || f.right) + "</span></span>" +
+      '<button class="btn apply" type="button" data-apply="' + i + '">이 부분만 고치기</button>' +
+      '<p class="why">' + escHtml(f.why) + "</p></div>";
+  }).join("");
+  findingsEl.querySelectorAll("[data-apply]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var f = current.findings[Number(btn.getAttribute("data-apply"))];
+      if(!f) return;
+      input.value = input.value.slice(0, f.start) + f.right + input.value.slice(f.end);
+      render();
+      toast("‘" + f.wrong.trim() + "’을(를) ‘" + f.right.trim() + "’(으)로 고쳤습니다.");
+    });
+  });
+}
+
+var SAMPLES = [
+  "안되요, 몇일 뒤에 금새 갈께요. 왠지 설레이는 마음으로 역활을 맡았는데, 희안하게도 오랫만에 만난 친구가 어의없다고 하더라구요.",
+  "선생님께 여쭤보지않고 혼자 할수있다고 생각했어요. 왠만하면 오늘 안에 끝낼려고 했는데, 컨텐츠가 많아서 어떻해 해야할지 모르겠어요.",
+  "맛있는 떡볶기랑 김치찌게를 먹으로 갈때마다 사람이 많아요. 그 집은 맛있대요, 직접 먹어보니 정말 맛있데요. 한명씩 줄을 서야 되요."
+];
+var sampleIdx = 0;
+document.getElementById("sampleBtn").addEventListener("click", function(){
+  input.value = SAMPLES[sampleIdx % SAMPLES.length]; sampleIdx++;
+  render(); input.focus();
+});
+document.getElementById("clearBtn").addEventListener("click", function(){
+  input.value = ""; render(); input.focus();
+});
+document.getElementById("checkBtn").addEventListener("click", function(){
+  if(!input.value.trim()){ toast("검사할 글을 먼저 입력해 주세요."); input.focus(); return; }
+  render();
+  document.getElementById("resultCard").scrollIntoView({behavior:"smooth", block:"start"});
+});
+var timer = null;
+input.addEventListener("input", function(){
+  updateCounts(input.value);
+  if(!document.getElementById("liveChk").checked) return;
+  clearTimeout(timer); timer = setTimeout(render, 350);
+});
+copyBtn.addEventListener("click", function(){
+  var text = current.fixed;
+  function done(){ toast("고친 글을 복사했습니다."); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ toast("복사에 실패했습니다. 고친 글을 직접 선택해 복사해 주세요."); }
+    document.body.removeChild(ta);
+  }
+});
+applyBtn.addEventListener("click", function(){
+  input.value = current.fixed; render();
+  toast("고친 글로 바꿨습니다. 다시 검사한 결과입니다.");
+});
+
+/* ---------- 사전 ---------- */
+var DICT = [
+["안되요","안 돼요","되/돼","‘돼’는 ‘되어’의 준말입니다. ‘안 해요’가 되므로 ‘안 돼요’입니다."],
+["됬어요","됐어요","되/돼","‘되었다’의 준말은 ‘됐습니다’. ‘됬’이라는 글자는 없습니다."],
+["돼다 / 돼고","되다 / 되고","되/돼","‘돼’는 준말이라 어미 앞에서는 ‘되-’로 씁니다."],
+["해야되","해야 돼","되/돼","문장 끝은 ‘되어’의 준말 ‘돼’로 쓰고 띄어 씁니다."],
+["않해요","안 해요","안/않","‘않’은 ‘-지 않다’ 형태로만 씁니다."],
+["하지않아요","하지 않아요","안/않","‘-지 않다’는 띄어 씁니다."],
+["뭔대요","뭔데요","-데/-대","‘-대’는 전해 들은 말, 묻는 말은 ‘-데’입니다."],
+["그런대","그런데","-데/-대","접속부사는 ‘그런데’입니다."],
+["맛있데요 / 맛있대요","직접 경험 / 전해 들음","-데/-대","직접 겪었으면 ‘-데’, 들은 말이면 ‘-대’입니다."],
+["웬지","왠지","왠/웬","‘왠지’는 ‘왜인지’의 준말로 ‘왠’을 쓰는 유일한 경우입니다."],
+["왠일 / 왠만하면","웬일 / 웬만하면","왠/웬","‘왠지’ 말고는 모두 ‘웬’입니다."],
+["금새","금세","자주 틀리는 단어","‘금시에’의 준말은 ‘금세’입니다."],
+["몇일","며칠","자주 틀리는 단어","‘며칠’이 바른 표기입니다."],
+["역활","역할","자주 틀리는 단어","‘역할’이 바른 표기입니다."],
+["설레임","설렘","자주 틀리는 단어","명사는 ‘설렘’, 동사는 ‘설레다’입니다."],
+["희안하다","희한하다","자주 틀리는 단어","‘희한하다’가 바른 표기입니다."],
+["어의없다","어이없다","자주 틀리는 단어","‘어의’는 임금의 주치의를 뜻합니다."],
+["오랫만에","오랜만에","자주 틀리는 단어","‘오랜만’은 맞고, ‘오랫동안’도 맞습니다."],
+["어떻해","어떡해","자주 틀리는 단어","‘어떻게 해’의 준말은 ‘어떡해’입니다."],
+["어쨋든","어쨌든","자주 틀리는 단어","‘어쨌든’이 바른 표기입니다."],
+["가르키다","가리키다","헷갈리는 쌍","짚는 것은 ‘가리키다’, 알려 주는 것은 ‘가르치다’입니다."],
+["정답을 맞추다","정답을 맞히다","헷갈리는 쌍","알아맞히는 것은 ‘맞히다’, 대어 보는 것은 ‘맞추다’입니다."],
+["병이 낳다","병이 낫다","헷갈리는 쌍","병은 ‘낫고’, 아이는 ‘낳습니다’."],
+["지갑을 잊어버리다","지갑을 잃어버리다","헷갈리는 쌍","물건은 ‘잃고’, 기억은 ‘잊습니다’."],
+["편지를 붙이다","편지를 부치다","헷갈리는 쌍","보내는 것은 ‘부치다’, 붙게 하는 것은 ‘붙이다’입니다."],
+["꿈을 쫓다","꿈을 좇다","헷갈리는 쌍","꿈은 ‘좇고’, 도둑은 ‘쫓습니다’."],
+["카드 결재","카드 결제","헷갈리는 쌍","돈은 ‘결제’, 서류 승인은 ‘결재’입니다."],
+["자기개발","자기계발","헷갈리는 쌍","잠재력을 깨우는 것은 ‘계발’입니다."],
+["반듯이 해야 한다","반드시 해야 한다","헷갈리는 쌍","‘꼭’이면 ‘반드시’, 곧게면 ‘반듯이’입니다."],
+["학생으로써","학생으로서","헷갈리는 쌍","자격은 ‘로서’, 수단은 ‘로써’입니다."],
+["가던지 말던지","가든지 말든지","-든지/-던지","선택은 ‘-든지’, 과거 회상은 ‘-던지’입니다."],
+["먹든데요","먹던데요","-든지/-던지","회상할 때는 ‘-던데’입니다."],
+["할께요","할게요","어미 표기","약속의 ‘-ㄹ게’는 ‘게’, ‘선생님께’의 ‘께’와 다릅니다."],
+["할껄","할걸","어미 표기","후회의 ‘-ㄹ걸’은 ‘걸’로 씁니다."],
+["뵈요","봬요","어미 표기","‘뵈어요’의 준말은 ‘봬요’입니다."],
+["아니예요","아니에요","어미 표기","‘아니에요’가 맞습니다."],
+["거에요","거예요","어미 표기","‘것이에요’의 준말은 ‘거예요’입니다."],
+["할수있다","할 수 있다","띄어쓰기","의존명사 ‘수’는 띄어 씁니다."],
+["것같다","것 같다","띄어쓰기","의존명사 ‘것’은 띄어 씁니다."],
+["하고싶다","하고 싶다","띄어쓰기","‘-고 싶다’는 띄어 씁니다."],
+["할때","할 때","띄어쓰기","의존명사 ‘때’는 띄어 씁니다. ‘그때’는 붙여 씁니다."],
+["뿐만아니라","뿐만 아니라","띄어쓰기","‘뿐만 아니라’로 띄어 씁니다."],
+["에대해 / 을위해","에 대해 / 을 위해","띄어쓰기","조사 뒤의 말은 띄어 씁니다."],
+["한명 / 두개","한 명 / 두 개","띄어쓰기","단위를 나타내는 말은 띄어 씁니다."],
+["첫번째","첫 번째","띄어쓰기","‘번째’는 띄어 씁니다."],
+["일일히 / 곰곰히","일일이 / 곰곰이","부사 표기","‘일일이, 곰곰이’가 맞습니다."],
+["꼼꼼이 / 깨끗히","꼼꼼히 / 깨끗이","부사 표기","‘꼼꼼히, 깨끗이’가 맞습니다."],
+["멋장이","멋쟁이","단어 표기","성격은 ‘-쟁이’, 기술자는 ‘-장이’입니다."],
+["윗층 / 아랫층","위층 / 아래층","단어 표기","‘위층, 아래층’이 맞습니다."],
+["네째 / 몇재","넷째 / 몇째","단어 표기","‘넷째, 몇째’가 맞습니다."],
+["떡볶기 / 김치찌게","떡볶이 / 김치찌개","음식 이름","‘떡볶이, 김치찌개’가 맞습니다."],
+["육계장 / 깍뚜기","육개장 / 깍두기","음식 이름","‘육개장, 깍두기’가 맞습니다."],
+["컨텐츠 / 메세지","콘텐츠 / 메시지","외래어 표기","외래어 표기법에 맞는 표기입니다."],
+["스케쥴 / 쥬스","스케줄 / 주스","외래어 표기","외래어 표기법에 맞는 표기입니다."],
+["잠궈 / 담궈","잠가 / 담가","동사 활용","‘잠그다, 담그다’의 활용은 ‘잠가, 담가’입니다."],
+["시험을 치루다","시험을 치르다","동사 활용","기본형은 ‘치르다’입니다."],
+["삼가해 주세요","삼가 주세요","동사 활용","기본형은 ‘삼가다’입니다."],
+["역전 앞","역 앞","겹말","‘역전’이 이미 ‘역 앞’이라는 뜻입니다."]
+];
+var dictCat = "전체";
+var cats = ["전체"];
+DICT.forEach(function(d){ if(cats.indexOf(d[2]) < 0) cats.push(d[2]); });
+var chipsEl = document.getElementById("dictChips");
+chipsEl.innerHTML = cats.map(function(c){
+  return '<button class="chip' + (c==="전체" ? " on" : "") + '" type="button" data-cat="' + escHtml(c) + '">' + escHtml(c) + "</button>";
+}).join("");
+chipsEl.querySelectorAll(".chip").forEach(function(chip){
+  chip.addEventListener("click", function(){
+    dictCat = chip.getAttribute("data-cat");
+    chipsEl.querySelectorAll(".chip").forEach(function(c){ c.classList.toggle("on", c === chip); });
+    renderDict();
+  });
+});
+function renderDict(){
+  var q = document.getElementById("dictSearch").value.trim();
+  var list = DICT.filter(function(d){
+    if(dictCat !== "전체" && d[2] !== dictCat) return false;
+    if(q && (d[0] + d[1] + d[2] + d[3]).indexOf(q) < 0) return false;
+    return true;
+  });
+  document.getElementById("dictGrid").innerHTML = list.map(function(d){
+    return '<div class="dict"><span class="tag">' + escHtml(d[2]) + '</span>' +
+      '<div class="pair"><span class="wrong">' + escHtml(d[0]) + '</span> → <span class="right">' + escHtml(d[1]) + "</span></div>" +
+      "<p>" + escHtml(d[3]) + "</p></div>";
+  }).join("");
+  document.getElementById("dictEmpty").style.display = list.length ? "none" : "block";
+}
+document.getElementById("dictSearch").addEventListener("input", renderDict);
+renderDict();
+
+/* ---------- 퀴즈 ---------- */
+var QUIZ = [
+{q:"다음 중 올바른 표현은?", opts:["안되요","안 돼요","않돼요"], a:1, why:"‘돼’는 ‘되어’의 준말입니다. ‘안 해요’가 되므로 ‘안 돼요’가 맞습니다."},
+{q:"‘며칠’과 ‘몇일’ 중 맞는 것은?", opts:["몇일","며칠"], a:1, why:"‘며칠’이 바른 표기입니다."},
+{q:"빈칸에 알맞은 것은? “___만하면 오늘 안에 끝내자.”", opts:["왠","웬"], a:1, why:"‘왠’은 ‘왠지’에만 씁니다. ‘웬만하면’이 맞습니다."},
+{q:"다음 중 올바른 표현은?", opts:["금새 도착해요","금세 도착해요"], a:1, why:"‘금시에’의 준말은 ‘금세’입니다."},
+{q:"직접 먹어 본 뒤 친구에게 말할 때 알맞은 것은?", opts:["그 집 음식이 맛있대요","그 집 음식이 맛있데요"], a:1, why:"직접 겪은 일은 ‘-데’, 전해 들은 말은 ‘-대’입니다."},
+{q:"다음 중 올바른 표현은?", opts:["설레임이 가득해요","설렘이 가득해요"], a:1, why:"명사는 ‘설렘’입니다. ‘설레임’은 비표준어입니다."}
+];
+var quizDone = {};
+var quizEl = document.getElementById("quiz");
+quizEl.innerHTML = QUIZ.map(function(item, i){
+  return '<div class="quiz-q"><p>' + (i+1) + ". " + escHtml(item.q) + '</p><div class="quiz-opts">' +
+    item.opts.map(function(o, j){
+      return '<button type="button" data-q="' + i + '" data-o="' + j + '">' + escHtml(o) + "</button>";
+    }).join("") +
+    '</div><p class="quiz-why" id="quizWhy' + i + '"></p></div>';
+}).join("");
+quizEl.querySelectorAll("button[data-q]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var qi = Number(btn.getAttribute("data-q")), oi = Number(btn.getAttribute("data-o"));
+    var item = QUIZ[qi];
+    var wrap = btn.parentElement;
+    wrap.querySelectorAll("button").forEach(function(b, j){
+      b.classList.remove("correct","incorrect");
+      if(j === item.a) b.classList.add("correct");
+      else if(j === oi) b.classList.add("incorrect");
+    });
+    var why = document.getElementById("quizWhy" + qi);
+    why.textContent = (oi === item.a ? "정답입니다. " : "아쉬워요. ") + item.why;
+    why.classList.add("show");
+    quizDone[qi] = (oi === item.a);
+    var done = Object.keys(quizDone).length;
+    var right = Object.keys(quizDone).filter(function(k){ return quizDone[k]; }).length;
+    document.getElementById("quizScore").textContent =
+      done === QUIZ.length ? "결과: " + QUIZ.length + "문제 중 " + right + "문제 정답!" :
+      "(" + done + "/" + QUIZ.length + "문제 풀이 중)";
+  });
+});
+
+render();
+})();
+</script>
+</body>
+</html>

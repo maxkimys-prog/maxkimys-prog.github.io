@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="google-adsense-account" content="ca-pub-1898595208920165" />
+<meta name="description" content="공백 포함·제외 글자 수, 바이트, 단어 수, 줄 수를 실시간으로 세는 글자 수 세기 도구입니다." />
+<link rel="icon" href="data:," />
+<title>글자 수 세기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1898595208920165" crossorigin="anonymous"></script>
+<style>
+  :root{
+    --bg:#f4f6fb; --surface:#ffffff; --surface2:#eef2ff; --ink:#111827; --muted:#5b6472;
+    --line:#dbe1ee; --blue:#346aff; --blue-dark:#1f4fd6; --red:#e60023; --green:#0a8a5f;
+    --ad-bg:#f8fafc; --ad-line:#cbd5e1; --shadow:0 10px 30px rgba(31,79,214,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d1117; --surface:#161c26; --surface2:#1c2740; --ink:#f2f5fa; --muted:#a7b0bf;
+      --line:#2a3446; --blue:#6b8cff; --blue-dark:#8aa6ff; --ad-bg:#121822; --ad-line:#334155;
+      --shadow:0 10px 30px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    font-weight:500;letter-spacing:-.02em;line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  button,input,select,textarea{font:inherit}
+  button{min-height:40px;cursor:pointer}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+  header{padding:10px 2px 18px}
+  h1{margin:0;font-size:clamp(32px,6vw,52px);font-weight:900;letter-spacing:-.045em;line-height:1.08}
+  h1 .accent{color:var(--blue)}
+  .sub{margin:10px 0 0;color:var(--muted);font-size:16px;font-weight:600}
+  /* 광고 자리 */
+  .ad{position:relative;border:1.5px dashed var(--ad-line);background:var(--ad-bg);border-radius:14px;
+    min-height:96px;display:flex;align-items:center;justify-content:center;margin:16px 0;color:var(--muted)}
+  .ad .ad-label{position:absolute;top:8px;left:10px;font-size:11px;font-weight:800;letter-spacing:.08em;
+    color:var(--muted);border:1px solid var(--ad-line);border-radius:999px;padding:2px 8px;background:var(--surface)}
+  .ad .ad-note{font-size:13px;font-weight:700}
+  .ad.tall{min-height:250px}
+  .grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:16px;align-items:start}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px}
+  .card h2{margin:0 0 12px;font-size:19px;font-weight:900;letter-spacing:-.03em}
+  textarea{width:100%;min-height:340px;resize:vertical;border:2px solid var(--line);border-radius:14px;
+    background:var(--surface);color:var(--ink);padding:16px;font-size:17px;font-weight:500;line-height:1.7;outline:none}
+  textarea:focus{border-color:var(--blue)}
+  textarea::placeholder{color:var(--muted)}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+    padding:8px 16px;font-weight:800;font-size:14px}
+  .btn:hover{border-color:var(--blue);color:var(--blue)}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary:hover{background:var(--blue-dark);color:#fff}
+  .btn.danger:hover{border-color:var(--red);color:var(--red)}
+  .toast{min-height:22px;margin:8px 2px 0;font-size:13px;font-weight:700;color:var(--green)}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{background:var(--surface2);border-radius:14px;padding:14px 14px 12px}
+  .stat .k{font-size:13px;font-weight:800;color:var(--muted)}
+  .stat .v{font-size:30px;font-weight:900;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums;word-break:break-all}
+  .stat .unit{font-size:14px;font-weight:800;color:var(--muted)}
+  .stat .d{font-size:12px;font-weight:600;color:var(--muted)}
+  .stat.hero{grid-column:1/-1;background:var(--blue);color:#fff}
+  .stat.hero .k,.stat.hero .unit,.stat.hero .d{color:rgba(255,255,255,.82)}
+  .stat.hero .v{font-size:44px}
+  .goal-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .goal-row label{font-weight:800;font-size:14px}
+  .goal-row input[type=number]{width:120px;min-height:40px;border:2px solid var(--line);border-radius:10px;
+    background:var(--surface);color:var(--ink);padding:6px 10px;font-weight:800;text-align:right}
+  .goal-row select{min-height:40px;border:2px solid var(--line);border-radius:10px;background:var(--surface);
+    color:var(--ink);padding:6px 10px;font-weight:800}
+  .bar{height:14px;border-radius:999px;background:var(--surface2);overflow:hidden;margin:14px 0 8px}
+  .bar>i{display:block;height:100%;width:0;background:var(--blue);border-radius:999px;transition:width .15s ease}
+  .bar.over>i{background:var(--red)}
+  .goal-msg{font-weight:800;font-size:15px}
+  .goal-msg .remain{color:var(--blue)}
+  .goal-msg .over{color:var(--red)}
+  .coupang{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:18px;margin:16px 0;box-shadow:var(--shadow)}
+  .coupang .cp-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .coupang .cp-badge{background:var(--red);color:#fff;font-weight:900;font-size:13px;border-radius:8px;padding:4px 10px}
+  .coupang h2{margin:0;font-size:19px;font-weight:900}
+  .coupang .cp-slot{margin-top:14px;border:1.5px dashed var(--ad-line);background:var(--ad-bg);border-radius:14px;
+    min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;font-weight:700;text-align:center;padding:16px}
+  .disclosure{margin:12px 0 0;font-size:13px;color:var(--muted);font-weight:600}
+  .faq p{margin:0 0 10px;color:var(--muted);font-weight:600;font-size:15px}
+  .faq strong{color:var(--ink)}
+  .faq p:last-child{margin-bottom:0}
+  footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px;font-weight:600}
+  @media (max-width:820px){
+    .grid{grid-template-columns:1fr}
+    textarea{min-height:260px}
+    .stat.hero .v{font-size:38px}
+  }
+  @media (prefers-reduced-motion:reduce){ .bar>i{transition:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>글자 수 <span class="accent">세기</span></h1>
+    <p class="sub">자기소개서, 보고서, SNS 글자 수를 공백 포함·제외, 바이트, 단어, 줄 수까지 실시간으로 세어 드립니다.</p>
+  </header>
+
+  <!-- 광고 자리 1: 상단 배너 -->
+  <div class="ad" aria-label="광고"><span class="ad-label">광고</span><span class="ad-note">광고 자리</span></div>
+
+  <div class="grid">
+    <section class="card" aria-label="글 입력">
+      <h2>글을 입력하세요</h2>
+      <textarea id="text" placeholder="여기에 글을 입력하거나 붙여넣으세요. 입력하는 즉시 오른쪽(모바일은 아래)에 글자 수가 계산됩니다." aria-label="글자 수를 셀 글"></textarea>
+      <div class="toolbar">
+        <button type="button" class="btn primary" id="copyBtn">복사하기</button>
+        <button type="button" class="btn" id="sampleBtn">예시 넣기</button>
+        <button type="button" class="btn" id="tidyBtn">연속 공백 정리</button>
+        <button type="button" class="btn danger" id="clearBtn">모두 지우기</button>
+      </div>
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-label="계산 결과">
+      <h2>계산 결과</h2>
+      <div class="stats">
+        <div class="stat hero">
+          <div class="k">공백 포함 글자 수</div>
+          <div class="v"><span id="withSpace">0</span><span class="unit"> 자</span></div>
+          <div class="d">띄어쓰기와 줄바꿈까지 모두 센 글자 수</div>
+        </div>
+        <div class="stat">
+          <div class="k">공백 제외 글자 수</div>
+          <div class="v"><span id="withoutSpace">0</span><span class="unit"> 자</span></div>
+          <div class="d">띄어쓰기·줄바꿈 제외</div>
+        </div>
+        <div class="stat">
+          <div class="k">단어 수</div>
+          <div class="v"><span id="words">0</span><span class="unit"> 개</span></div>
+          <div class="d">공백으로 나눈 덩어리 기준</div>
+        </div>
+        <div class="stat">
+          <div class="k">바이트 (UTF-8)</div>
+          <div class="v"><span id="bytesUtf8">0</span><span class="unit"> B</span></div>
+          <div class="d">한글 1자 = 3바이트</div>
+        </div>
+        <div class="stat">
+          <div class="k">바이트 (한글 2B 기준)</div>
+          <div class="v"><span id="bytesKr">0</span><span class="unit"> B</span></div>
+          <div class="d">EUC-KR 방식, 한글 1자 = 2바이트</div>
+        </div>
+        <div class="stat">
+          <div class="k">줄 수</div>
+          <div class="v"><span id="lines">0</span><span class="unit"> 줄</span></div>
+          <div class="d">줄바꿈(엔터) 기준</div>
+        </div>
+        <div class="stat">
+          <div class="k">문단 수</div>
+          <div class="v"><span id="paragraphs">0</span><span class="unit"> 개</span></div>
+          <div class="d">빈 줄로 나눈 덩어리 기준</div>
+        </div>
+        <div class="stat">
+          <div class="k">200자 원고지</div>
+          <div class="v"><span id="manuscript">0</span><span class="unit"> 매</span></div>
+          <div class="d">공백 포함 글자 수 ÷ 200</div>
+        </div>
+        <div class="stat">
+          <div class="k">읽는 시간</div>
+          <div class="v"><span id="reading">0초</span></div>
+          <div class="d">분당 약 400자 기준</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 광고 자리 2: 본문 중간 -->
+  <div class="ad" aria-label="광고"><span class="ad-label">광고</span><span class="ad-note">광고 자리</span></div>
+
+  <section class="card" aria-label="목표 글자 수">
+    <h2>목표 글자 수 맞추기</h2>
+    <div class="goal-row">
+      <label for="goal">목표</label>
+      <input type="number" id="goal" value="1000" min="1" step="50" inputmode="numeric" />
+      <span style="font-weight:800">자</span>
+      <label for="goalBasis">기준</label>
+      <select id="goalBasis">
+        <option value="with" selected>공백 포함</option>
+        <option value="without">공백 제외</option>
+      </select>
+    </div>
+    <div class="bar" id="goalBar"><i id="goalFill"></i></div>
+    <p class="goal-msg" id="goalMsg" aria-live="polite"></p>
+  </section>
+
+  <!-- 광고 자리 3: 목표 아래 -->
+  <div class="ad tall" aria-label="광고"><span class="ad-label">광고</span><span class="ad-note">광고 자리</span></div>
+
+  <section class="coupang" aria-label="쿠팡 파트너스">
+    <div class="cp-head">
+      <span class="cp-badge">쿠팡</span>
+      <h2>쿠팡 파트너스</h2>
+    </div>
+    <!-- 쿠팡 파트너스 배너/링크 삽입 위치 -->
+    <div class="cp-slot">쿠팡 파트너스 배너 자리</div>
+    <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
+
+  <!-- 광고 자리 4: 쿠팡 아래 -->
+  <div class="ad" aria-label="광고"><span class="ad-label">광고</span><span class="ad-note">광고 자리</span></div>
+
+  <section class="card faq" aria-label="계산 기준 안내">
+    <h2>계산 기준</h2>
+    <p><strong>공백 포함</strong>은 띄어쓰기와 줄바꿈까지 모두 셉니다. 대부분의 자기소개서 글자 수 제한이 이 기준입니다.</p>
+    <p><strong>공백 제외</strong>는 띄어쓰기, 탭, 줄바꿈을 모두 빼고 셉니다.</p>
+    <p><strong>바이트</strong>는 두 가지로 보여 드립니다. UTF-8은 한글 1자가 3바이트, 예전 방식(EUC-KR)은 한글 1자가 2바이트입니다. 제출처가 요구하는 기준에 맞는 쪽을 확인하세요.</p>
+    <p><strong>단어 수</strong>는 공백으로 나눈 덩어리의 개수, <strong>줄 수</strong>는 엔터(줄바꿈)로 나눈 줄의 개수입니다. 입력한 글은 어디에도 저장되거나 전송되지 않고 이 화면 안에서만 계산됩니다.</p>
+  </section>
+
+  <!-- 광고 자리 5: 하단 -->
+  <div class="ad" aria-label="광고"><span class="ad-label">광고</span><span class="ad-note">광고 자리</span></div>
+
+  <footer>글자 수 세기 · 공백 포함/제외 · 바이트 · 단어 · 줄 수 실시간 계산</footer>
+</div>
+
+<script>
+(function(){
+  var ta = document.getElementById('text');
+  var els = {
+    withSpace: document.getElementById('withSpace'),
+    withoutSpace: document.getElementById('withoutSpace'),
+    words: document.getElementById('words'),
+    bytesUtf8: document.getElementById('bytesUtf8'),
+    bytesKr: document.getElementById('bytesKr'),
+    lines: document.getElementById('lines'),
+    paragraphs: document.getElementById('paragraphs'),
+    manuscript: document.getElementById('manuscript'),
+    reading: document.getElementById('reading'),
+    goal: document.getElementById('goal'),
+    goalBasis: document.getElementById('goalBasis'),
+    goalBar: document.getElementById('goalBar'),
+    goalFill: document.getElementById('goalFill'),
+    goalMsg: document.getElementById('goalMsg'),
+    toast: document.getElementById('toast')
+  };
+  var encoder = (typeof TextEncoder !== 'undefined') ? new TextEncoder() : null;
+  var fmt = function(n){ return n.toLocaleString('ko-KR'); };
+
+  function countChars(str){
+    // 코드 포인트 단위(서로게이트 쌍인 이모지 등도 1자로 셈)
+    return Array.from(str).length;
+  }
+  function krBytes(str){
+    var total = 0;
+    for (var ch of str){
+      total += (ch.codePointAt(0) <= 0x7F) ? 1 : 2;
+    }
+    return total;
+  }
+
+  function update(){
+    var text = ta.value;
+    var withSpace = countChars(text);
+    var withoutSpace = countChars(text.replace(/\s/g, ''));
+    var trimmed = text.trim();
+    var words = trimmed === '' ? 0 : trimmed.split(/\s+/).length;
+    var bytesUtf8 = encoder ? encoder.encode(text).length : krBytes(text);
+    var bytesKr = krBytes(text);
+    var lines = text === '' ? 0 : text.split(/\r\n|\r|\n/).length;
+    var paragraphs = trimmed === '' ? 0 : trimmed.split(/\n\s*\n/).filter(function(p){return p.trim()!=='';}).length;
+
+    els.withSpace.textContent = fmt(withSpace);
+    els.withoutSpace.textContent = fmt(withoutSpace);
+    els.words.textContent = fmt(words);
+    els.bytesUtf8.textContent = fmt(bytesUtf8);
+    els.bytesKr.textContent = fmt(bytesKr);
+    els.lines.textContent = fmt(lines);
+    els.paragraphs.textContent = fmt(paragraphs);
+    els.manuscript.textContent = (withSpace / 200).toFixed(1).replace(/\.0$/, '');
+
+    var seconds = Math.round(withoutSpace / 400 * 60);
+    els.reading.textContent = seconds < 60 ? (seconds + '초')
+      : (Math.floor(seconds/60) + '분 ' + (seconds%60) + '초');
+
+    // 목표 글자 수
+    var goal = parseInt(els.goal.value, 10);
+    var current = els.goalBasis.value === 'without' ? withoutSpace : withSpace;
+    if (!goal || goal <= 0){
+      els.goalFill.style.width = '0%';
+      els.goalBar.className = 'bar';
+      els.goalMsg.textContent = '목표 글자 수를 입력해 주세요.';
+      return;
+    }
+    var pct = Math.min(100, current / goal * 100);
+    els.goalFill.style.width = pct + '%';
+    els.goalBar.className = 'bar' + (current > goal ? ' over' : '');
+    if (current < goal){
+      els.goalMsg.innerHTML = '현재 ' + fmt(current) + '자 · 목표까지 <span class="remain">' + fmt(goal - current) + '자</span> 남았어요 (' + Math.floor(current/goal*100) + '%)';
+    } else if (current === goal){
+      els.goalMsg.innerHTML = '현재 ' + fmt(current) + '자 · 목표 글자 수에 <span class="remain">정확히 맞았어요</span> (100%)';
+    } else {
+      els.goalMsg.innerHTML = '현재 ' + fmt(current) + '자 · 목표보다 <span class="over">' + fmt(current - goal) + '자</span> 넘었어요 (' + Math.floor(current/goal*100) + '%)';
+    }
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    els.toast.textContent = msg;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ els.toast.textContent = ''; }, 2500);
+  }
+
+  ta.addEventListener('input', update);
+  els.goal.addEventListener('input', update);
+  els.goalBasis.addEventListener('change', update);
+
+  document.getElementById('clearBtn').addEventListener('click', function(){
+    ta.value = '';
+    update();
+    ta.focus();
+    toast('모두 지웠어요.');
+  });
+  document.getElementById('sampleBtn').addEventListener('click', function(){
+    ta.value = '안녕하세요. 글자 수 세기 예시입니다.\n이렇게 글을 입력하면 공백 포함과 공백 제외 글자 수, 바이트, 단어 수, 줄 수가 실시간으로 계산됩니다.';
+    update();
+    toast('예시를 넣었어요.');
+  });
+  document.getElementById('tidyBtn').addEventListener('click', function(){
+    ta.value = ta.value.replace(/[ \t]+/g, ' ').replace(/ +\n/g, '\n');
+    update();
+    toast('연속된 공백을 하나로 정리했어요.');
+  });
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    if (!ta.value){ toast('복사할 글이 없어요.'); return; }
+    function done(){ toast('복사했어요.'); }
+    function fallback(){
+      ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e){ toast('복사에 실패했어요. 직접 선택해 복사해 주세요.'); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>

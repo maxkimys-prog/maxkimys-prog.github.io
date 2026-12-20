@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="google-adsense-account" content="ca-pub-1898595208920165" />
+<meta name="description" content="달러·엔·유로·위안 등 주요 통화와 원화를 양방향으로 환산하는 환율 계산기. 2026년 12월 18일 한국수출입은행 매매기준율 기준." />
+<link rel="icon" href="data:," />
+<title>환율 계산기 — 달러·엔·유로·위안 원화 환산</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1898595208920165" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#111827; --sub:#5b6474; --line:#e3e8f2;
+    --blue:#346aff; --blue-dark:#1f4fd6; --blue-soft:#eaf0ff; --red:#e60023; --green:#0a8a4a;
+    --ad-bg:#eef1f7; --ad-ink:#8a93a6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0e1220; --card:#171d2e; --ink:#f2f5fc; --sub:#a7b0c4; --line:#28314a;
+      --blue:#6f96ff; --blue-dark:#8fb0ff; --blue-soft:#1d2a4d; --ad-bg:#141a2b; --ad-ink:#6d7791; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;
+    font-weight:500;letter-spacing:-.02em;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  button,select,input{min-height:44px;font:inherit}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+  h1{font-size:clamp(28px,6vw,40px);font-weight:900;line-height:1.15;margin:8px 0 6px}
+  h1 .accent{color:var(--blue)}
+  .lead{color:var(--sub);font-size:16px;line-height:1.55;margin:0 0 4px}
+  .asof{display:inline-block;background:var(--blue-soft);color:var(--blue-dark);
+    font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px;margin:10px 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px;margin:0 0 16px}
+  .card h2{font-size:20px;font-weight:900;margin:0 0 14px}
+  .ad{position:relative;background:var(--ad-bg);border:1px dashed var(--line);border-radius:14px;
+    min-height:100px;display:flex;align-items:center;justify-content:center;margin:0 0 16px;color:var(--ad-ink)}
+  .ad.tall{min-height:250px}
+  .ad .ad-label{position:absolute;top:8px;left:12px;font-size:11px;font-weight:800;letter-spacing:.08em}
+  .ad .ad-text{font-size:14px;font-weight:700}
+  .row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+  @media (max-width:560px){ .row{grid-template-columns:1fr} .swap{justify-self:center;transform:rotate(90deg)} }
+  label.field{display:block}
+  label.field span{display:block;font-size:13px;font-weight:800;color:var(--sub);margin:0 0 6px}
+  select,input[type=text]{width:100%;border:2px solid var(--line);border-radius:12px;background:var(--card);
+    color:var(--ink);padding:10px 12px;font-weight:800;font-size:17px;outline:none}
+  select:focus,input[type=text]:focus{border-color:var(--blue)}
+  .amount{margin:14px 0 0}
+  .amount input{font-size:26px;font-weight:900;text-align:right;padding:14px}
+  .swap{width:48px;height:48px;border-radius:50%;border:none;background:var(--blue);color:#fff;
+    font-size:22px;font-weight:900;cursor:pointer}
+  .swap:active{background:var(--blue-dark)}
+  .quick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+  .quick button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px;cursor:pointer;min-height:40px}
+  .quick button:active{border-color:var(--blue);color:var(--blue)}
+  .result{background:var(--blue-soft);border-radius:16px;padding:20px;margin:18px 0 0;text-align:center}
+  .result .from{color:var(--sub);font-weight:700;font-size:15px}
+  .result .to{font-size:clamp(30px,7vw,44px);font-weight:900;color:var(--blue-dark);line-height:1.2;word-break:break-all}
+  .result .rate{color:var(--sub);font-weight:700;font-size:14px;margin-top:6px}
+  .fee{display:flex;align-items:center;gap:12px;margin:16px 0 0;flex-wrap:wrap}
+  .fee label{font-size:14px;font-weight:800;color:var(--sub)}
+  .fee input[type=range]{flex:1;min-width:140px;accent-color:var(--blue);min-height:36px}
+  .fee output{font-weight:900;color:var(--blue-dark);min-width:64px;text-align:right}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--sub);font-size:13px;font-weight:800}
+  td{font-weight:700}
+  tbody tr{cursor:pointer}
+  tbody tr:active td{background:var(--blue-soft)}
+  .code{color:var(--sub);font-weight:800;font-size:13px;margin-left:6px}
+  .note{color:var(--sub);font-size:14px;line-height:1.65}
+  .note p{margin:0 0 8px}
+  .coupang{border:2px solid var(--line)}
+  .coupang .slot{background:var(--ad-bg);border-radius:12px;min-height:120px;display:flex;
+    align-items:center;justify-content:center;color:var(--ad-ink);font-weight:800;font-size:15px;margin:0 0 12px;text-align:center;padding:16px}
+  .disclosure{font-size:13px;color:var(--sub);line-height:1.6;margin:0}
+  footer{color:var(--sub);font-size:13px;line-height:1.7;text-align:center;padding:8px 0 0}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>환율 <span class="accent">계산기</span></h1>
+  <p class="lead">달러·엔·유로·위안 등 주요 통화와 원화를 양방향으로 바로 환산해요. 금액을 입력하면 즉시 계산됩니다.</p>
+  <span class="asof">기준 환율: 2026년 12월 18일 한국수출입은행 매매기준율</span>
+
+  <div class="ad" aria-label="광고 영역"><span class="ad-label">광고</span><span class="ad-text">광고 자리 (상단 배너)</span></div>
+
+  <section class="card" aria-label="환율 계산기">
+    <div class="row">
+      <label class="field"><span>보내는 통화</span><select id="fromSel"></select></label>
+      <button class="swap" id="swapBtn" type="button" aria-label="통화 바꾸기">⇄</button>
+      <label class="field"><span>받는 통화</span><select id="toSel"></select></label>
+    </div>
+    <label class="field amount"><span>금액</span>
+      <input type="text" id="amount" inputmode="decimal" value="100" autocomplete="off" aria-label="환산할 금액" />
+    </label>
+    <div class="quick" id="quick"></div>
+    <div class="result" aria-live="polite">
+      <div class="from" id="resFrom"></div>
+      <div class="to" id="resTo"></div>
+      <div class="rate" id="resRate"></div>
+    </div>
+    <div class="fee">
+      <label for="feeRange">환전 수수료·스프레드</label>
+      <input type="range" id="feeRange" min="0" max="3" step="0.1" value="0" />
+      <output id="feeOut">0.0%</output>
+    </div>
+    <p class="note" style="margin:8px 0 0">은행·환전소에서 실제로 바꿀 때는 수수료가 붙어요. 슬라이더로 수수료율을 적용해 실제 받을 금액을 가늠해 보세요.</p>
+  </section>
+
+  <div class="ad" aria-label="광고 영역"><span class="ad-label">광고</span><span class="ad-text">광고 자리 (계산기 아래)</span></div>
+
+  <section class="card">
+    <h2 id="tableTitle">자주 쓰는 금액 환산표</h2>
+    <table>
+      <thead><tr><th id="thFrom"></th><th id="thTo"></th></tr></thead>
+      <tbody id="convBody"></tbody>
+    </table>
+  </section>
+
+  <div class="ad tall" aria-label="광고 영역"><span class="ad-label">광고</span><span class="ad-text">광고 자리 (본문 중간)</span></div>
+
+  <section class="card">
+    <h2>주요 통화 환율표</h2>
+    <p class="note" style="margin:0 0 10px">통화를 누르면 계산기에 바로 적용돼요. 엔화는 100엔, 동은 1,000동 기준이에요.</p>
+    <table>
+      <thead><tr><th>통화</th><th>매매기준율 (원)</th><th>10만 원이면</th></tr></thead>
+      <tbody id="rateBody"></tbody>
+    </table>
+  </section>
+
+  <section class="card coupang">
+    <h2>쿠팡 파트너스</h2>
+    <div class="slot">쿠팡 파트너스 배너·링크 자리</div>
+    <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
+
+  <div class="ad" aria-label="광고 영역"><span class="ad-label">광고</span><span class="ad-text">광고 자리 (하단 배너)</span></div>
+
+  <section class="card note">
+    <h2 style="color:var(--ink)">환율 읽는 법</h2>
+    <p><strong>매매기준율</strong>은 은행이 고객과 외화를 사고팔 때 기준으로 삼는 환율이에요. 실제로 현찰을 살 때는 이보다 비싸게, 팔 때는 싸게 적용되고, 송금 환율은 그 중간쯤이에요.</p>
+    <p>이 계산기의 환율은 <strong>2026년 12월 18일 한국수출입은행 고시 매매기준율</strong>로 고정돼 있어요. 주말·공휴일에는 새 고시가 없어 직전 영업일 값이 유지되고, 실제 환전·카드 결제 금액은 거래 시점 환율과 수수료에 따라 달라집니다.</p>
+    <p>해외여행 전에는 필요한 금액을 계산해 보고, 환전 우대율이 높은 은행 앱이나 공항 환전소를 비교해 보세요.</p>
+  </section>
+
+  <footer>기준 환율 출처: 한국수출입은행 매매기준율 (2026-12-18 고시)<br />계산 결과는 참고용이며 실제 거래 금액과 다를 수 있습니다.</footer>
+</main>
+
+<script>
+// 2026-12-18 한국수출입은행 매매기준율 (1단위당 원). JPY는 100엔=835.72원, VND는 1,000동=51.70원.
+var CURRENCIES = [
+  {code:"KRW", name:"한국 원",   symbol:"₩", rate:1,       unit:1,    dec:0},
+  {code:"USD", name:"미국 달러", symbol:"$", rate:1349.90, unit:1,    dec:2},
+  {code:"JPY", name:"일본 엔",   symbol:"¥", rate:8.3572,  unit:100,  dec:0},
+  {code:"EUR", name:"유로",      symbol:"€", rate:1448.31, unit:1,    dec:2},
+  {code:"CNY", name:"중국 위안", symbol:"¥", rate:200.75,  unit:1,    dec:2},
+  {code:"GBP", name:"영국 파운드",symbol:"£", rate:1726.52, unit:1,   dec:2},
+  {code:"AUD", name:"호주 달러", symbol:"$", rate:870.28,  unit:1,    dec:2},
+  {code:"CAD", name:"캐나다 달러",symbol:"$", rate:934.93, unit:1,    dec:2},
+  {code:"CHF", name:"스위스 프랑",symbol:"Fr",rate:1556.89, unit:1,    dec:2},
+  {code:"HKD", name:"홍콩 달러", symbol:"$", rate:172.30,  unit:1,    dec:2},
+  {code:"SGD", name:"싱가포르 달러",symbol:"$",rate:1037.39,unit:1,   dec:2},
+  {code:"THB", name:"태국 바트", symbol:"฿", rate:39.63,   unit:1,    dec:2},
+  {code:"PHP", name:"필리핀 페소",symbol:"₱",rate:21.05,   unit:1,    dec:2},
+  {code:"VND", name:"베트남 동", symbol:"₫", rate:0.0517,  unit:1000, dec:0},
+  {code:"AED", name:"아랍에미리트 디르함",symbol:"د.إ",rate:367.52,unit:1,dec:2}
+];
+var byCode = {};
+CURRENCIES.forEach(function(c){ byCode[c.code]=c; });
+
+var fromSel=document.getElementById("fromSel"), toSel=document.getElementById("toSel"),
+    amountEl=document.getElementById("amount"), feeRange=document.getElementById("feeRange");
+
+CURRENCIES.forEach(function(c){
+  var label=c.name+" ("+c.code+")";
+  fromSel.add(new Option(label,c.code));
+  toSel.add(new Option(label,c.code));
+});
+fromSel.value="USD"; toSel.value="KRW";
+
+function fmt(n, dec){
+  return n.toLocaleString("ko-KR",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+}
+function parseAmount(){
+  var v=parseFloat(String(amountEl.value).replace(/[^0-9.]/g,""));
+  return isNaN(v)?0:v;
+}
+function convert(amount, from, to, feePct){
+  var krw = amount * byCode[from].rate;
+  var out = krw / byCode[to].rate;
+  return out * (1 - feePct/100);
+}
+
+var QUICK = {
+  KRW:[10000,50000,100000,500000,1000000],
+  JPY:[1000,5000,10000,50000,100000],
+  VND:[100000,500000,1000000,5000000],
+  _default:[1,10,50,100,500,1000]
+};
+function renderQuick(){
+  var list = QUICK[fromSel.value] || QUICK._default;
+  var box=document.getElementById("quick"); box.innerHTML="";
+  list.forEach(function(v){
+    var b=document.createElement("button"); b.type="button";
+    b.textContent=fmt(v,0);
+    b.addEventListener("click",function(){ amountEl.value=fmt(v,0); render(); });
+    box.appendChild(b);
+  });
+}
+
+function render(){
+  var from=fromSel.value, to=toSel.value, amt=parseAmount(), fee=parseFloat(feeRange.value);
+  var F=byCode[from], T=byCode[to];
+  var out=convert(amt,from,to,fee);
+  document.getElementById("resFrom").textContent =
+    fmt(amt,F.dec)+" "+F.code+" ("+F.name+") =";
+  document.getElementById("resTo").textContent =
+    fmt(out,T.dec)+" "+T.code;
+  var unitRate = F.rate/T.rate;
+  var rateText = "1 "+from+" = "+fmt(unitRate, unitRate<1?6:4)+" "+to;
+  if(F.unit>1) rateText += " · "+F.unit+" "+from+" = "+fmt(F.rate*F.unit,2)+" 원";
+  if(fee>0) rateText += " · 수수료 "+fee.toFixed(1)+"% 적용";
+  document.getElementById("resRate").textContent=rateText;
+  document.getElementById("feeOut").textContent=fee.toFixed(1)+"%";
+
+  // 환산표
+  document.getElementById("thFrom").textContent=from+" ("+F.name+")";
+  document.getElementById("thTo").textContent=to+" ("+T.name+")";
+  var steps = QUICK[from] || QUICK._default;
+  var body=document.getElementById("convBody"); body.innerHTML="";
+  steps.forEach(function(v){
+    var tr=document.createElement("tr");
+    tr.innerHTML="<td>"+fmt(v,F.dec)+" "+from+"</td><td>"+fmt(convert(v,from,to,fee),T.dec)+" "+to+"</td>";
+    tr.addEventListener("click",function(){ amountEl.value=fmt(v,0); render(); window.scrollTo({top:0,behavior:"smooth"}); });
+    body.appendChild(tr);
+  });
+}
+
+// 환율표
+(function(){
+  var body=document.getElementById("rateBody");
+  CURRENCIES.slice(1).forEach(function(c){
+    var tr=document.createElement("tr");
+    var shown = c.unit>1 ? fmt(c.rate*c.unit,2)+" <span class='code'>("+c.unit+" "+c.code+")</span>"
+                         : fmt(c.rate,2);
+    tr.innerHTML="<td>"+c.name+"<span class='code'>"+c.code+"</span></td><td>"+shown+"</td><td>"+
+      fmt(100000/c.rate,c.dec)+" "+c.code+"</td>";
+    tr.addEventListener("click",function(){
+      fromSel.value=c.code; toSel.value="KRW"; renderQuick(); render();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+    body.appendChild(tr);
+  });
+})();
+
+document.getElementById("swapBtn").addEventListener("click",function(){
+  var t=fromSel.value; fromSel.value=toSel.value; toSel.value=t;
+  renderQuick(); render();
+});
+fromSel.addEventListener("change",function(){ renderQuick(); render(); });
+toSel.addEventListener("change",render);
+feeRange.addEventListener("input",render);
+amountEl.addEventListener("input",render);
+amountEl.addEventListener("blur",function(){
+  var v=parseAmount(); if(v) amountEl.value=fmt(v, byCode[fromSel.value].dec);
+});
+renderQuick(); render();
+</script>
+</body>
+</html>
