@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="google-adsense-account" content="ca-pub-1898595208920165">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1898595208920165" crossorigin="anonymous"></script>
+<link rel="icon" href="data:,">
+<title>성경 검색기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#f4f1ea; --panel:#fffdf8; --panel2:#efe9dc; --ink:#211d16; --muted:#6f675a;
+  --line:#ddd3c0; --accent:#7a2e2e; --accent2:#a67c2e; --accent-soft:#f3e3d3;
+  --mark:#ffe08a; --sel:#f7e7c3; --ok:#2e6b4f; --err:#a33;
+  --shadow:0 10px 30px rgba(60,45,20,.10); --radius:16px; --verse-size:17px;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans Arabic","Noto Sans Hebrew",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#171512;--panel:#211e19;--panel2:#2a2620;--ink:#f0e9db;--muted:#b3a892;--line:#3d372c;
+  --accent:#e0a458;--accent2:#c99b4a;--accent-soft:#3a2d1e;--mark:#7a5c14;--sel:#43351c;--ok:#7fc7a5;--err:#ff9a9a;
+  --shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input{min-height:42px;font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px 40px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 0 4px}
+.topbar .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input[type="search"],input[type="number"]{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+select{max-width:100%}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:600}
+.btn:hover{border-color:var(--accent2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff8ec}
+@media (prefers-color-scheme:dark){.btn.primary{color:#241a0d}}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.small{min-height:38px;padding:6px 10px;font-size:14px}
+.hero{text-align:center;padding:26px 10px 18px}
+.hero .mark{width:54px;height:54px;margin:0 auto 8px;color:var(--accent)}
+.hero h1{font-size:clamp(30px,5vw,44px);margin:0 0 6px;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--muted);font-size:15px}
+.searchbox{display:flex;gap:8px;max-width:760px;margin:20px auto 10px}
+.searchbox input{flex:1;min-width:0;font-size:17px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--accent2);background:var(--panel)}
+.searchbox button{padding:12px 22px;border-radius:14px;font-size:16px}
+.examples{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;color:var(--muted);font-size:14px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 13px;min-height:38px}
+.chip:hover{border-color:var(--accent2);color:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.controls{padding:14px;margin:18px 0 12px;display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:13px;font-weight:700;color:var(--muted)}
+.field select,.field input{width:100%}
+.f-lang{grid-column:span 2}.f-trans{grid-column:span 3}.f-book{grid-column:span 3}.f-chap{grid-column:span 1}
+.f-range{grid-column:span 3}
+.range-row .btn{white-space:nowrap}
+.range-row{display:flex;gap:6px;align-items:center}
+.range-row input{width:58px;text-align:center}
+.control-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.control-actions .spacer{flex:1}
+.status{margin:10px 2px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.status .err{color:var(--err);font-weight:600}
+.progress{height:6px;background:var(--panel2);border-radius:99px;overflow:hidden;display:none;margin:6px 0}
+.progress.on{display:block}
+.progress i{display:block;height:100%;width:38%;background:var(--accent2);border-radius:99px;animation:slide 1.1s ease-in-out infinite alternate}
+@keyframes slide{from{transform:translateX(-40%)}to{transform:translateX(220%)}}
+@media (prefers-reduced-motion:reduce){.progress i{animation:none;width:100%}html{scroll-behavior:auto}}
+.ad-slot{border:1px dashed var(--line);border-radius:12px;background:var(--panel);color:var(--muted);
+  padding:10px 14px;text-align:center;font-size:13px;margin:14px 0}
+.ad-slot .ad-label{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;border:1px solid var(--line);
+  border-radius:5px;padding:2px 7px;margin-bottom:5px;background:var(--panel2)}
+.ad-slot p{margin:2px 0}
+.ad-side{min-height:180px;display:flex;flex-direction:column;justify-content:center}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.reader-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:4px 0 10px}
+.reader-head h2{font-size:24px;margin:0}
+.reader-head .sub{color:var(--muted);font-size:14px}
+.compare-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.compare-grid.multi{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.card-head{padding:12px 14px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.card-head .row{display:flex;gap:8px;align-items:center}
+.card-head select{flex:1;min-width:0;font-weight:600}
+.card-meta{font-size:12.5px;color:var(--muted);margin-top:7px;display:flex;flex-wrap:wrap;gap:6px 12px}
+.badge{border:1px solid var(--line);border-radius:999px;padding:1px 8px;background:var(--panel)}
+.verses{padding:14px 18px;overflow-y:auto;max-height:min(74vh,860px);font-size:var(--verse-size);line-height:1.85}
+.verse{margin:0 0 4px;padding:5px 8px;border-radius:8px;cursor:pointer}
+.verse:hover{background:var(--accent-soft)}
+.verse.sel{background:var(--sel);box-shadow:inset 0 0 0 1px var(--accent2)}
+.verse .vn{font-size:.72em;font-weight:800;color:var(--accent);margin-inline-end:8px;vertical-align:super}
+.verses[dir="rtl"] .verse{text-align:right}
+.card-empty{padding:28px 18px;color:var(--muted);text-align:center}
+.spinner{width:30px;height:30px;border:3px solid var(--line);border-top-color:var(--accent2);border-radius:50%;margin:8px auto;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spinner{animation:none}}
+.side{display:flex;flex-direction:column;gap:14px}
+.side .panel{padding:14px}
+.side h3{margin:0 0 10px;font-size:16px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.list li{display:flex;gap:6px;align-items:stretch}
+.list .go{flex:1;text-align:start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px}
+.list .go b{display:block;font-size:14px}
+.list .go span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list .del{background:none;border:1px solid var(--line);border-radius:10px;width:40px}
+.empty{color:var(--muted);font-size:14px;margin:0}
+.results{padding:14px;margin:0 0 14px;display:none}
+.results.on{display:block}
+.results h3{margin:0 0 4px;font-size:17px}
+.results .hint{color:var(--muted);font-size:13.5px;margin:0 0 10px}
+.result-list{max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.result{text-align:start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.result b{color:var(--accent);font-size:14px}
+.result p{margin:3px 0 0;line-height:1.6}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.coupang{margin:26px 0 0;padding:18px}
+.coupang h2{margin:0 0 6px;font-size:20px}
+.disclosure{font-size:14px;font-weight:700;background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:0 0 14px}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.product{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel2);display:flex;flex-direction:column;gap:8px}
+.product .icon{width:40px;height:40px;color:var(--accent)}
+.product h3{margin:0;font-size:16px}
+.product p{margin:0;color:var(--muted);font-size:14px;line-height:1.55;flex:1}
+.product a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;text-decoration:none;color:var(--ink)}
+footer{margin-top:26px;color:var(--muted);font-size:13.5px;line-height:1.7;border-top:1px solid var(--line);padding-top:16px}
+footer a{color:var(--accent);padding:6px 0;display:inline-block}
+.license-list{margin:6px 0;padding-inline-start:18px}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,80px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;opacity:0;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1020px){
+  .layout{grid-template-columns:1fr}
+  .side{flex-direction:row;flex-wrap:wrap}.side .panel{flex:1 1 260px}.ad-side{flex:1 1 260px}
+  .f-lang{grid-column:span 4}.f-trans{grid-column:span 8}.f-book{grid-column:span 6}.f-chap{grid-column:span 2}.f-range{grid-column:span 4}
+}
+@media (max-width:680px){
+  .compare-grid.multi{grid-template-columns:1fr}
+  .product-grid{grid-template-columns:1fr}
+  .searchbox{flex-direction:column}.searchbox button{width:100%}
+  .f-lang,.f-trans,.f-book{grid-column:span 12}.f-chap{grid-column:span 4}.f-range{grid-column:span 8}
+  .verses{max-height:68vh;padding:12px 12px}
+  .hero{padding-top:16px}
+  .topbar{justify-content:center}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="tools">
+      <label for="uiLang" id="uiLangLabel" style="font-weight:700;font-size:14px">화면 언어</label>
+      <select id="uiLang" aria-label="UI language">
+        <option value="ko">한국어</option>
+        <option value="en">English</option>
+        <option value="zh-Hans">中文简体</option>
+        <option value="zh-Hant">中文繁體</option>
+        <option value="ja">日本語</option>
+        <option value="es">Español</option>
+      </select>
+    </div>
+    <div class="tools" role="group" aria-label="font size">
+      <span id="fontLabel" style="font-size:14px;color:var(--muted);font-weight:700">글자 크기</span>
+      <button class="btn small" id="fontMinus" type="button" aria-label="smaller">A−</button>
+      <button class="btn small" id="fontPlus" type="button" aria-label="larger">A+</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+      <path d="M32 14c-5-4-12-6-22-6v40c10 0 17 2 22 6 5-4 12-6 22-6V8c-10 0-17 2-22 6Z"/>
+      <path d="M32 14v40"/><path d="M17 18c4 0 7 .7 10 2M17 27c4 0 7 .7 10 2M37 20c3-1.3 6-2 10-2M37 29c3-1.3 6-2 10-2"/>
+    </svg>
+    <h1 id="title">성경 검색기</h1>
+    <p id="subtitle">한국어·영어·중국어를 비롯한 여러 언어로 성경을 검색하고 나란히 비교하세요.</p>
+    <form class="searchbox" id="searchForm">
+      <input type="search" id="searchInput" autocomplete="off"
+        placeholder="키워드 또는 구절 주소 (예: 사랑, 요한복음 3:16)" aria-label="search">
+      <button class="btn primary" type="submit" id="searchBtn">검색</button>
+    </form>
+    <div class="examples">
+      <span id="examplesLabel">예시</span>
+      <button class="chip" type="button" data-example="사랑">사랑</button>
+      <button class="chip" type="button" data-example="요한복음 3:16">요한복음 3:16</button>
+      <button class="chip" type="button" data-example="John 3:16">John 3:16</button>
+      <button class="chip" type="button" data-example="约翰福音 3:16">约翰福音 3:16</button>
+      <button class="chip" type="button" data-example="창세기 1:1-3">창세기 1:1-3</button>
+    </div>
+  </header>
+
+  <!-- 광고 영역 (상단): 실제 광고 코드를 이 div 안에 삽입하세요 -->
+  <div class="ad-slot" data-ad-slot="top" aria-label="advertisement">
+    <span class="ad-label">광고</span>
+    <p data-i18n="adPlaceholder">광고 영역입니다. 실제 광고 코드가 들어갈 자리예요.</p>
+  </div>
+
+  <section class="panel controls" aria-label="controls">
+    <div class="field f-lang">
+      <label for="langSelect" data-i18n="language">언어</label>
+      <select id="langSelect"></select>
+    </div>
+    <div class="field f-trans">
+      <label for="transSelect" data-i18n="translation">번역본</label>
+      <select id="transSelect"></select>
+    </div>
+    <div class="field f-book">
+      <label for="bookSelect" data-i18n="book">책</label>
+      <select id="bookSelect"></select>
+    </div>
+    <div class="field f-chap">
+      <label for="chapterSelect" data-i18n="chapter">장</label>
+      <select id="chapterSelect"></select>
+    </div>
+    <div class="field f-range">
+      <label data-i18n="verseRange">절 범위</label>
+      <div class="range-row">
+        <input type="number" id="verseFrom" min="1" value="16" aria-label="verse from">
+        <span aria-hidden="true">–</span>
+        <input type="number" id="verseTo" min="1" value="16" aria-label="verse to">
+        <button class="btn small" id="rangeBtn" type="button" data-i18n="viewRange">범위 보기</button>
+      </div>
+    </div>
+    <div class="control-actions">
+      <button class="btn small" id="prevBtn" type="button">← <span data-i18n="prevChapter">이전 장</span></button>
+      <button class="btn small" id="nextBtn" type="button"><span data-i18n="nextChapter">다음 장</span> →</button>
+      <button class="btn small" id="wholeBtn" type="button" data-i18n="wholeChapter">장 전체 보기</button>
+      <span class="spacer"></span>
+      <button class="btn small" id="copyBtn" type="button" data-i18n="copySelected">선택 구절 복사</button>
+      <button class="btn small" id="favBtn" type="button">☆ <span data-i18n="addFavorite">즐겨찾기</span></button>
+      <button class="btn small" id="addCompareBtn" type="button">＋ <span data-i18n="addCompare">비교 번역본 추가</span></button>
+    </div>
+  </section>
+
+  <div class="progress" id="progress"><i></i></div>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+
+  <section class="panel results" id="resultsPanel" aria-label="search results">
+    <h3 id="resultsTitle"></h3>
+    <p class="hint" id="resultsHint"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px">
+      <label for="scopeSelect" data-i18n="searchScope" style="font-size:14px;font-weight:700;color:var(--muted)">검색 범위</label>
+      <select id="scopeSelect">
+        <option value="all" data-i18n="scopeAll">전체</option>
+        <option value="ot" data-i18n="scopeOT">구약</option>
+        <option value="nt" data-i18n="scopeNT">신약</option>
+        <option value="book" data-i18n="scopeBook">현재 책</option>
+      </select>
+      <button class="btn small" id="closeResultsBtn" type="button" data-i18n="close">닫기</button>
+    </div>
+    <div class="result-list" id="resultList"></div>
+  </section>
+
+  <div class="layout">
+    <main>
+      <div class="reader-head">
+        <div>
+          <h2 id="passageTitle">요한복음 3장</h2>
+          <div class="sub" id="passageSub"></div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn small" id="prevBtn2" type="button">← <span data-i18n="prevChapter">이전 장</span></button>
+          <button class="btn small" id="nextBtn2" type="button"><span data-i18n="nextChapter">다음 장</span> →</button>
+        </div>
+      </div>
+      <div class="compare-grid multi" id="compareGrid"></div>
+    </main>
+
+    <aside class="side">
+      <section class="panel">
+        <h3>☆ <span data-i18n="favorites">즐겨찾기</span></h3>
+        <ul class="list" id="favList"></ul>
+        <p class="empty" id="favEmpty" data-i18n="favEmpty">구절을 선택하고 즐겨찾기를 눌러 보세요.</p>
+      </section>
+      <section class="panel">
+        <h3><span data-i18n="recent">최근 본 구절</span></h3>
+        <ul class="list" id="recentList"></ul>
+        <p class="empty" id="recentEmpty" data-i18n="recentEmpty">아직 본 구절이 없습니다.</p>
+      </section>
+      <!-- 광고 영역 (옆): 실제 광고 코드를 이 div 안에 삽입하세요 -->
+      <div class="ad-slot ad-side" data-ad-slot="side" aria-label="advertisement">
+        <span class="ad-label">광고</span>
+        <p data-i18n="adPlaceholder">광고 영역입니다. 실제 광고 코드가 들어갈 자리예요.</p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="panel coupang" aria-label="Coupang Partners">
+    <h2 data-i18n="coupangTitle">성경 읽기에 도움이 되는 물건</h2>
+    <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <div class="product-grid">
+      <article class="product" data-coupang-slot="bible-book">
+        <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M10 6h26a4 4 0 0 1 4 4v32H14a4 4 0 0 1-4-4V6Z"/><path d="M10 38a4 4 0 0 1 4-4h26"/><path d="M24 14v10M19 19h10"/></svg>
+        <h3>라스텔라 개역개정 성경전서 - NKR62ETHU</h3>
+        <p data-i18n="prodBibleDesc">종이 성경책으로 밑줄을 그으며 읽고 싶은 분께.</p>
+        <a class="btn small" href="https://link.coupang.com/a/jDECcRetfU" target="_blank" rel="nofollow sponsored noopener" data-i18n="coupangView">쿠팡에서 보기</a>
+      </article>
+      <article class="product" data-coupang-slot="bible-dictionary">
+        <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="20" cy="20" r="12"/><path d="m29 29 11 11"/><path d="M15 20h10M20 15v10"/></svg>
+        <h3 data-i18n="prodDict">성경 사전 · 주석</h3>
+        <p data-i18n="prodDictDesc">인물·지명·배경을 찾아보며 깊이 읽을 때 도움이 되는 책 자리입니다.</p>
+        <button class="btn small" type="button" disabled data-i18n="linkPending">파트너스 링크 연결 전</button>
+      </article>
+      <article class="product" data-coupang-slot="reading-light">
+        <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M24 6a10 10 0 0 1 6 18c-1.6 1.2-2 2.4-2 4h-8c0-1.6-.4-2.8-2-4A10 10 0 0 1 24 6Z"/><path d="M20 34h8M21 40h6"/></svg>
+        <h3 data-i18n="prodLight">독서등</h3>
+        <p data-i18n="prodLightDesc">밤에 눈이 편하게 읽을 수 있는 독서등 자리입니다.</p>
+        <button class="btn small" type="button" disabled data-i18n="linkPending">파트너스 링크 연결 전</button>
+      </article>
+    </div>
+    <p style="color:var(--muted);font-size:13.5px;margin:12px 0 0" data-i18n="coupangNote">성경책 카드를 누르면 쿠팡 상품 페이지가 새 창으로 열립니다.</p>
+  </section>
+
+  <!-- 광고 영역 (하단): 실제 광고 코드를 이 div 안에 삽입하세요 -->
+  <div class="ad-slot" data-ad-slot="bottom" aria-label="advertisement">
+    <span class="ad-label">광고</span>
+    <p data-i18n="adPlaceholder">광고 영역입니다. 실제 광고 코드가 들어갈 자리예요.</p>
+  </div>
+
+  <footer>
+    <div id="sourceLine">본문 출처: <a href="https://api.getbible.net/v2/translations.json" target="_blank" rel="noopener">GetBible API</a> (api.getbible.net)</div>
+    <div style="margin-top:8px;font-weight:700;color:var(--ink)" data-i18n="licenseTitle">선택한 번역본 라이선스</div>
+    <ul class="license-list" id="licenseList"></ul>
+    <div data-i18n="licenseNote">공개 도메인(Public Domain)이거나 자유 배포가 명확한 번역본만 보여 드립니다.</div>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ---------- i18n ---------- */
+var I18N = {
+ko:{uiLang:"화면 언어",font:"글자 크기",title:"성경 검색기",subtitle:"한국어·영어·중국어를 비롯한 여러 언어로 성경을 검색하고 나란히 비교하세요.",
+searchPh:"키워드 또는 구절 주소 (예: 사랑, 요한복음 3:16)",search:"검색",examples:"예시",language:"언어",translation:"번역본",book:"책",chapter:"장",
+verseRange:"절 범위",viewRange:"범위 보기",prevChapter:"이전 장",nextChapter:"다음 장",wholeChapter:"장 전체 보기",copySelected:"선택 구절 복사",
+addFavorite:"즐겨찾기",addCompare:"비교 번역본 추가",remove:"제거",favorites:"즐겨찾기",recent:"최근 본 구절",
+favEmpty:"구절을 선택하고 즐겨찾기를 눌러 보세요.",recentEmpty:"아직 본 구절이 없습니다.",searchScope:"검색 범위",scopeAll:"전체",scopeOT:"구약",scopeNT:"신약",scopeBook:"현재 책",close:"닫기",
+adPlaceholder:"광고 영역입니다. 실제 광고 코드가 들어갈 자리예요.",coupangTitle:"성경 읽기에 도움이 되는 물건",
+prodBible:"성경책",prodBibleDesc:"종이 성경책으로 밑줄을 그으며 읽고 싶은 분께.",
+prodDict:"성경 사전 · 주석",prodDictDesc:"인물·지명·배경을 찾아보며 깊이 읽을 때 도움이 되는 책 자리입니다.",
+prodLight:"독서등",prodLightDesc:"밤에 눈이 편하게 읽을 수 있는 독서등 자리입니다.",linkPending:"파트너스 링크 연결 전",coupangView:"쿠팡에서 보기",
+coupangNote:"성경책 카드를 누르면 쿠팡 상품 페이지가 새 창으로 열립니다.",
+licenseTitle:"선택한 번역본 라이선스",licenseNote:"공개 도메인(Public Domain)이거나 자유 배포가 명확한 번역본만 보여 드립니다.",
+loadingList:"번역본 목록을 불러오는 중…",loadingTrans:"{name} 전체 본문을 불러오는 중… (처음 한 번만 받아요)",
+ready:"공개·자유 배포 번역본 {n}개를 불러왔습니다.",loadFail:"불러오기에 실패했습니다. 인터넷 연결을 확인해 주세요.",retry:"다시 시도",
+noBook:"이 번역본에는 이 책이 없습니다.",noChapter:"이 번역본에는 이 장이 없습니다.",noVerse:"해당 절이 없습니다.",
+results:"“{q}” 검색 결과 {n}개",resultsHint:"{name} 본문에서 찾았습니다. 구절을 누르면 해당 장으로 이동합니다.",
+resultsMore:"결과가 많아 처음 {n}개만 보여 드립니다. 검색 범위를 좁혀 보세요.",noResults:"“{q}” 결과가 없습니다. 다른 키워드로 찾아보세요.",
+copied:"구절을 복사했습니다.",favAdded:"즐겨찾기에 추가했습니다.",favRemoved:"즐겨찾기에서 제거했습니다.",maxCompare:"비교는 최대 4개까지 가능합니다.",
+chapterWord:"{book} {ch}장",verseWord:"{book} {ch}:{v}",rangeWord:"{book} {ch}장 {a}절부터 {b}절까지",selected:"선택",source:"본문 출처"},
+en:{uiLang:"Display language",font:"Text size",title:"Bible Search",subtitle:"Search the Bible and compare translations side by side in Korean, English, Chinese and more.",
+searchPh:"Keyword or reference (e.g. love, John 3:16)",search:"Search",examples:"Examples",language:"Language",translation:"Translation",book:"Book",chapter:"Chapter",
+verseRange:"Verses",viewRange:"View range",prevChapter:"Previous chapter",nextChapter:"Next chapter",wholeChapter:"Whole chapter",copySelected:"Copy selected",
+addFavorite:"Favorite",addCompare:"Add comparison",remove:"Remove",favorites:"Favorites",recent:"Recently viewed",
+favEmpty:"Select a verse and tap Favorite.",recentEmpty:"Nothing viewed yet.",searchScope:"Search in",scopeAll:"All",scopeOT:"Old Testament",scopeNT:"New Testament",scopeBook:"Current book",close:"Close",
+adPlaceholder:"Ad space. Real ad code goes here.",coupangTitle:"Helpful for Bible reading",
+prodBible:"Printed Bible",prodBibleDesc:"For reading a printed Bible you can underline as you go.",
+prodDict:"Bible dictionary · commentary",prodDictDesc:"A place for books that explain people, places and background.",
+prodLight:"Reading light",prodLightDesc:"A place for a reading light that's easy on the eyes at night.",linkPending:"Partner link not connected yet",coupangView:"View on Coupang",
+coupangNote:"The Bible card opens the Coupang product page in a new window.",
+licenseTitle:"License of selected translations",licenseNote:"Only public-domain or clearly freely distributable translations are shown.",
+loadingList:"Loading translation list…",loadingTrans:"Loading the full text of {name}… (downloaded once)",
+ready:"Loaded {n} public / freely distributable translations.",loadFail:"Loading failed. Please check your connection.",retry:"Retry",
+noBook:"This translation does not include this book.",noChapter:"This translation does not include this chapter.",noVerse:"That verse was not found.",
+results:"{n} results for “{q}”",resultsHint:"Found in {name}. Tap a verse to open its chapter.",
+resultsMore:"Many results — showing the first {n}. Try narrowing the search scope.",noResults:"No results for “{q}”. Try another keyword.",
+copied:"Verse copied.",favAdded:"Added to favorites.",favRemoved:"Removed from favorites.",maxCompare:"You can compare up to 4 translations.",
+chapterWord:"{book} {ch}",verseWord:"{book} {ch}:{v}",rangeWord:"{book} {ch}:{a}-{b}",selected:"Selected",source:"Text source"},
+"zh-Hans":{uiLang:"界面语言",font:"字体大小",title:"圣经搜索",subtitle:"用韩语、英语、中文等多种语言搜索圣经并并排对照。",
+searchPh:"关键词或经文出处（例：爱，约翰福音 3:16）",search:"搜索",examples:"示例",language:"语言",translation:"译本",book:"书卷",chapter:"章",
+verseRange:"节范围",viewRange:"查看范围",prevChapter:"上一章",nextChapter:"下一章",wholeChapter:"整章",copySelected:"复制所选经文",
+addFavorite:"收藏",addCompare:"添加对照译本",remove:"移除",favorites:"收藏",recent:"最近阅读",
+favEmpty:"选择一节经文后点收藏。",recentEmpty:"暂无阅读记录。",searchScope:"搜索范围",scopeAll:"全部",scopeOT:"旧约",scopeNT:"新约",scopeBook:"当前书卷",close:"关闭",
+adPlaceholder:"广告位。实际广告代码将放在这里。",coupangTitle:"有助于读经的物品",
+prodBible:"纸质圣经",prodBibleDesc:"适合想在纸质圣经上划线阅读的人。",
+prodDict:"圣经词典 · 注释",prodDictDesc:"为查考人物、地名与背景的书籍预留的位置。",
+prodLight:"阅读灯",prodLightDesc:"为夜间护眼阅读灯预留的位置。",linkPending:"合作链接尚未连接",coupangView:"在 Coupang 查看",
+coupangNote:"点击圣经卡片将在新窗口打开 Coupang 商品页。",
+licenseTitle:"所选译本许可",licenseNote:"仅显示公有领域或明确可自由分发的译本。",
+loadingList:"正在加载译本列表…",loadingTrans:"正在加载 {name} 全文…（仅下载一次）",
+ready:"已加载 {n} 个公开／可自由分发的译本。",loadFail:"加载失败，请检查网络连接。",retry:"重试",
+noBook:"此译本不包含这卷书。",noChapter:"此译本不包含这一章。",noVerse:"未找到该节。",
+results:"“{q}” 共 {n} 条结果",resultsHint:"在 {name} 中找到。点击经文可打开所在章节。",
+resultsMore:"结果较多，仅显示前 {n} 条。可缩小搜索范围。",noResults:"未找到“{q}”，请换个关键词。",
+copied:"已复制经文。",favAdded:"已加入收藏。",favRemoved:"已从收藏移除。",maxCompare:"最多可对照 4 个译本。",
+chapterWord:"{book} 第{ch}章",verseWord:"{book} {ch}:{v}",rangeWord:"{book} 第{ch}章第{a}节至第{b}节",selected:"已选",source:"经文来源"},
+"zh-Hant":{uiLang:"介面語言",font:"字體大小",title:"聖經搜尋",subtitle:"用韓語、英語、中文等多種語言搜尋聖經並並排對照。",
+searchPh:"關鍵詞或經文出處（例：愛，約翰福音 3:16）",search:"搜尋",examples:"範例",language:"語言",translation:"譯本",book:"書卷",chapter:"章",
+verseRange:"節範圍",viewRange:"查看範圍",prevChapter:"上一章",nextChapter:"下一章",wholeChapter:"整章",copySelected:"複製所選經文",
+addFavorite:"收藏",addCompare:"新增對照譯本",remove:"移除",favorites:"收藏",recent:"最近閱讀",
+favEmpty:"選擇一節經文後點收藏。",recentEmpty:"暫無閱讀記錄。",searchScope:"搜尋範圍",scopeAll:"全部",scopeOT:"舊約",scopeNT:"新約",scopeBook:"目前書卷",close:"關閉",
+adPlaceholder:"廣告位。實際廣告程式碼將放在這裡。",coupangTitle:"有助於讀經的物品",
+prodBible:"紙本聖經",prodBibleDesc:"適合想在紙本聖經上劃線閱讀的人。",
+prodDict:"聖經詞典 · 註釋",prodDictDesc:"為查考人物、地名與背景的書籍預留的位置。",
+prodLight:"閱讀燈",prodLightDesc:"為夜間護眼閱讀燈預留的位置。",linkPending:"合作連結尚未連接",coupangView:"在 Coupang 查看",
+coupangNote:"點擊聖經卡片將在新視窗開啟 Coupang 商品頁。",
+licenseTitle:"所選譯本授權",licenseNote:"僅顯示公有領域或明確可自由散布的譯本。",
+loadingList:"正在載入譯本清單…",loadingTrans:"正在載入 {name} 全文…（僅下載一次）",
+ready:"已載入 {n} 個公開／可自由散布的譯本。",loadFail:"載入失敗，請檢查網路連線。",retry:"重試",
+noBook:"此譯本不包含這卷書。",noChapter:"此譯本不包含這一章。",noVerse:"未找到該節。",
+results:"「{q}」共 {n} 條結果",resultsHint:"在 {name} 中找到。點擊經文可開啟所在章節。",
+resultsMore:"結果較多，僅顯示前 {n} 條。可縮小搜尋範圍。",noResults:"未找到「{q}」，請換個關鍵詞。",
+copied:"已複製經文。",favAdded:"已加入收藏。",favRemoved:"已從收藏移除。",maxCompare:"最多可對照 4 個譯本。",
+chapterWord:"{book} 第{ch}章",verseWord:"{book} {ch}:{v}",rangeWord:"{book} 第{ch}章第{a}節至第{b}節",selected:"已選",source:"經文來源"},
+ja:{uiLang:"表示言語",font:"文字サイズ",title:"聖書検索",subtitle:"韓国語・英語・中国語など多言語で聖書を検索し、並べて比べられます。",
+searchPh:"キーワードまたは箇所（例：愛、ヨハネによる福音書 3:16）",search:"検索",examples:"例",language:"言語",translation:"翻訳",book:"書",chapter:"章",
+verseRange:"節の範囲",viewRange:"範囲を見る",prevChapter:"前の章",nextChapter:"次の章",wholeChapter:"章全体",copySelected:"選択した節をコピー",
+addFavorite:"お気に入り",addCompare:"比較翻訳を追加",remove:"削除",favorites:"お気に入り",recent:"最近読んだ箇所",
+favEmpty:"節を選んでお気に入りを押してください。",recentEmpty:"まだありません。",searchScope:"検索範囲",scopeAll:"全体",scopeOT:"旧約",scopeNT:"新約",scopeBook:"現在の書",close:"閉じる",
+adPlaceholder:"広告枠です。実際の広告コードが入る場所です。",coupangTitle:"聖書を読むのに役立つもの",
+prodBible:"紙の聖書",prodBibleDesc:"線を引きながら読みたい方のための紙の聖書です。",
+prodDict:"聖書辞典・注解",prodDictDesc:"人物・地名・背景を調べる本の場所です。",
+prodLight:"読書灯",prodLightDesc:"夜でも目に優しい読書灯の場所です。",linkPending:"パートナーリンク未接続",coupangView:"Coupangで見る",
+coupangNote:"聖書カードを押すと、Coupangの商品ページが新しいウィンドウで開きます。",
+licenseTitle:"選択した翻訳のライセンス",licenseNote:"パブリックドメイン、または自由配布が明確な翻訳のみ表示します。",
+loadingList:"翻訳リストを読み込み中…",loadingTrans:"{name} の全文を読み込み中…（初回のみ）",
+ready:"公開・自由配布の翻訳 {n} 件を読み込みました。",loadFail:"読み込みに失敗しました。接続を確認してください。",retry:"再試行",
+noBook:"この翻訳にはこの書がありません。",noChapter:"この翻訳にはこの章がありません。",noVerse:"その節が見つかりません。",
+results:"「{q}」の結果 {n} 件",resultsHint:"{name} で見つかりました。節を押すとその章へ移動します。",
+resultsMore:"結果が多いため最初の {n} 件のみ表示します。範囲を絞ってください。",noResults:"「{q}」の結果がありません。別の言葉でお試しください。",
+copied:"節をコピーしました。",favAdded:"お気に入りに追加しました。",favRemoved:"お気に入りから削除しました。",maxCompare:"比較は最大4件までです。",
+chapterWord:"{book} {ch}章",verseWord:"{book} {ch}:{v}",rangeWord:"{book} {ch}章{a}節から{b}節まで",selected:"選択中",source:"本文の出典"},
+es:{uiLang:"Idioma",font:"Tamaño del texto",title:"Buscador bíblico",subtitle:"Busca la Biblia y compara traducciones en coreano, inglés, chino y más idiomas.",
+searchPh:"Palabra clave o referencia (ej.: amor, Juan 3:16)",search:"Buscar",examples:"Ejemplos",language:"Idioma",translation:"Traducción",book:"Libro",chapter:"Capítulo",
+verseRange:"Versículos",viewRange:"Ver rango",prevChapter:"Capítulo anterior",nextChapter:"Capítulo siguiente",wholeChapter:"Capítulo completo",copySelected:"Copiar selección",
+addFavorite:"Favorito",addCompare:"Añadir comparación",remove:"Quitar",favorites:"Favoritos",recent:"Vistos recientemente",
+favEmpty:"Selecciona un versículo y toca Favorito.",recentEmpty:"Aún no hay nada.",searchScope:"Buscar en",scopeAll:"Todo",scopeOT:"Antiguo Testamento",scopeNT:"Nuevo Testamento",scopeBook:"Libro actual",close:"Cerrar",
+adPlaceholder:"Espacio publicitario. Aquí irá el código real del anuncio.",coupangTitle:"Útil para leer la Biblia",
+prodBible:"Biblia impresa",prodBibleDesc:"Para leer una Biblia impresa que puedas subrayar.",
+prodDict:"Diccionario · comentario bíblico",prodDictDesc:"Un espacio para libros sobre personas, lugares y contexto.",
+prodLight:"Luz de lectura",prodLightDesc:"Un espacio para una luz de lectura suave para la noche.",linkPending:"Enlace de socio aún no conectado",coupangView:"Ver en Coupang",
+coupangNote:"La tarjeta de la Biblia abre la página del producto en Coupang en una ventana nueva.",
+licenseTitle:"Licencia de las traducciones elegidas",licenseNote:"Solo se muestran traducciones de dominio público o de distribución libre clara.",
+loadingList:"Cargando la lista de traducciones…",loadingTrans:"Cargando el texto completo de {name}… (se descarga una vez)",
+ready:"Se cargaron {n} traducciones públicas / de libre distribución.",loadFail:"La carga falló. Revisa tu conexión.",retry:"Reintentar",
+noBook:"Esta traducción no incluye este libro.",noChapter:"Esta traducción no incluye este capítulo.",noVerse:"No se encontró ese versículo.",
+results:"{n} resultados para «{q}»",resultsHint:"Encontrados en {name}. Toca un versículo para abrir su capítulo.",
+resultsMore:"Hay muchos resultados: se muestran los primeros {n}. Reduce el ámbito.",noResults:"Sin resultados para «{q}». Prueba otra palabra.",
+copied:"Versículo copiado.",favAdded:"Añadido a favoritos.",favRemoved:"Eliminado de favoritos.",maxCompare:"Puedes comparar hasta 4 traducciones.",
+chapterWord:"{book} {ch}",verseWord:"{book} {ch}:{v}",rangeWord:"{book} {ch}:{a}-{b}",selected:"Seleccionado",source:"Fuente del texto"}
+};
+
+/* ---------- canonical books ---------- */
+var BOOKS = {
+ko:"창세기 출애굽기 레위기 민수기 신명기 여호수아 사사기 룻기 사무엘상 사무엘하 열왕기상 열왕기하 역대상 역대하 에스라 느헤미야 에스더 욥기 시편 잠언 전도서 아가 이사야 예레미야 예레미야애가 에스겔 다니엘 호세아 요엘 아모스 오바댜 요나 미가 나훔 하박국 스바냐 학개 스가랴 말라기 마태복음 마가복음 누가복음 요한복음 사도행전 로마서 고린도전서 고린도후서 갈라디아서 에베소서 빌립보서 골로새서 데살로니가전서 데살로니가후서 디모데전서 디모데후서 디도서 빌레몬서 히브리서 야고보서 베드로전서 베드로후서 요한일서 요한이서 요한삼서 유다서 요한계시록".replace("|"," ").split(" "),
+en:["Genesis","Exodus","Leviticus","Numbers","Deuteronomy","Joshua","Judges","Ruth","1 Samuel","2 Samuel","1 Kings","2 Kings","1 Chronicles","2 Chronicles","Ezra","Nehemiah","Esther","Job","Psalms","Proverbs","Ecclesiastes","Song of Solomon","Isaiah","Jeremiah","Lamentations","Ezekiel","Daniel","Hosea","Joel","Amos","Obadiah","Jonah","Micah","Nahum","Habakkuk","Zephaniah","Haggai","Zechariah","Malachi","Matthew","Mark","Luke","John","Acts","Romans","1 Corinthians","2 Corinthians","Galatians","Ephesians","Philippians","Colossians","1 Thessalonians","2 Thessalonians","1 Timothy","2 Timothy","Titus","Philemon","Hebrews","James","1 Peter","2 Peter","1 John","2 John","3 John","Jude","Revelation"],
+"zh-Hans":"创世记 出埃及记 利未记 民数记 申命记 约书亚记 士师记 路得记 撒母耳记上 撒母耳记下 列王纪上 列王纪下 历代志上 历代志下 以斯拉记 尼希米记 以斯帖记 约伯记 诗篇 箴言 传道书 雅歌 以赛亚书 耶利米书 耶利米哀歌 以西结书 但以理书 何西阿书 约珥书 阿摩司书 俄巴底亚书 约拿书 弥迦书 那鸿书 哈巴谷书 西番雅书 哈该书 撒迦利亚书 玛拉基书 马太福音 马可福音 路加福音 约翰福音 使徒行传 罗马书 哥林多前书 哥林多后书 加拉太书 以弗所书 腓立比书 歌罗西书 帖撒罗尼迦前书 帖撒罗尼迦后书 提摩太前书 提摩太后书 提多书 腓利门书 希伯来书 雅各书 彼得前书 彼得后书 约翰一书 约翰二书 约翰三书 犹大书 启示录".split(" "),
+"zh-Hant":"創世記 出埃及記 利未記 民數記 申命記 約書亞記 士師記 路得記 撒母耳記上 撒母耳記下 列王紀上 列王紀下 歷代志上 歷代志下 以斯拉記 尼希米記 以斯帖記 約伯記 詩篇 箴言 傳道書 雅歌 以賽亞書 耶利米書 耶利米哀歌 以西結書 但以理書 何西阿書 約珥書 阿摩司書 俄巴底亞書 約拿書 彌迦書 那鴻書 哈巴谷書 西番雅書 哈該書 撒迦利亞書 瑪拉基書 馬太福音 馬可福音 路加福音 約翰福音 使徒行傳 羅馬書 哥林多前書 哥林多後書 加拉太書 以弗所書 腓立比書 歌羅西書 帖撒羅尼迦前書 帖撒羅尼迦後書 提摩太前書 提摩太後書 提多書 腓利門書 希伯來書 雅各書 彼得前書 彼得後書 約翰一書 約翰二書 約翰三書 猶大書 啟示錄".split(" "),
+ja:"創世記 出エジプト記 レビ記 民数記 申命記 ヨシュア記 士師記 ルツ記 サムエル記上 サムエル記下 列王記上 列王記下 歴代誌上 歴代誌下 エズラ記 ネヘミヤ記 エステル記 ヨブ記 詩篇 箴言 伝道者の書 雅歌 イザヤ書 エレミヤ書 哀歌 エゼキエル書 ダニエル書 ホセア書 ヨエル書 アモス書 オバデヤ書 ヨナ書 ミカ書 ナホム書 ハバクク書 ゼパニヤ書 ハガイ書 ゼカリヤ書 マラキ書 マタイによる福音書 マルコによる福音書 ルカによる福音書 ヨハネによる福音書 使徒行伝 ローマ人への手紙 コリント人への第一の手紙 コリント人への第二の手紙 ガラテヤ人への手紙 エペソ人への手紙 ピリピ人への手紙 コロサイ人への手紙 テサロニケ人への第一の手紙 テサロニケ人への第二の手紙 テモテへの第一の手紙 テモテへの第二の手紙 テトスへの手紙 ピレモンへの手紙 ヘブル人への手紙 ヤコブの手紙 ペテロの第一の手紙 ペテロの第二の手紙 ヨハネの第一の手紙 ヨハネの第二の手紙 ヨハネの第三の手紙 ユダの手紙 ヨハネの黙示録".split(" "),
+es:["Génesis","Éxodo","Levítico","Números","Deuteronomio","Josué","Jueces","Rut","1 Samuel","2 Samuel","1 Reyes","2 Reyes","1 Crónicas","2 Crónicas","Esdras","Nehemías","Ester","Job","Salmos","Proverbios","Eclesiastés","Cantares","Isaías","Jeremías","Lamentaciones","Ezequiel","Daniel","Oseas","Joel","Amós","Abdías","Jonás","Miqueas","Nahúm","Habacuc","Sofonías","Hageo","Zacarías","Malaquías","Mateo","Marcos","Lucas","Juan","Hechos","Romanos","1 Corintios","2 Corintios","Gálatas","Efesios","Filipenses","Colosenses","1 Tesalonicenses","2 Tesalonicenses","1 Timoteo","2 Timoteo","Tito","Filemón","Hebreos","Santiago","1 Pedro","2 Pedro","1 Juan","2 Juan","3 Juan","Judas","Apocalipsis"]
+};
+BOOKS.ko[24]="예레미야 애가";
+var CHAPTERS=[50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22];
+var ALIASES_EXTRA={
+"창":1,"출":2,"레":3,"민":4,"신":5,"수":6,"삿":7,"룻":8,"삼상":9,"삼하":10,"왕상":11,"왕하":12,"대상":13,"대하":14,"스":15,"느":16,"에":17,"욥":18,"시":19,"잠":20,"전":21,"아":22,"사":23,"렘":24,"애":25,"겔":26,"단":27,"호":28,"욜":29,"암":30,"옵":31,"욘":32,"미":33,"나":34,"합":35,"습":36,"학":37,"슥":38,"말":39,"마":40,"막":41,"눅":42,"요":43,"행":44,"롬":45,"고전":46,"고후":47,"갈":48,"엡":49,"빌":50,"골":51,"살전":52,"살후":53,"딤전":54,"딤후":55,"딛":56,"몬":57,"히":58,"약":59,"벧전":60,"벧후":61,"요일":62,"요이":63,"요삼":64,"유":65,"계":66,
+"gen":1,"exod":2,"ex":2,"lev":3,"num":4,"deut":5,"josh":6,"judg":7,"1sam":9,"2sam":10,"1kgs":11,"2kgs":12,"1chr":13,"2chr":14,"ps":19,"psalm":19,"prov":20,"eccl":21,"song":22,"isa":23,"jer":24,"lam":25,"ezek":26,"dan":27,"hos":28,"obad":31,"mic":33,"nah":34,"hab":35,"zeph":36,"hag":37,"zech":38,"mal":39,"matt":40,"mt":40,"mk":41,"lk":42,"jn":43,"rom":45,"1cor":46,"2cor":47,"gal":48,"eph":49,"phil":50,"col":51,"1thess":52,"2thess":53,"1tim":54,"2tim":55,"tit":56,"phlm":57,"heb":58,"jas":59,"1pet":60,"2pet":61,"1jn":62,"2jn":63,"3jn":64,"rev":66,
+"psalms":19,"canticles":22,"songofsongs":22,"revelations":66,"apocalipsis":66,"hechosdelosapóstoles":44
+};
+
+/* ---------- state ---------- */
+function storeGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function storeSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var state={
+  ui:storeGet("bible-ui-lang","ko"),
+  font:storeGet("bible-font",17),
+  slots:["korean","web"],
+  book:43, chapter:3, vFrom:16, vTo:16, rangeOnly:false,
+  favorites:storeGet("bible-favorites",[]),
+  recent:storeGet("bible-recent",[])
+};
+if(!I18N[state.ui])state.ui="ko";
+var translations=[];       /* filtered metadata */
+var byAbbr={};
+var cache={};              /* abbr -> {data} */
+var pending={};            /* abbr -> promise */
+var failed={};             /* abbr -> true */
+var lastQuery="";
+function t(key,vars){var s=(I18N[state.ui]&&I18N[state.ui][key])||I18N.ko[key]||key;
+  if(vars)for(var k in vars)s=s.split("{"+k+"}").join(vars[k]);return s}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var toastTimer=null;
+function toast(msg){var el=$("toast");el.textContent=msg;el.classList.add("on");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("on")},2400)}
+
+/* ---------- license filter ---------- */
+function licenseOk(lic){
+  if(!lic)return false;
+  if(lic==="Public Domain")return true;
+  if(lic==="GPL"||lic==="GFDL")return true;
+  if(lic.indexOf("Creative Commons Attribution")===0)return true;
+  if(lic==="Creative Commons: BY-SA 4.0")return true;
+  if(lic.indexOf("Freely distributable")>=0)return true;
+  return false; /* non-commercial / CrossWire-only / NC / ND / unknown excluded */
+}
+var LANG_RANK={"ko":0,"en":1,"zh-Hans":2,"zh-Hant":3,"zh":4,"ja":5,"es":6,"ar":7,"he":8,"hbo":9};
+function langRank(l){return LANG_RANK.hasOwnProperty(l)?LANG_RANK[l]:50}
+function langLabel(tr){
+  var map={"ko":"한국어 (Korean)","en":"English","zh-Hans":"中文简体 (Chinese Simplified)","zh-Hant":"中文繁體 (Chinese Traditional)",
+    "zh":"中文（文理）","ja":"日本語 (Japanese)","es":"Español (Spanish)","ar":"العربية (Arabic)","he":"עברית (Hebrew)","hbo":"עברית (Hebrew)"};
+  if(map[tr.lang])return map[tr.lang];
+  return (tr.language||tr.lang||"?")+(tr.lang?" ("+tr.lang+")":"");
+}
+function sortTranslations(list){
+  return list.slice().sort(function(a,b){
+    var r=langRank(a.lang)-langRank(b.lang);if(r)return r;
+    var la=(a.language||a.lang||""),lb=(b.language||b.lang||"");
+    if(langRank(a.lang)>=50&&la!==lb)return la<lb?-1:1;
+    return a.translation<b.translation?-1:(a.translation>b.translation?1:0);
+  });
+}
+
+/* ---------- data loading ---------- */
+function setStatus(html,isErr){
+  $("status").innerHTML=html||"";
+  $("progress").classList.toggle("on",!!html&&!isErr&&html.indexOf("…")>=0);
+}
+function fetchJSON(url){
+  return fetch(url,{headers:{"Accept":"application/json"}}).then(function(r){
+    if(!r.ok)throw new Error("HTTP "+r.status);return r.json();
+  });
+}
+function loadTranslations(){
+  setStatus(esc(t("loadingList")));
+  return fetchJSON("https://api.getbible.net/v2/translations.json").then(function(d){
+    var all=Object.keys(d).map(function(k){return d[k]});
+    translations=sortTranslations(all.filter(function(tr){return licenseOk(tr.distribution_license)&&tr.url}));
+    byAbbr={};translations.forEach(function(tr){byAbbr[tr.abbreviation]=tr});
+    state.slots=state.slots.filter(function(a){return byAbbr[a]});
+    if(!state.slots.length&&translations.length)state.slots=[translations[0].abbreviation];
+    setStatus(esc(t("ready",{n:translations.length})));
+    buildControls();renderAll();renderSide();renderFooter();
+    state.slots.forEach(function(a){ensureLoaded(a)});
+  }).catch(function(e){
+    setStatus('<span class="err">'+esc(t("loadFail"))+'</span> <button class="btn small" id="retryList" type="button">'+esc(t("retry"))+'</button>',true);
+    var b=$("retryList");if(b)b.onclick=loadTranslations;
+  });
+}
+function ensureLoaded(abbr){
+  if(cache[abbr])return Promise.resolve(cache[abbr]);
+  if(pending[abbr])return pending[abbr];
+  var meta=byAbbr[abbr];if(!meta)return Promise.reject(new Error("unknown"));
+  delete failed[abbr];
+  setStatus(esc(t("loadingTrans",{name:meta.translation})));
+  renderCards();
+  pending[abbr]=fetchJSON(meta.url).then(function(d){
+    if(!d||!Array.isArray(d.books))throw new Error("bad data");
+    cache[abbr]=d;delete pending[abbr];
+    if(!Object.keys(pending).length)setStatus(esc(t("ready",{n:translations.length})));
+    renderAll();
+    return d;
+  }).catch(function(e){
+    delete pending[abbr];failed[abbr]=true;
+    setStatus('<span class="err">'+esc(meta.translation+" — "+t("loadFail"))+'</span>',true);
+    renderCards();
+    throw e;
+  });
+  return pending[abbr];
+}
+
+/* ---------- book helpers ---------- */
+function bookName(nr){
+  var list=BOOKS[state.ui]||BOOKS.ko;
+  if(nr>=1&&nr<=66)return list[nr-1];
+  var d=cache[state.slots[0]];
+  if(d){var b=d.books.filter(function(x){return x.nr===nr})[0];if(b)return cleanName(b.name)}
+  return "#"+nr;
+}
+function cleanName(s){return String(s||"").replace(/^\ufeff/,"").trim()}
+function findBook(data,nr){if(!data)return null;
+  for(var i=0;i<data.books.length;i++)if(data.books[i].nr===nr)return data.books[i];return null}
+function findChapter(book,ch){if(!book)return null;
+  for(var i=0;i<book.chapters.length;i++)if(book.chapters[i].chapter===ch)return book.chapters[i];return null}
+function chapterCount(nr){
+  var d=cache[state.slots[0]];var b=d?findBook(d,nr):null;
+  if(b&&b.chapters.length)return Math.max.apply(null,b.chapters.map(function(c){return c.chapter}));
+  if(nr>=1&&nr<=66)return CHAPTERS[nr-1];
+  return 1;
+}
+function refLabel(book,ch,a,b){
+  if(a==null)return t("chapterWord",{book:bookName(book),ch:ch});
+  if(b&&b!==a)return t("rangeWord",{book:bookName(book),ch:ch,a:a,b:b});
+  return t("verseWord",{book:bookName(book),ch:ch,v:a});
+}
+
+/* ---------- controls ---------- */
+function translationOptions(selected){
+  var groups={},order=[];
+  translations.forEach(function(tr){
+    var key=tr.lang||tr.language||"?";
+    if(!groups[key]){groups[key]={label:langLabel(tr),items:[]};order.push(key)}
+    groups[key].items.push(tr);
+  });
+  return order.map(function(key){
+    var g=groups[key];
+    return '<optgroup label="'+esc(g.label)+'">'+g.items.map(function(tr){
+      return '<option value="'+esc(tr.abbreviation)+'"'+(tr.abbreviation===selected?" selected":"")+'>'+
+        esc(tr.translation)+" ("+esc(tr.abbreviation)+")</option>";
+    }).join("")+"</optgroup>";
+  }).join("");
+}
+function buildControls(){
+  /* language select */
+  var seen={},langs=[];
+  translations.forEach(function(tr){var k=tr.lang||"?";if(!seen[k]){seen[k]=tr;langs.push(tr)}});
+  $("langSelect").innerHTML=langs.map(function(tr){
+    return '<option value="'+esc(tr.lang)+'">'+esc(langLabel(tr))+"</option>"}).join("");
+  syncPrimaryControls();
+  buildBookSelect();buildChapterSelect();
+}
+function syncPrimaryControls(){
+  var meta=byAbbr[state.slots[0]];if(!meta)return;
+  $("langSelect").value=meta.lang;
+  var same=translations.filter(function(tr){return tr.lang===meta.lang});
+  $("transSelect").innerHTML=same.map(function(tr){
+    return '<option value="'+esc(tr.abbreviation)+'">'+esc(tr.translation)+" ("+esc(tr.abbreviation)+")</option>"}).join("");
+  $("transSelect").value=meta.abbreviation;
+}
+function buildBookSelect(){
+  var html="";
+  for(var i=1;i<=66;i++)html+='<option value="'+i+'">'+esc(bookName(i))+"</option>";
+  if(state.book>66)html+='<option value="'+state.book+'">'+esc(bookName(state.book))+"</option>";
+  $("bookSelect").innerHTML=html;
+  $("bookSelect").value=String(state.book);
+}
+function buildChapterSelect(){
+  var n=chapterCount(state.book),html="";
+  for(var i=1;i<=n;i++)html+='<option value="'+i+'">'+i+"</option>";
+  $("chapterSelect").innerHTML=html;
+  $("chapterSelect").value=String(Math.min(state.chapter,n));
+}
+
+/* ---------- rendering ---------- */
+function renderAll(){
+  buildBookSelect();buildChapterSelect();syncPrimaryControls();
+  $("verseFrom").value=state.vFrom;$("verseTo").value=state.vTo;
+  $("passageTitle").textContent=state.rangeOnly
+    ? refLabel(state.book,state.chapter,state.vFrom,state.vTo)
+    : t("chapterWord",{book:bookName(state.book),ch:state.chapter});
+  $("passageSub").textContent=t("selected")+": "+refLabel(state.book,state.chapter,state.vFrom,state.vTo)+
+    " · "+state.slots.map(function(a){return byAbbr[a]?byAbbr[a].translation:a}).join(" / ");
+  $("addCompareBtn").disabled=state.slots.length>=4;
+  renderCards();renderFooter();
+}
+function renderCards(){
+  var grid=$("compareGrid");
+  grid.className="compare-grid"+(state.slots.length>1?" multi":"");
+  grid.innerHTML=state.slots.map(function(abbr,idx){
+    var meta=byAbbr[abbr]||{translation:abbr,lang:"",direction:"LTR",distribution_license:""};
+    var data=cache[abbr];
+    var body="";
+    if(failed[abbr]){
+      body='<div class="card-empty"><p>'+esc(t("loadFail"))+'</p><button class="btn small" type="button" data-retry="'+esc(abbr)+'">'+esc(t("retry"))+"</button></div>";
+    }else if(!data){
+      body='<div class="card-empty"><div class="spinner"></div><p>'+esc(t("loadingTrans",{name:meta.translation}))+"</p></div>";
+    }else{
+      var book=findBook(data,state.book);
+      if(!book)body='<div class="card-empty">'+esc(t("noBook"))+"</div>";
+      else{
+        var chap=findChapter(book,state.chapter);
+        if(!chap)body='<div class="card-empty">'+esc(t("noChapter"))+"</div>";
+        else{
+          var verses=chap.verses.filter(function(v){
+            return !state.rangeOnly||(v.verse>=state.vFrom&&v.verse<=state.vTo)});
+          if(!verses.length)body='<div class="card-empty">'+esc(t("noVerse"))+"</div>";
+          else body='<div class="verses" dir="'+(meta.direction==="RTL"?"rtl":"ltr")+'" lang="'+esc(meta.lang||"")+'">'+
+            verses.map(function(v){
+              var sel=v.verse>=state.vFrom&&v.verse<=state.vTo;
+              return '<p class="verse'+(sel?" sel":"")+'" data-verse="'+v.verse+'" tabindex="0" role="button" aria-label="'+
+                esc(cleanName(v.name||""))+'"><span class="vn">'+v.verse+"</span>"+esc(v.text)+"</p>";
+            }).join("")+"</div>";
+        }
+      }
+    }
+    return '<article class="card">'+
+      '<div class="card-head"><div class="row">'+
+      '<select data-slot="'+idx+'" aria-label="'+esc(t("translation"))+'">'+translationOptions(abbr)+"</select>"+
+      (state.slots.length>1?'<button class="btn small" type="button" data-remove="'+idx+'">'+esc(t("remove"))+"</button>":"")+
+      "</div>"+
+      '<div class="card-meta"><span class="badge">'+esc(langLabel(meta))+"</span>"+
+      "<span>"+esc(meta.distribution_license||"")+"</span>"+
+      (data&&findBook(data,state.book)?"<span>"+esc(cleanName(findBook(data,state.book).name))+" "+state.chapter+"</span>":"")+
+      "</div></div>"+body+"</article>";
+  }).join("");
+  /* wire card controls */
+  Array.prototype.forEach.call(grid.querySelectorAll("select[data-slot]"),function(sel){
+    sel.onchange=function(){
+      var idx=+sel.getAttribute("data-slot");
+      state.slots[idx]=sel.value;
+      renderAll();
+      ensureLoaded(sel.value).catch(function(){});
+    };
+  });
+  Array.prototype.forEach.call(grid.querySelectorAll("[data-remove]"),function(btn){
+    btn.onclick=function(){
+      state.slots.splice(+btn.getAttribute("data-remove"),1);
+      renderAll();
+    };
+  });
+  Array.prototype.forEach.call(grid.querySelectorAll("[data-retry]"),function(btn){
+    btn.onclick=function(){ensureLoaded(btn.getAttribute("data-retry")).catch(function(){})};
+  });
+  Array.prototype.forEach.call(grid.querySelectorAll(".verse"),function(el){
+    function pick(){
+      var v=+el.getAttribute("data-verse");
+      state.vFrom=v;state.vTo=v;state.rangeOnly=false;
+      pushRecent();renderAll();scrollToSelected(false);
+    }
+    el.onclick=pick;
+    el.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}};
+  });
+}
+function scrollToSelected(pageToo){
+  var first=document.querySelector("#compareGrid .card .verse.sel");
+  if(first){
+    var box=first.closest(".verses");
+    if(box)box.scrollTop=Math.max(0,first.offsetTop-box.clientHeight/2+first.clientHeight/2);
+    if(pageToo)first.scrollIntoView({block:"center",behavior:"smooth"});
+  }
+}
+function renderFooter(){
+  $("sourceLine").innerHTML=esc(t("source"))+': <a href="https://api.getbible.net/v2/translations.json" target="_blank" rel="noopener">GetBible API</a> (api.getbible.net)';
+  $("licenseList").innerHTML=state.slots.map(function(a){
+    var m=byAbbr[a];if(!m)return "";
+    var src=(m.distribution_source&&/^https?:\/\//.test(m.distribution_source))
+      ? ' · <a href="'+esc(m.distribution_source)+'" target="_blank" rel="noopener">'+esc(m.distribution_source)+"</a>":"";
+    return "<li><b>"+esc(m.translation)+"</b> ("+esc(a)+", "+esc(langLabel(m))+") — "+esc(m.distribution_license||"")+src+"</li>";
+  }).join("");
+}
+
+/* ---------- favorites / recent ---------- */
+function pushRecent(){
+  var item={abbr:state.slots[0],book:state.book,chapter:state.chapter,vFrom:state.vFrom,vTo:state.vTo,rangeOnly:state.rangeOnly};
+  state.recent=state.recent.filter(function(r){
+    return !(r.book===item.book&&r.chapter===item.chapter&&r.vFrom===item.vFrom&&r.vTo===item.vTo)});
+  state.recent.unshift(item);state.recent=state.recent.slice(0,12);
+  storeSet("bible-recent",state.recent);renderSide();
+}
+function selectedText(abbr){
+  var data=cache[abbr||state.slots[0]];if(!data)return null;
+  var book=findBook(data,state.book);if(!book)return null;
+  var chap=findChapter(book,state.chapter);if(!chap)return null;
+  var vs=chap.verses.filter(function(v){return v.verse>=state.vFrom&&v.verse<=state.vTo});
+  if(!vs.length)return null;
+  return {bookName:cleanName(book.name),verses:vs,
+    text:vs.map(function(v){return v.verse+" "+String(v.text).trim()}).join("\n")};
+}
+function renderSide(){
+  var fl=$("favList");
+  fl.innerHTML=state.favorites.map(function(f,i){
+    return '<li><button class="go" type="button" data-fav="'+i+'"><b>'+esc(refLabel(f.book,f.chapter,f.vFrom,f.vTo))+
+      " · "+esc(f.abbr)+"</b><span>"+esc(f.text||"")+'</span></button>'+
+      '<button class="del" type="button" data-favdel="'+i+'" aria-label="delete">✕</button></li>';
+  }).join("");
+  $("favEmpty").style.display=state.favorites.length?"none":"";
+  var rl=$("recentList");
+  rl.innerHTML=state.recent.map(function(r,i){
+    return '<li><button class="go" type="button" data-recent="'+i+'"><b>'+esc(refLabel(r.book,r.chapter,r.vFrom,r.vTo))+
+      "</b><span>"+esc(byAbbr[r.abbr]?byAbbr[r.abbr].translation:r.abbr)+"</span></button></li>";
+  }).join("");
+  $("recentEmpty").style.display=state.recent.length?"none":"";
+  Array.prototype.forEach.call(fl.querySelectorAll("[data-fav]"),function(b){
+    b.onclick=function(){var f=state.favorites[+b.getAttribute("data-fav")];goTo(f,true)}});
+  Array.prototype.forEach.call(fl.querySelectorAll("[data-favdel]"),function(b){
+    b.onclick=function(){
+      state.favorites.splice(+b.getAttribute("data-favdel"),1);
+      storeSet("bible-favorites",state.favorites);renderSide();toast(t("favRemoved"))}});
+  Array.prototype.forEach.call(rl.querySelectorAll("[data-recent]"),function(b){
+    b.onclick=function(){goTo(state.recent[+b.getAttribute("data-recent")],true)}});
+}
+function goTo(pos,scroll){
+  if(pos.abbr&&byAbbr[pos.abbr]&&state.slots[0]!==pos.abbr){
+    state.slots[0]=pos.abbr;ensureLoaded(pos.abbr).catch(function(){});
+  }
+  state.book=pos.book;state.chapter=pos.chapter;
+  state.vFrom=pos.vFrom||1;state.vTo=pos.vTo||state.vFrom;
+  state.rangeOnly=pos.rangeOnly!=null?!!pos.rangeOnly:(state.vTo>state.vFrom);
+  pushRecent();renderAll();
+  state.slots.forEach(function(a){ensureLoaded(a).catch(function(){})});
+  if(scroll)setTimeout(function(){scrollToSelected(true)},60);
+}
+
+/* ---------- reference parsing ---------- */
+function normKey(s){return String(s).toLowerCase().replace(/[–—~]/g,"-").replace(/[\s._'’]/g,"")}
+function aliasMap(){
+  var map={};
+  Object.keys(BOOKS).forEach(function(lang){
+    BOOKS[lang].forEach(function(name,i){map[normKey(name)]=i+1});
+  });
+  Object.keys(ALIASES_EXTRA).forEach(function(k){map[normKey(k)]=ALIASES_EXTRA[k]});
+  /* book names from any loaded translation (covers other languages) */
+  Object.keys(cache).forEach(function(a){
+    cache[a].books.forEach(function(b){map[normKey(cleanName(b.name))]=b.nr});
+  });
+  return map;
+}
+function parseReference(q){
+  var raw=q.trim().replace(/(\d)\.(\d)/g,"$1:$2");if(!raw)return null;
+  var map=aliasMap();
+  var keys=Object.keys(map).sort(function(a,b){return b.length-a.length});
+  var norm=normKey(raw);
+  for(var i=0;i<keys.length;i++){
+    var key=keys[i];
+    if(norm.indexOf(key)!==0)continue;
+    var rest=norm.slice(key.length);
+    if(rest==="")return{book:map[key],chapter:1,vFrom:1,vTo:1,rangeOnly:false};
+    var m=rest.match(/^[-:]?(\d+)(?:장)?(?::(\d+)|(\d+))?(?:절)?(?:(?:-|부터)(\d+))?(?:절)?(?:까지)?$/);
+    if(!m)continue;
+    var ch=+m[1];
+    var aRaw=m[2]!=null?m[2]:m[3];
+    if(aRaw==null)return{book:map[key],chapter:ch,vFrom:1,vTo:1,rangeOnly:false};
+    var a=+aRaw,b=m[4]?+m[4]:a;
+    if(b<a){var tmp=a;a=b;b=tmp}
+    return{book:map[key],chapter:ch,vFrom:a,vTo:b,rangeOnly:m[4]!=null};
+  }
+  return null;
+}
+
+/* ---------- search ---------- */
+function doSearch(q){
+  q=(q||"").trim();if(!q)return;
+  lastQuery=q;
+  var ref=parseReference(q);
+  if(ref){
+    $("resultsPanel").classList.remove("on");
+    goTo(ref,true);
+    return;
+  }
+  var abbr=state.slots[0];
+  ensureLoaded(abbr).then(function(data){
+    var scope=$("scopeSelect").value;
+    var needle=q.toLowerCase(),results=[];
+    data.books.forEach(function(book){
+      if(scope==="ot"&&book.nr>39)return;
+      if(scope==="nt"&&(book.nr<40||book.nr>66))return;
+      if(scope==="book"&&book.nr!==state.book)return;
+      book.chapters.forEach(function(chap){
+        chap.verses.forEach(function(v){
+          if(String(v.text).toLowerCase().indexOf(needle)>=0)
+            results.push({book:book.nr,bookName:cleanName(book.name),chapter:chap.chapter,verse:v.verse,text:String(v.text).trim()});
+        });
+      });
+    });
+    showResults(q,results,abbr);
+  }).catch(function(){});
+}
+function highlight(text,q){
+  var idx=text.toLowerCase().indexOf(q.toLowerCase());
+  if(idx<0)return esc(text);
+  return esc(text.slice(0,idx))+"<mark>"+esc(text.slice(idx,idx+q.length))+"</mark>"+esc(text.slice(idx+q.length));
+}
+function showResults(q,results,abbr){
+  var panel=$("resultsPanel");panel.classList.add("on");
+  var meta=byAbbr[abbr];
+  $("resultsTitle").textContent=results.length?t("results",{q:q,n:results.length}):t("noResults",{q:q});
+  var hint=t("resultsHint",{name:meta?meta.translation:abbr});
+  if(results.length>200)hint+=" "+t("resultsMore",{n:200});
+  $("resultsHint").textContent=results.length?hint:"";
+  var dir=meta&&meta.direction==="RTL"?"rtl":"ltr";
+  $("resultList").innerHTML=results.slice(0,200).map(function(r,i){
+    return '<button class="result" type="button" data-result="'+i+'" dir="'+dir+'"><b>'+
+      esc(r.bookName)+" "+r.chapter+":"+r.verse+"</b><p>"+highlight(r.text,q)+"</p></button>";
+  }).join("");
+  var shown=results.slice(0,200);
+  Array.prototype.forEach.call($("resultList").querySelectorAll("[data-result]"),function(b){
+    b.onclick=function(){
+      var r=shown[+b.getAttribute("data-result")];
+      goTo({abbr:abbr,book:r.book,chapter:r.chapter,vFrom:r.verse,vTo:r.verse},true);
+    };
+  });
+  panel.scrollIntoView({block:"start",behavior:"smooth"});
+}
+
+/* ---------- navigation ---------- */
+function stepChapter(dir){
+  var data=cache[state.slots[0]];
+  var seq=[];
+  if(data){
+    data.books.slice().sort(function(a,b){return a.nr-b.nr}).forEach(function(book){
+      book.chapters.slice().sort(function(a,b){return a.chapter-b.chapter}).forEach(function(c){
+        seq.push({book:book.nr,chapter:c.chapter})});
+    });
+  }else{
+    for(var b=1;b<=66;b++)for(var c=1;c<=CHAPTERS[b-1];c++)seq.push({book:b,chapter:c});
+  }
+  var idx=seq.findIndex(function(s){return s.book===state.book&&s.chapter===state.chapter});
+  if(idx<0)idx=0;
+  var next=seq[idx+dir];
+  if(!next)return;
+  state.book=next.book;state.chapter=next.chapter;state.vFrom=1;state.vTo=1;state.rangeOnly=false;
+  pushRecent();renderAll();
+  document.querySelector(".reader-head").scrollIntoView({block:"start",behavior:"smooth"});
+}
+
+/* ---------- i18n apply ---------- */
+function applyI18n(){
+  document.documentElement.lang=state.ui;
+  document.title=t("title");
+  $("uiLangLabel").textContent=t("uiLang");
+  $("fontLabel").textContent=t("font");
+  $("title").textContent=t("title");
+  $("subtitle").textContent=t("subtitle");
+  $("searchInput").placeholder=t("searchPh");
+  $("searchBtn").textContent=t("search");
+  $("examplesLabel").textContent=t("examples");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"),function(el){
+    el.textContent=t(el.getAttribute("data-i18n"));
+  });
+  document.documentElement.style.setProperty("--verse-size",state.font+"px");
+  buildBookSelect();buildChapterSelect();renderFooter();renderSide();
+  if(translations.length){buildControls();renderAll();renderSide()}
+}
+
+/* ---------- events ---------- */
+$("uiLang").value=state.ui;
+$("uiLang").onchange=function(){
+  state.ui=this.value;storeSet("bible-ui-lang",state.ui);applyI18n();
+};
+$("fontMinus").onclick=function(){state.font=Math.max(14,state.font-1);
+  storeSet("bible-font",state.font);document.documentElement.style.setProperty("--verse-size",state.font+"px")};
+$("fontPlus").onclick=function(){state.font=Math.min(24,state.font+1);
+  storeSet("bible-font",state.font);document.documentElement.style.setProperty("--verse-size",state.font+"px")};
+$("searchForm").onsubmit=function(e){e.preventDefault();doSearch($("searchInput").value)};
+Array.prototype.forEach.call(document.querySelectorAll("[data-example]"),function(b){
+  b.onclick=function(){$("searchInput").value=b.getAttribute("data-example");doSearch(b.getAttribute("data-example"))};
+});
+$("scopeSelect").onchange=function(){if(lastQuery&&!parseReference(lastQuery))doSearch(lastQuery)};
+$("closeResultsBtn").onclick=function(){$("resultsPanel").classList.remove("on")};
+$("langSelect").onchange=function(){
+  var lang=this.value;
+  var first=translations.filter(function(tr){return tr.lang===lang})[0];
+  if(first){state.slots[0]=first.abbreviation;renderAll();ensureLoaded(first.abbreviation).catch(function(){})}
+};
+$("transSelect").onchange=function(){
+  state.slots[0]=this.value;renderAll();ensureLoaded(this.value).catch(function(){});
+};
+$("bookSelect").onchange=function(){
+  state.book=+this.value;state.chapter=1;state.vFrom=1;state.vTo=1;state.rangeOnly=false;
+  pushRecent();renderAll();
+};
+$("chapterSelect").onchange=function(){
+  state.chapter=+this.value;state.vFrom=1;state.vTo=1;state.rangeOnly=false;
+  pushRecent();renderAll();
+};
+$("rangeBtn").onclick=function(){
+  var a=Math.max(1,+$("verseFrom").value||1),b=Math.max(1,+$("verseTo").value||a);
+  if(b<a){var tmp=a;a=b;b=tmp}
+  state.vFrom=a;state.vTo=b;state.rangeOnly=true;
+  pushRecent();renderAll();setTimeout(function(){scrollToSelected(true)},40);
+};
+$("wholeBtn").onclick=function(){state.rangeOnly=false;renderAll();setTimeout(function(){scrollToSelected(false)},40)};
+$("prevBtn").onclick=$("prevBtn2").onclick=function(){stepChapter(-1)};
+$("nextBtn").onclick=$("nextBtn2").onclick=function(){stepChapter(1)};
+$("addCompareBtn").onclick=function(){
+  if(state.slots.length>=4){toast(t("maxCompare"));return}
+  var prefs=["cus","cut","web","korean","kjv","japkougo","chiunl"];
+  var pick=prefs.filter(function(a){return byAbbr[a]&&state.slots.indexOf(a)<0})[0]
+    || (translations.filter(function(tr){return state.slots.indexOf(tr.abbreviation)<0})[0]||{}).abbreviation;
+  if(!pick)return;
+  state.slots.push(pick);renderAll();ensureLoaded(pick).catch(function(){});
+};
+$("copyBtn").onclick=function(){
+  var sel=selectedText();
+  if(!sel){toast(t("noVerse"));return}
+  var meta=byAbbr[state.slots[0]];
+  var text=refLabel(state.book,state.chapter,state.vFrom,state.vTo)+
+    (meta?" ("+meta.translation+")":"")+"\n"+sel.text;
+  function done(){toast(t("copied"))}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){fallbackCopy(text);done()});
+  }else{fallbackCopy(text);done()}
+};
+function fallbackCopy(text){
+  var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy")}catch(e){}
+  document.body.removeChild(ta);
+}
+$("favBtn").onclick=function(){
+  var sel=selectedText();
+  var item={abbr:state.slots[0],book:state.book,chapter:state.chapter,
+    vFrom:state.vFrom,vTo:state.vTo,rangeOnly:state.rangeOnly,text:sel?sel.text.replace(/\n/g," "):""};
+  var idx=state.favorites.findIndex(function(f){
+    return f.abbr===item.abbr&&f.book===item.book&&f.chapter===item.chapter&&f.vFrom===item.vFrom&&f.vTo===item.vTo});
+  if(idx>=0){state.favorites.splice(idx,1);toast(t("favRemoved"))}
+  else{state.favorites.unshift(item);toast(t("favAdded"))}
+  storeSet("bible-favorites",state.favorites);renderSide();
+};
+
+/* ---------- init ---------- */
+applyI18n();
+loadTranslations().then(function(){
+  setTimeout(function(){scrollToSelected(false)},400);
+});
+</script>
+</body>
+</html>
