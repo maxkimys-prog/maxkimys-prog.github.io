@@ -1,0 +1,1362 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>유대 경전 검색기</title>
+<meta name="google-adsense-account" content="ca-pub-1898595208920165">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1898595208920165" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f6; --panel:#ffffff; --panel2:#e7ecf4; --ink:#16233a; --muted:#5b6b84;
+  --line:#c9d4e6; --accent:#1d4e9e; --accent2:#b8862b; --accent-soft:#e3ebf8;
+  --mark:#ffe08a; --sel:#fdf0d2; --err:#b3261e;
+  --shadow:0 10px 28px rgba(22,45,90,.10); --radius:16px; --verse-size:17px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e1420;--panel:#182236;--panel2:#1f2c45;--ink:#e8eef8;--muted:#a5b4cc;--line:#33455f;
+  --accent:#7fb0f0;--accent2:#e0b45c;--accent-soft:#24365a;--mark:#7a5c14;--sel:#3d341c;--err:#ff9a92;
+  --shadow:0 10px 28px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box}
+html{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input{min-height:42px;font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px 44px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 0 4px}
+.topbar .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input[type="search"],input[type="number"],input[type="text"]{
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-width:100%}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.btn.primary{color:#0e1a2e}}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.small{min-height:38px;padding:6px 11px;font-size:14px}
+.hero{text-align:center;padding:24px 10px 16px}
+.hero .mark{width:58px;height:58px;margin:0 auto 8px;color:var(--accent)}
+.hero h1{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(30px,5vw,44px);margin:0 0 6px}
+.hero .he-sub{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Serif Hebrew",sans-serif;font-size:19px;color:var(--accent2);margin:0 0 6px}
+.hero p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+.searchbox{display:flex;gap:8px;max-width:780px;margin:20px auto 10px}
+.searchbox input{flex:1;min-width:0;font-size:17px;padding:12px 16px;border-radius:14px;
+  border:1.5px solid var(--accent);background:var(--panel)}
+.searchbox button{padding:12px 24px;border-radius:14px;font-size:16px}
+.examples{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;color:var(--muted);font-size:14px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 13px;min-height:38px}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.tab{flex:1 1 160px;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;
+  padding:12px 14px;text-align:start}
+.tab b{display:block;font-size:17px}
+.tab span{display:block;font-size:13px;color:var(--muted);margin-top:2px;line-height:1.45}
+.tab[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.controls{padding:14px;margin:12px 0;display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:13px;font-weight:700;color:var(--muted)}
+.field select,.field input{width:100%}
+.f-book{grid-column:span 5}.f-chap{grid-column:span 2}.f-range{grid-column:span 5}
+.range-row{display:flex;gap:6px;align-items:center}
+.range-row input{width:62px;text-align:center}
+.range-row .btn{white-space:nowrap}
+.control-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.control-actions .spacer{flex:1}
+.status{margin:8px 2px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.status .err{color:var(--err);font-weight:600}
+.progress{height:6px;background:var(--panel2);border-radius:99px;overflow:hidden;display:none;margin:6px 0}
+.progress.on{display:block}
+.progress i{display:block;height:100%;width:38%;background:var(--accent2);border-radius:99px;animation:slide 1.1s ease-in-out infinite alternate}
+@keyframes slide{from{transform:translateX(-40%)}to{transform:translateX(220%)}}
+@media (prefers-reduced-motion:reduce){.progress i{animation:none;width:100%}html{scroll-behavior:auto}}
+.ad-slot{border:1px dashed var(--line);border-radius:12px;background:var(--panel);color:var(--muted);
+  padding:10px 14px;text-align:center;font-size:13px;margin:14px 0}
+.ad-slot .ad-label{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;
+  border:1px solid var(--line);border-radius:5px;padding:2px 7px;margin-bottom:5px;background:var(--panel2)}
+.ad-slot p{margin:2px 0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.reader-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:4px 0 10px}
+.reader-head h2{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:800;letter-spacing:-.02em;font-size:24px;margin:0}
+.reader-head .sub{color:var(--muted);font-size:14px;margin-top:2px}
+.compare-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.compare-grid.multi{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.card-head{padding:12px 14px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.card-head .row{display:flex;gap:8px;align-items:center}
+.card-head select{flex:1;min-width:0;font-weight:600}
+.card-meta{font-size:12.5px;color:var(--muted);margin-top:7px;display:flex;flex-wrap:wrap;gap:6px 12px;line-height:1.5}
+.badge{border:1px solid var(--line);border-radius:999px;padding:1px 8px;background:var(--panel);font-weight:700}
+.verses{padding:14px 18px;overflow-y:auto;max-height:min(74vh,860px);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Serif Hebrew",sans-serif;font-size:var(--verse-size);line-height:1.85}
+.verses[lang="he"]{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Serif Hebrew",sans-serif;font-size:calc(var(--verse-size) + 3px);line-height:1.9}
+.verse{margin:0 0 4px;padding:5px 8px;border-radius:8px;cursor:pointer;overflow-wrap:anywhere}
+.verse:hover{background:var(--accent-soft)}
+.verse.sel{background:var(--sel);box-shadow:inset 0 0 0 1px var(--accent2)}
+.verse .vn{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:.72em;font-weight:800;color:var(--accent);
+  margin-inline-end:8px;vertical-align:super}
+.verses[dir="rtl"] .verse{text-align:right}
+.card-empty{padding:28px 18px;color:var(--muted);text-align:center;line-height:1.65}
+.spinner{width:30px;height:30px;border:3px solid var(--line);border-top-color:var(--accent2);
+  border-radius:50%;margin:8px auto;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spinner{animation:none}}
+.side{display:flex;flex-direction:column;gap:14px}
+.side .panel{padding:14px}
+.side h3{margin:0 0 10px;font-size:16px}
+.side .note{color:var(--muted);font-size:12.5px;margin:8px 0 0}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.list li{display:flex;gap:6px;align-items:stretch}
+.list .go{flex:1;text-align:start;background:var(--panel2);border:1px solid var(--line);
+  border-radius:10px;padding:8px 10px;min-height:40px;min-width:0}
+.list .go b{display:block;font-size:14px}
+.list .go span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list .del{background:none;border:1px solid var(--line);border-radius:10px;width:40px;flex:none}
+.empty{color:var(--muted);font-size:14px;margin:0;line-height:1.6}
+.results{padding:14px;margin:0 0 14px;display:none}
+.results.on{display:block}
+.results h3{margin:0 0 4px;font-size:17px}
+.results .hint{color:var(--muted);font-size:13.5px;margin:0 0 10px;line-height:1.6}
+.result-list{max-height:440px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.result{text-align:start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.result b{color:var(--accent);font-size:14px}
+.result p{margin:3px 0 0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Serif Hebrew",sans-serif;line-height:1.6;overflow-wrap:anywhere}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.coverage{margin:26px 0 0;padding:18px}
+.coverage h2{margin:0 0 8px;font-size:20px}
+.coverage h3{margin:16px 0 6px;font-size:15.5px}
+.coverage p,.coverage li{line-height:1.7;font-size:14.5px}
+.coverage ul{margin:6px 0;padding-inline-start:20px}
+.coverage a{color:var(--accent);padding:4px 0;display:inline-block}
+.coupang{margin:18px 0 0;padding:18px}
+.coupang h2{margin:0 0 6px;font-size:20px}
+.disclosure{font-size:14px;font-weight:700;background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:0 0 14px;line-height:1.6}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.product{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel2);
+  display:flex;flex-direction:column;gap:8px}
+.product .icon{width:40px;height:40px;color:var(--accent)}
+.product h3{margin:0;font-size:16px}
+.product p{margin:0;color:var(--muted);font-size:14px;line-height:1.55;flex:1}
+.product a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+footer{margin-top:26px;color:var(--muted);font-size:13.5px;line-height:1.7;border-top:1px solid var(--line);padding-top:16px}
+footer a{color:var(--accent);padding:6px 0;display:inline-block}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,80px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;opacity:0;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1020px){
+  .layout{grid-template-columns:1fr}
+  .side{flex-direction:row;flex-wrap:wrap}.side .panel{flex:1 1 260px}
+  .f-book{grid-column:span 7}.f-chap{grid-column:span 5}.f-range{grid-column:span 12}
+}
+@media (max-width:680px){
+  .compare-grid.multi{grid-template-columns:1fr}
+  .product-grid{grid-template-columns:1fr}
+  .searchbox{flex-direction:column}.searchbox button{width:100%}
+  .f-book,.f-chap,.f-range{grid-column:span 12}
+  .verses{max-height:68vh;padding:12px}
+  .hero{padding-top:16px}
+  .topbar{justify-content:center}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="tools">
+      <label for="uiLang" id="uiLangLabel" style="font-weight:700;font-size:14px">화면 언어</label>
+      <select id="uiLang" aria-label="UI language">
+        <option value="ko">한국어</option>
+        <option value="en">English</option>
+        <option value="zh-Hans">中文简体</option>
+        <option value="zh-Hant">中文繁體</option>
+        <option value="ja">日本語</option>
+      </select>
+    </div>
+    <div class="tools" role="group" aria-label="font size">
+      <span id="fontLabel" style="font-size:14px;color:var(--muted);font-weight:700">글자 크기</span>
+      <button class="btn small" id="fontMinus" type="button" aria-label="smaller">A−</button>
+      <button class="btn small" id="fontPlus" type="button" aria-label="larger">A+</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+      <path d="M32 8 52 42H12Z"/><path d="M32 56 12 22h40Z"/>
+    </svg>
+    <h1 id="title">유대 경전 검색기</h1>
+    <p class="he-sub" dir="rtl" lang="he">תנ״ך · משנה · תלמוד</p>
+    <p id="subtitle">타나크·미슈나·탈무드 바블리를 히브리어·영어·한국어·중국어 등으로 검색하고 같은 구절을 나란히 비교하세요.</p>
+    <form class="searchbox" id="searchForm">
+      <input type="search" id="searchInput" autocomplete="off"
+        placeholder="키워드 또는 구절 주소 (예: שמע, Hillel, 창세기 1:1, 베라호트 2a)" aria-label="search">
+      <button class="btn primary" type="submit" id="searchBtn">검색</button>
+    </form>
+    <div class="examples">
+      <span id="examplesLabel">예시</span>
+      <button class="chip" type="button" data-example="창세기 1:1-3">창세기 1:1-3</button>
+      <button class="chip" type="button" data-example="신명기 6:4">신명기 6:4 (셰마)</button>
+      <button class="chip" type="button" data-example="미슈나 아보트 1:1">미슈나 아보트 1:1</button>
+      <button class="chip" type="button" data-example="Berakhot 2a">Berakhot 2a</button>
+      <button class="chip" type="button" data-example="Hillel">Hillel</button>
+    </div>
+  </header>
+
+  <!-- 광고 영역 (상단): 실제 광고 코드를 이 div 안에 삽입하세요 -->
+  <div class="ad-slot" data-ad-slot="top" aria-label="advertisement">
+    <span class="ad-label">광고</span>
+    <p data-i18n="adPlaceholder">광고 영역입니다. 실제 광고 코드가 들어갈 자리예요.</p>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="collection">
+    <button class="tab" type="button" role="tab" data-collection="tanakh" aria-selected="true">
+      <b data-i18n="colTanakh">타나크 (Tanakh)</b><span data-i18n="colTanakhDesc">토라·예언서·성문서 — 히브리어·영어·한국어·중국어·일본어 비교</span>
+    </button>
+    <button class="tab" type="button" role="tab" data-collection="mishnah" aria-selected="false">
+      <b data-i18n="colMishnah">미슈나 (Mishnah)</b><span data-i18n="colMishnahDesc">6개 세다림 63개 트랙테이트 — 히브리어·영어</span>
+    </button>
+    <button class="tab" type="button" role="tab" data-collection="talmud" aria-selected="false">
+      <b data-i18n="colTalmud">탈무드 바블리 (Talmud Bavli)</b><span data-i18n="colTalmudDesc">37개 트랙테이트, 다프(쪽) 단위 — 히브리어·아람어 원문과 영어</span>
+    </button>
+  </nav>
+
+  <section class="panel controls" aria-label="controls">
+    <div class="field f-book">
+      <label for="bookSelect" id="bookLabel">책 / 트랙테이트</label>
+      <select id="bookSelect"></select>
+    </div>
+    <div class="field f-chap">
+      <label for="chapterInput" id="chapterLabel">장</label>
+      <input type="text" id="chapterInput" value="1" inputmode="numeric" aria-label="chapter or daf">
+    </div>
+    <div class="field f-range">
+      <label id="rangeLabel">절 범위</label>
+      <div class="range-row">
+        <input type="number" id="verseFrom" min="1" value="1" aria-label="segment from">
+        <span aria-hidden="true">–</span>
+        <input type="number" id="verseTo" min="1" value="3" aria-label="segment to">
+        <button class="btn small" id="rangeBtn" type="button" data-i18n="viewRange">범위 보기</button>
+        <button class="btn small" id="wholeBtn" type="button" data-i18n="wholeChapter">전체 보기</button>
+      </div>
+    </div>
+    <div class="control-actions">
+      <button class="btn small" id="prevBtn" type="button">← <span data-i18n="prev">이전</span></button>
+      <button class="btn small" id="nextBtn" type="button"><span data-i18n="next">다음</span> →</button>
+      <button class="btn small" id="goBtn" type="button" data-i18n="go">이동</button>
+      <span class="spacer"></span>
+      <button class="btn small" id="copyBtn" type="button" data-i18n="copySelected">선택 구절 복사</button>
+      <button class="btn small" id="favBtn" type="button">☆ <span data-i18n="addFavorite">즐겨찾기</span></button>
+      <button class="btn small" id="addCompareBtn" type="button">＋ <span data-i18n="addCompare">비교 추가</span></button>
+    </div>
+  </section>
+
+  <div class="progress" id="progress"><i></i></div>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+
+  <section class="panel results" id="resultsPanel" aria-label="search results">
+    <h3 id="resultsTitle"></h3>
+    <p class="hint" id="resultsHint"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px">
+      <label for="scopeSelect" data-i18n="searchScope" style="font-size:14px;font-weight:700;color:var(--muted)">검색 범위</label>
+      <select id="scopeSelect">
+        <option value="current" data-i18n="scopeCurrent">현재 자료</option>
+        <option value="tanakh" data-i18n="colTanakhShort">타나크</option>
+        <option value="mishnah" data-i18n="colMishnahShort">미슈나</option>
+        <option value="talmud" data-i18n="colTalmudShort">탈무드 바블리</option>
+        <option value="all" data-i18n="scopeAll">전체 (타나크+미슈나+탈무드)</option>
+      </select>
+      <button class="btn small" id="closeResultsBtn" type="button" data-i18n="close">닫기</button>
+    </div>
+    <div class="result-list" id="resultList"></div>
+  </section>
+
+  <div class="layout">
+    <main>
+      <div class="reader-head">
+        <div>
+          <h2 id="passageTitle">창세기 1장</h2>
+          <div class="sub" id="passageSub"></div>
+        </div>
+        <a class="btn small" id="sefariaLink" href="https://www.sefaria.org/Genesis.1" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Sefaria에서 보기 ↗</a>
+      </div>
+      <div class="compare-grid" id="compareGrid"></div>
+
+      <!-- 광고 영역 (본문 아래): 실제 광고 코드를 이 div 안에 삽입하세요 -->
+      <div class="ad-slot" data-ad-slot="below-text" aria-label="advertisement">
+        <span class="ad-label">광고</span>
+        <p data-i18n="adPlaceholder">광고 영역입니다. 실제 광고 코드가 들어갈 자리예요.</p>
+      </div>
+    </main>
+
+    <aside class="side">
+      <section class="panel">
+        <h3>☆ <span data-i18n="favorites">즐겨찾기</span></h3>
+        <ul class="list" id="favList"></ul>
+        <p class="empty" id="favEmpty" data-i18n="favEmpty">구절을 선택하고 즐겨찾기를 눌러 보세요.</p>
+        <p class="note" data-i18n="sessionNote">즐겨찾기와 최근 본 구절은 이 화면을 열어 둔 동안만 유지됩니다.</p>
+      </section>
+      <section class="panel">
+        <h3 data-i18n="recent">최근 본 구절</h3>
+        <ul class="list" id="recentList"></ul>
+        <p class="empty" id="recentEmpty" data-i18n="recentEmpty">아직 본 구절이 없습니다.</p>
+      </section>
+    </aside>
+  </div>
+
+  <section class="panel coverage" aria-label="coverage and licenses">
+    <h2 data-i18n="coverageTitle">포함 범위 · 출처 · 라이선스</h2>
+    <p data-i18n="coverageIntro">이 페이지는 유대교 경전 전용입니다. 아래 범위만 넣었고, 유대교 문헌 전체를 다 넣은 것은 아닙니다.</p>
+    <h3 data-i18n="includedTitle">포함한 자료</h3>
+    <ul id="includedList"></ul>
+    <h3 data-i18n="excludedTitle">넣지 않은 자료</h3>
+    <ul id="excludedList"></ul>
+    <h3 data-i18n="licenseTitle">지금 비교 중인 판본의 라이선스</h3>
+    <ul id="licenseList"></ul>
+    <p id="sourceLine"></p>
+  </section>
+
+  <section class="panel coupang" aria-label="Coupang Partners">
+    <h2 data-i18n="coupangTitle">경전 읽기에 도움이 되는 물건</h2>
+    <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <div class="product-grid">
+      <article class="product">
+        <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+          <path d="M32 14c-5-4-12-6-22-6v40c10 0 17 2 22 6 5-4 12-6 22-6V8c-10 0-17 2-22 6Z"/><path d="M32 14v40"/>
+        </svg>
+        <h3>탈무드: 유대인의 지혜를 담은 인생 최고의 선물</h3>
+        <p>유대인의 지혜를 담은 탈무드 책을 쿠팡에서 살펴보세요.</p>
+        <a class="btn small primary" href="https://link.coupang.com/a/jDEMw2vpjE" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기 ↗</a>
+      </article>
+      <article class="product">
+        <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+          <circle cx="28" cy="28" r="16"/><path d="M40 40 54 54"/>
+        </svg>
+        <h3 data-i18n="prodDict">히브리어 사전 · 문법서</h3>
+        <p data-i18n="prodDictDesc">원어 단어와 문법을 찾아가며 깊이 읽을 때 도움이 되는 책 자리입니다.</p>
+        <button class="btn small" type="button" disabled data-i18n="linkPending">파트너스 링크 연결 전</button>
+      </article>
+      <article class="product">
+        <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+          <path d="M32 8v28"/><path d="M18 36h28l-4 12H22Z"/><path d="M24 56h16"/>
+        </svg>
+        <h3 data-i18n="prodLight">독서등</h3>
+        <p data-i18n="prodLightDesc">밤에 눈이 편하게 읽을 수 있는 독서등 자리입니다.</p>
+        <button class="btn small" type="button" disabled data-i18n="linkPending">파트너스 링크 연결 전</button>
+      </article>
+    </div>
+    <p style="color:var(--muted);font-size:13.5px;margin:14px 0 0">탈무드 상품 카드를 누르면 쿠팡 상품 페이지가 새 창에서 열립니다.</p>
+  </section>
+
+  <!-- 광고 영역 (하단): 실제 광고 코드를 이 div 안에 삽입하세요 -->
+  <div class="ad-slot" data-ad-slot="bottom" aria-label="advertisement">
+    <span class="ad-label">광고</span>
+    <p data-i18n="adPlaceholder">광고 영역입니다. 실제 광고 코드가 들어갈 자리예요.</p>
+  </div>
+
+  <footer>
+    <div id="footerNote"></div>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ================= i18n ================= */
+var I18N = {
+ko:{uiLang:"화면 언어",font:"글자 크기",title:"유대 경전 검색기",
+subtitle:"타나크·미슈나·탈무드 바블리를 히브리어·영어·한국어·중국어 등으로 검색하고 같은 구절을 나란히 비교하세요.",
+searchPh:"키워드 또는 구절 주소 (예: שמע, Hillel, 창세기 1:1, 베라호트 2a)",search:"검색",examples:"예시",
+colTanakh:"타나크 (Tanakh)",colTanakhDesc:"토라·예언서·성문서 — 히브리어·영어·한국어·중국어·일본어 비교",
+colMishnah:"미슈나 (Mishnah)",colMishnahDesc:"6개 세다림 63개 트랙테이트 — 히브리어·영어",
+colTalmud:"탈무드 바블리 (Talmud Bavli)",colTalmudDesc:"37개 트랙테이트, 다프(쪽) 단위 — 히브리어·아람어 원문과 영어",
+colTanakhShort:"타나크",colMishnahShort:"미슈나",colTalmudShort:"탈무드 바블리",
+book:"책",tractate:"트랙테이트",chapter:"장",daf:"다프 (예: 2a)",verseRange:"절 범위",mishnahRange:"미슈나 범위",lineRange:"행 범위",
+viewRange:"범위 보기",wholeChapter:"전체 보기",prev:"이전",next:"다음",go:"이동",
+copySelected:"선택 구절 복사",addFavorite:"즐겨찾기",addCompare:"비교 추가",remove:"제거",
+favorites:"즐겨찾기",recent:"최근 본 구절",favEmpty:"구절을 선택하고 즐겨찾기를 눌러 보세요.",
+recentEmpty:"아직 본 구절이 없습니다.",sessionNote:"즐겨찾기와 최근 본 구절은 이 화면을 열어 둔 동안만 유지됩니다.",
+searchScope:"검색 범위",scopeCurrent:"현재 자료",scopeAll:"전체 (타나크+미슈나+탈무드)",close:"닫기",
+adPlaceholder:"광고 영역입니다. 실제 광고 코드가 들어갈 자리예요.",
+coverageTitle:"포함 범위 · 출처 · 라이선스",
+coverageIntro:"이 페이지는 유대교 경전 전용입니다. 아래 범위만 넣었고, 유대교 문헌 전체를 다 넣은 것은 아닙니다.",
+includedTitle:"포함한 자료",excludedTitle:"넣지 않은 자료",licenseTitle:"지금 비교 중인 판본의 라이선스",
+coupangTitle:"경전 읽기에 도움이 되는 물건",
+prodTanakh:"타나크 · 히브리어 성서",prodTanakhDesc:"히브리어 원문과 번역을 나란히 놓고 읽는 종이 타나크 자리입니다.",
+prodDict:"히브리어 사전 · 문법서",prodDictDesc:"원어 단어와 문법을 찾아가며 깊이 읽을 때 도움이 되는 책 자리입니다.",
+prodLight:"독서등",prodLightDesc:"밤에 눈이 편하게 읽을 수 있는 독서등 자리입니다.",
+linkPending:"파트너스 링크 연결 전",
+coupangNote:"실제 쿠팡 파트너스 링크를 연결하면 위 카드에서 바로 상품으로 이동합니다. 지금은 링크가 연결되지 않아 버튼이 비활성화되어 있습니다.",
+loading:"본문을 불러오는 중…",searching:"검색하는 중…",
+loadFail:"불러오기에 실패했습니다. 인터넷 연결을 확인하거나 다른 장·다프를 선택해 보세요.",retry:"다시 시도",
+notProvided:"이 자료에는 이 언어로 제공되는 공개·자유 라이선스 본문이 없습니다.",
+notProvidedTanakhOnly:"한국어·중국어·일본어 번역본은 타나크에서만 제공됩니다. 미슈나·탈무드는 히브리어·영어만 비교할 수 있어요.",
+emptyVersion:"이 구절은 선택한 판본에 본문이 비어 있습니다. 다른 판본을 골라 보세요.",
+results:"“{q}” 검색 결과 {n}개",resultsHint:"구절을 누르면 해당 본문으로 이동합니다. 히브리어·영어 키워드는 Sefaria 검색, 한국어·중국어 키워드는 타나크 번역본 안에서 찾습니다.",
+noResults:"“{q}” 결과가 없습니다. 다른 키워드로 찾아보세요.",
+copied:"구절을 복사했습니다.",copyFail:"복사할 본문이 아직 없습니다.",
+favAdded:"즐겨찾기에 추가했습니다.",favRemoved:"즐겨찾기에서 제거했습니다.",
+maxCompare:"비교는 최대 4개까지 가능합니다.",selected:"선택",sefariaView:"Sefaria에서 보기 ↗",
+chapterWord:"{book} {ch}장",dafWord:"{book} {ch}",verseWord:"{book} {ch}:{v}",rangeWord:"{book} {ch}:{a}-{b}",
+source:"본문 출처",translation:"판본 / 번역본",
+included:[
+"타나크: 토라(5권)·예언서·성문서 전체를 책·장·절 단위로 읽을 수 있습니다. 전통적으로 24권으로 세며, 여기서는 사무엘·열왕기·역대기 등을 나눠 39개 단위로 표시합니다.",
+"미슈나: 6개 세다림(제라임·모에드·나심·네지킨·코다심·타호롯)의 63개 트랙테이트를 장·미슈나 단위로 읽을 수 있습니다.",
+"탈무드 바블리: 게마라가 있는 37개 트랙테이트를 다프(쪽, 예: 2a·2b) 단위로 읽을 수 있습니다.",
+"언어: 타나크는 히브리어·영어·한국어·중국어 간체/번체·일본어, 미슈나와 탈무드는 히브리어(탈무드는 아람어 포함 원문)와 영어로 비교합니다. 실제로 제공되는 언어만 표시합니다."],
+excluded:[
+"주석(라시 등), 미드라시, 탈무드 예루살미, 시두르(기도서), 현대 저술은 넣지 않았습니다.",
+"비상업(NC)·저작권 판본은 제외하고, 공개 도메인·CC0·CC-BY·CC-BY-SA 등 자유 라이선스 판본만 골라 표시합니다. 그래서 일부 구절은 영어 본문이 비어 있을 수 있습니다.",
+"한국어·중국어·일본어 타나크 번역본은 GetBible의 공개 도메인 번역본으로, 절 번호가 히브리어 본문과 다를 수 있습니다(예: 시편 표제, 말라기 장 구분)."],
+footer:"히브리어 원문은 오른쪽에서 왼쪽으로 표시됩니다. 판본마다 절·행 구분이 다를 수 있으니, 정확한 인용은 각 판본의 원본과 대조하세요."},
+en:{uiLang:"Display language",font:"Text size",title:"Jewish Scriptures Search",
+subtitle:"Search the Tanakh, Mishnah and Talmud Bavli and compare the same passage in Hebrew, English, Korean, Chinese and more.",
+searchPh:"Keyword or reference (e.g. שמע, Hillel, Genesis 1:1, Berakhot 2a)",search:"Search",examples:"Examples",
+colTanakh:"Tanakh",colTanakhDesc:"Torah · Prophets · Writings — Hebrew, English, Korean, Chinese, Japanese",
+colMishnah:"Mishnah",colMishnahDesc:"63 tractates in six orders — Hebrew and English",
+colTalmud:"Talmud Bavli",colTalmudDesc:"37 tractates by daf (page) — Hebrew/Aramaic source and English",
+colTanakhShort:"Tanakh",colMishnahShort:"Mishnah",colTalmudShort:"Talmud Bavli",
+book:"Book",tractate:"Tractate",chapter:"Chapter",daf:"Daf (e.g. 2a)",verseRange:"Verses",mishnahRange:"Mishnayot",lineRange:"Lines",
+viewRange:"View range",wholeChapter:"View all",prev:"Previous",next:"Next",go:"Go",
+copySelected:"Copy selected",addFavorite:"Favorite",addCompare:"Add comparison",remove:"Remove",
+favorites:"Favorites",recent:"Recently viewed",favEmpty:"Select a passage and tap Favorite.",
+recentEmpty:"Nothing viewed yet.",sessionNote:"Favorites and recent passages are kept only while this page stays open.",
+searchScope:"Search in",scopeCurrent:"Current collection",scopeAll:"All (Tanakh + Mishnah + Talmud)",close:"Close",
+adPlaceholder:"Ad space. Real ad code goes here.",
+coverageTitle:"Coverage · Sources · Licenses",
+coverageIntro:"This page is devoted to Jewish scriptures only. It includes the scope below — not the whole of Jewish literature.",
+includedTitle:"Included",excludedTitle:"Not included",licenseTitle:"Licenses of the editions being compared",
+coupangTitle:"Helpful for reading",
+prodTanakh:"Printed Tanakh",prodTanakhDesc:"A place for a printed Tanakh to read the Hebrew beside a translation.",
+prodDict:"Hebrew dictionary · grammar",prodDictDesc:"A place for books that help with Hebrew words and grammar.",
+prodLight:"Reading light",prodLightDesc:"A place for a reading light that's easy on the eyes at night.",
+linkPending:"Partner link not connected yet",
+coupangNote:"Once a real Coupang Partners link is connected, these cards will lead straight to the product. No link is connected yet, so the buttons are disabled.",
+loading:"Loading text…",searching:"Searching…",
+loadFail:"Loading failed. Check your connection or try another chapter / daf.",retry:"Retry",
+notProvided:"No openly licensed text in this language is available for this collection.",
+notProvidedTanakhOnly:"Korean, Chinese and Japanese translations are available for the Tanakh only. Mishnah and Talmud compare in Hebrew and English.",
+emptyVersion:"This passage is empty in the selected edition. Try another edition.",
+results:"{n} results for “{q}”",resultsHint:"Tap a result to open it. Hebrew/English keywords search Sefaria; Korean/Chinese keywords search within a Tanakh translation.",
+noResults:"No results for “{q}”. Try another keyword.",
+copied:"Passage copied.",copyFail:"No text to copy yet.",
+favAdded:"Added to favorites.",favRemoved:"Removed from favorites.",
+maxCompare:"You can compare up to 4 editions.",selected:"Selected",sefariaView:"View on Sefaria ↗",
+chapterWord:"{book} {ch}",dafWord:"{book} {ch}",verseWord:"{book} {ch}:{v}",rangeWord:"{book} {ch}:{a}-{b}",
+source:"Text sources",translation:"Edition / translation",
+included:[
+"Tanakh: the whole Torah, Prophets and Writings by book, chapter and verse. Traditionally counted as 24 books; shown here as 39 units (Samuel, Kings, Chronicles etc. split).",
+"Mishnah: all 63 tractates of the six orders (Zeraim, Moed, Nashim, Nezikin, Kodashim, Tahorot) by chapter and mishnah.",
+"Talmud Bavli: the 37 tractates with Gemara, by daf (page, e.g. 2a, 2b).",
+"Languages: Tanakh in Hebrew, English, Korean, Simplified/Traditional Chinese and Japanese; Mishnah and Talmud in Hebrew (Talmud source includes Aramaic) and English. Only languages actually provided are shown."],
+excluded:[
+"Commentaries (such as Rashi), Midrash, Talmud Yerushalmi, siddurim and modern works are not included.",
+"Non-commercial (NC) and copyrighted editions are excluded; only public-domain, CC0, CC-BY and CC-BY-SA editions are shown, so some passages may have no English text.",
+"Korean, Chinese and Japanese Tanakh translations are public-domain texts from GetBible; verse numbering can differ from the Hebrew (e.g. psalm titles, Malachi chapters)."],
+footer:"Hebrew is shown right-to-left. Segment divisions can differ between editions; check the original edition for exact citation."},
+"zh-Hans":{uiLang:"界面语言",font:"字体大小",title:"犹太经典搜索",
+subtitle:"搜索《塔纳赫》《密西拿》与《巴比伦塔木德》，并排对照希伯来语、英语、韩语、中文等译本。",
+searchPh:"关键词或出处（例：שמע、Hillel、创世记 1:1、Berakhot 2a）",search:"搜索",examples:"示例",
+colTanakh:"塔纳赫 (Tanakh)",colTanakhDesc:"妥拉·先知书·圣卷 — 希伯来语、英语、韩语、中文、日语",
+colMishnah:"密西拿 (Mishnah)",colMishnahDesc:"六部共63篇 — 希伯来语与英语",
+colTalmud:"巴比伦塔木德 (Talmud Bavli)",colTalmudDesc:"37篇，按页（daf）阅读 — 希伯来语/亚兰语原文与英语",
+colTanakhShort:"塔纳赫",colMishnahShort:"密西拿",colTalmudShort:"巴比伦塔木德",
+book:"书卷",tractate:"篇",chapter:"章",daf:"页（例：2a）",verseRange:"节范围",mishnahRange:"条范围",lineRange:"行范围",
+viewRange:"查看范围",wholeChapter:"查看整章",prev:"上一章",next:"下一章",go:"前往",
+copySelected:"复制所选",addFavorite:"收藏",addCompare:"添加对照",remove:"移除",
+favorites:"收藏",recent:"最近阅读",favEmpty:"选择一节经文后点收藏。",
+recentEmpty:"暂无阅读记录。",sessionNote:"收藏与最近阅读仅在本页面打开期间保留。",
+searchScope:"搜索范围",scopeCurrent:"当前资料",scopeAll:"全部（塔纳赫+密西拿+塔木德）",close:"关闭",
+adPlaceholder:"广告位。实际广告代码将放在这里。",
+coverageTitle:"收录范围 · 来源 · 许可",
+coverageIntro:"本页面专用于犹太教经典，仅收录以下范围，并非犹太文献全集。",
+includedTitle:"已收录",excludedTitle:"未收录",licenseTitle:"正在对照的版本许可",
+coupangTitle:"有助于阅读的物品",
+prodTanakh:"纸质塔纳赫",prodTanakhDesc:"为想把希伯来原文与译文并排阅读的人预留的位置。",
+prodDict:"希伯来语词典 · 语法书",prodDictDesc:"为查考希伯来语词汇与语法的书籍预留的位置。",
+prodLight:"阅读灯",prodLightDesc:"为夜间护眼阅读灯预留的位置。",
+linkPending:"合作链接尚未连接",
+coupangNote:"连接真实的 Coupang Partners 链接后，点击卡片即可前往商品。目前尚未连接，按钮处于禁用状态。",
+loading:"正在加载文本…",searching:"正在搜索…",
+loadFail:"加载失败，请检查网络，或换一章／一页试试。",retry:"重试",
+notProvided:"该资料没有此语言的公开／自由许可文本。",
+notProvidedTanakhOnly:"韩语、中文、日语译本仅提供塔纳赫；密西拿与塔木德仅对照希伯来语与英语。",
+emptyVersion:"所选版本中此处为空，请换一个版本。",
+results:"“{q}” 共 {n} 条结果",resultsHint:"点击结果即可打开。希伯来语／英语关键词通过 Sefaria 搜索；韩语／中文关键词在塔纳赫译本内搜索。",
+noResults:"未找到“{q}”，请换个关键词。",
+copied:"已复制。",copyFail:"暂无可复制的文本。",
+favAdded:"已加入收藏。",favRemoved:"已从收藏移除。",
+maxCompare:"最多可对照 4 个版本。",selected:"已选",sefariaView:"在 Sefaria 查看 ↗",
+chapterWord:"{book} 第{ch}章",dafWord:"{book} {ch}",verseWord:"{book} {ch}:{v}",rangeWord:"{book} {ch}:{a}-{b}",
+source:"文本来源",translation:"版本／译本",
+included:[
+"塔纳赫：妥拉、先知书、圣卷全部内容，按书卷、章、节阅读。传统上计为24卷，此处将撒母耳记、列王纪、历代志等拆为39个单元显示。",
+"密西拿：六部（种子、节期、妇女、损害、圣物、洁净）共63篇，按章与条阅读。",
+"巴比伦塔木德：有革马拉的37篇，按页（daf，如 2a、2b）阅读。",
+"语言：塔纳赫提供希伯来语、英语、韩语、简体／繁体中文与日语；密西拿与塔木德提供希伯来语（塔木德原文含亚兰语）与英语。仅显示实际提供的语言。"],
+excluded:[
+"未收录注释（如拉希）、米德拉什、耶路撒冷塔木德、祈祷书与现代著作。",
+"排除非商业（NC）与受版权保护的版本，仅显示公有领域、CC0、CC-BY、CC-BY-SA 版本，因此个别段落可能没有英文文本。",
+"韩语、中文、日语塔纳赫译本为 GetBible 的公有领域译本，节号可能与希伯来原文不同（如诗篇标题、玛拉基书分章）。"],
+footer:"希伯来语自右向左显示。各版本分段可能不同，准确引用请核对原版。"},
+"zh-Hant":{uiLang:"介面語言",font:"字體大小",title:"猶太經典搜尋",
+subtitle:"搜尋《塔納赫》《密西拿》與《巴比倫塔木德》，並排對照希伯來語、英語、韓語、中文等譯本。",
+searchPh:"關鍵詞或出處（例：שמע、Hillel、創世記 1:1、Berakhot 2a）",search:"搜尋",examples:"範例",
+colTanakh:"塔納赫 (Tanakh)",colTanakhDesc:"妥拉·先知書·聖卷 — 希伯來語、英語、韓語、中文、日語",
+colMishnah:"密西拿 (Mishnah)",colMishnahDesc:"六部共63篇 — 希伯來語與英語",
+colTalmud:"巴比倫塔木德 (Talmud Bavli)",colTalmudDesc:"37篇，按頁（daf）閱讀 — 希伯來語/亞蘭語原文與英語",
+colTanakhShort:"塔納赫",colMishnahShort:"密西拿",colTalmudShort:"巴比倫塔木德",
+book:"書卷",tractate:"篇",chapter:"章",daf:"頁（例：2a）",verseRange:"節範圍",mishnahRange:"條範圍",lineRange:"行範圍",
+viewRange:"查看範圍",wholeChapter:"查看整章",prev:"上一章",next:"下一章",go:"前往",
+copySelected:"複製所選",addFavorite:"收藏",addCompare:"新增對照",remove:"移除",
+favorites:"收藏",recent:"最近閱讀",favEmpty:"選擇一節經文後點收藏。",
+recentEmpty:"暫無閱讀記錄。",sessionNote:"收藏與最近閱讀僅在本頁面開啟期間保留。",
+searchScope:"搜尋範圍",scopeCurrent:"目前資料",scopeAll:"全部（塔納赫+密西拿+塔木德）",close:"關閉",
+adPlaceholder:"廣告位。實際廣告程式碼將放在這裡。",
+coverageTitle:"收錄範圍 · 來源 · 授權",
+coverageIntro:"本頁面專用於猶太教經典，僅收錄以下範圍，並非猶太文獻全集。",
+includedTitle:"已收錄",excludedTitle:"未收錄",licenseTitle:"正在對照的版本授權",
+coupangTitle:"有助於閱讀的物品",
+prodTanakh:"紙本塔納赫",prodTanakhDesc:"為想把希伯來原文與譯文並排閱讀的人預留的位置。",
+prodDict:"希伯來語詞典 · 文法書",prodDictDesc:"為查考希伯來語詞彙與文法的書籍預留的位置。",
+prodLight:"閱讀燈",prodLightDesc:"為夜間護眼閱讀燈預留的位置。",
+linkPending:"合作連結尚未連接",
+coupangNote:"連接真實的 Coupang Partners 連結後，點擊卡片即可前往商品。目前尚未連接，按鈕處於停用狀態。",
+loading:"正在載入文本…",searching:"正在搜尋…",
+loadFail:"載入失敗，請檢查網路，或換一章／一頁試試。",retry:"重試",
+notProvided:"該資料沒有此語言的公開／自由授權文本。",
+notProvidedTanakhOnly:"韓語、中文、日語譯本僅提供塔納赫；密西拿與塔木德僅對照希伯來語與英語。",
+emptyVersion:"所選版本中此處為空，請換一個版本。",
+results:"「{q}」共 {n} 條結果",resultsHint:"點擊結果即可開啟。希伯來語／英語關鍵詞透過 Sefaria 搜尋；韓語／中文關鍵詞在塔納赫譯本內搜尋。",
+noResults:"未找到「{q}」，請換個關鍵詞。",
+copied:"已複製。",copyFail:"暫無可複製的文本。",
+favAdded:"已加入收藏。",favRemoved:"已從收藏移除。",
+maxCompare:"最多可對照 4 個版本。",selected:"已選",sefariaView:"在 Sefaria 查看 ↗",
+chapterWord:"{book} 第{ch}章",dafWord:"{book} {ch}",verseWord:"{book} {ch}:{v}",rangeWord:"{book} {ch}:{a}-{b}",
+source:"文本來源",translation:"版本／譯本",
+included:[
+"塔納赫：妥拉、先知書、聖卷全部內容，按書卷、章、節閱讀。傳統上計為24卷，此處將撒母耳記、列王紀、歷代志等拆為39個單元顯示。",
+"密西拿：六部（種子、節期、婦女、損害、聖物、潔淨）共63篇，按章與條閱讀。",
+"巴比倫塔木德：有革馬拉的37篇，按頁（daf，如 2a、2b）閱讀。",
+"語言：塔納赫提供希伯來語、英語、韓語、簡體／繁體中文與日語；密西拿與塔木德提供希伯來語（塔木德原文含亞蘭語）與英語。僅顯示實際提供的語言。"],
+excluded:[
+"未收錄註釋（如拉希）、米德拉什、耶路撒冷塔木德、祈禱書與現代著作。",
+"排除非商業（NC）與受版權保護的版本，僅顯示公有領域、CC0、CC-BY、CC-BY-SA 版本，因此個別段落可能沒有英文文本。",
+"韓語、中文、日語塔納赫譯本為 GetBible 的公有領域譯本，節號可能與希伯來原文不同（如詩篇標題、瑪拉基書分章）。"],
+footer:"希伯來語自右向左顯示。各版本分段可能不同，準確引用請核對原版。"},
+ja:{uiLang:"表示言語",font:"文字サイズ",title:"ユダヤ教聖典検索",
+subtitle:"タナハ・ミシュナー・バビロニア・タルムードを検索し、ヘブライ語・英語・韓国語・中国語などで並べて比べられます。",
+searchPh:"キーワードまたは箇所（例：שמע、Hillel、創世記 1:1、Berakhot 2a）",search:"検索",examples:"例",
+colTanakh:"タナハ (Tanakh)",colTanakhDesc:"トーラー・預言書・諸書 — ヘブライ語・英語・韓国語・中国語・日本語",
+colMishnah:"ミシュナー (Mishnah)",colMishnahDesc:"6部63篇 — ヘブライ語と英語",
+colTalmud:"バビロニア・タルムード",colTalmudDesc:"37篇、ダフ（頁）単位 — ヘブライ語・アラム語原文と英語",
+colTanakhShort:"タナハ",colMishnahShort:"ミシュナー",colTalmudShort:"タルムード",
+book:"書",tractate:"篇",chapter:"章",daf:"ダフ（例：2a）",verseRange:"節の範囲",mishnahRange:"条の範囲",lineRange:"行の範囲",
+viewRange:"範囲を見る",wholeChapter:"全体を見る",prev:"前へ",next:"次へ",go:"移動",
+copySelected:"選択をコピー",addFavorite:"お気に入り",addCompare:"比較を追加",remove:"削除",
+favorites:"お気に入り",recent:"最近読んだ箇所",favEmpty:"節を選んでお気に入りを押してください。",
+recentEmpty:"まだありません。",sessionNote:"お気に入りと最近の箇所は、この画面を開いている間だけ保持されます。",
+searchScope:"検索範囲",scopeCurrent:"現在の資料",scopeAll:"全体（タナハ＋ミシュナー＋タルムード）",close:"閉じる",
+adPlaceholder:"広告枠です。実際の広告コードが入る場所です。",
+coverageTitle:"収録範囲・出典・ライセンス",
+coverageIntro:"このページはユダヤ教の聖典専用です。以下の範囲のみを収録しており、ユダヤ教文献のすべてではありません。",
+includedTitle:"収録した資料",excludedTitle:"収録していない資料",licenseTitle:"比較中の版のライセンス",
+coupangTitle:"読書に役立つもの",
+prodTanakh:"紙のタナハ",prodTanakhDesc:"ヘブライ語原文と翻訳を並べて読むための紙のタナハの場所です。",
+prodDict:"ヘブライ語辞典・文法書",prodDictDesc:"ヘブライ語の単語と文法を調べる本の場所です。",
+prodLight:"読書灯",prodLightDesc:"夜でも目に優しい読書灯の場所です。",
+linkPending:"パートナーリンク未接続",
+coupangNote:"実際のCoupang Partnersリンクを接続すると、カードから商品へ移動できます。現在は未接続のためボタンは無効です。",
+loading:"本文を読み込み中…",searching:"検索中…",
+loadFail:"読み込みに失敗しました。接続を確認するか、別の章・ダフをお試しください。",retry:"再試行",
+notProvided:"この資料には、この言語の公開・自由ライセンス本文がありません。",
+notProvidedTanakhOnly:"韓国語・中国語・日本語訳はタナハのみです。ミシュナーとタルムードはヘブライ語と英語で比べられます。",
+emptyVersion:"選択した版ではこの箇所が空です。別の版をお選びください。",
+results:"「{q}」の結果 {n} 件",resultsHint:"結果を押すとその本文へ移動します。ヘブライ語・英語はSefaria検索、韓国語・中国語はタナハ翻訳内を検索します。",
+noResults:"「{q}」の結果がありません。別の言葉でお試しください。",
+copied:"コピーしました。",copyFail:"コピーできる本文がまだありません。",
+favAdded:"お気に入りに追加しました。",favRemoved:"お気に入りから削除しました。",
+maxCompare:"比較は最大4件までです。",selected:"選択中",sefariaView:"Sefariaで見る ↗",
+chapterWord:"{book} {ch}章",dafWord:"{book} {ch}",verseWord:"{book} {ch}:{v}",rangeWord:"{book} {ch}:{a}-{b}",
+source:"本文の出典",translation:"版／翻訳",
+included:[
+"タナハ：トーラー・預言書・諸書の全体を書・章・節単位で読めます。伝統的には24巻と数え、ここではサムエル記・列王記・歴代誌などを分けて39単位で表示します。",
+"ミシュナー：6部（ゼライーム・モエード・ナシーム・ネジキーン・コダシーム・タホロート）の63篇を章・条単位で読めます。",
+"バビロニア・タルムード：ゲマラのある37篇をダフ（頁、例：2a・2b）単位で読めます。",
+"言語：タナハはヘブライ語・英語・韓国語・中国語簡体字／繁体字・日本語、ミシュナーとタルムードはヘブライ語（タルムード原文にはアラム語を含む）と英語です。実際に提供される言語のみ表示します。"],
+excluded:[
+"注解（ラシなど）、ミドラシュ、エルサレム・タルムード、祈祷書、現代の著作は収録していません。",
+"非商用（NC）・著作権のある版は除き、パブリックドメイン・CC0・CC-BY・CC-BY-SAの版のみ表示します。そのため一部の箇所は英語本文が空の場合があります。",
+"韓国語・中国語・日本語のタナハ訳はGetBibleのパブリックドメイン翻訳で、節番号がヘブライ語本文と異なる場合があります（詩篇の表題、マラキ書の章分けなど）。"],
+footer:"ヘブライ語は右から左へ表示されます。版によって区切りが異なる場合があるため、正確な引用は各版の原本と照合してください。"}
+};
+
+/* ================= data ================= */
+/* Tanakh in Jewish order: [Sefaria title, Hebrew, ko, zh-Hans, zh-Hant, ja, GetBible nr, chapters, group] */
+var TANAKH=[
+["Genesis","בראשית","창세기","创世记","創世記","創世記",1,50,"torah"],
+["Exodus","שמות","출애굽기","出埃及记","出埃及記","出エジプト記",2,40,"torah"],
+["Leviticus","ויקרא","레위기","利未记","利未記","レビ記",3,27,"torah"],
+["Numbers","במדבר","민수기","民数记","民數記","民数記",4,36,"torah"],
+["Deuteronomy","דברים","신명기","申命记","申命記","申命記",5,34,"torah"],
+["Joshua","יהושע","여호수아","约书亚记","約書亞記","ヨシュア記",6,24,"prophets"],
+["Judges","שופטים","사사기","士师记","士師記","士師記",7,21,"prophets"],
+["I Samuel","שמואל א","사무엘상","撒母耳记上","撒母耳記上","サムエル記上",9,31,"prophets"],
+["II Samuel","שמואל ב","사무엘하","撒母耳记下","撒母耳記下","サムエル記下",10,24,"prophets"],
+["I Kings","מלכים א","열왕기상","列王纪上","列王紀上","列王記上",11,22,"prophets"],
+["II Kings","מלכים ב","열왕기하","列王纪下","列王紀下","列王記下",12,25,"prophets"],
+["Isaiah","ישעיהו","이사야","以赛亚书","以賽亞書","イザヤ書",23,66,"prophets"],
+["Jeremiah","ירמיהו","예레미야","耶利米书","耶利米書","エレミヤ書",24,52,"prophets"],
+["Ezekiel","יחזקאל","에스겔","以西结书","以西結書","エゼキエル書",26,48,"prophets"],
+["Hosea","הושע","호세아","何西阿书","何西阿書","ホセア書",28,14,"prophets"],
+["Joel","יואל","요엘","约珥书","約珥書","ヨエル書",29,3,"prophets"],
+["Amos","עמוס","아모스","阿摩司书","阿摩司書","アモス書",30,9,"prophets"],
+["Obadiah","עובדיה","오바댜","俄巴底亚书","俄巴底亞書","オバデヤ書",31,1,"prophets"],
+["Jonah","יונה","요나","约拿书","約拿書","ヨナ書",32,4,"prophets"],
+["Micah","מיכה","미가","弥迦书","彌迦書","ミカ書",33,7,"prophets"],
+["Nahum","נחום","나훔","那鸿书","那鴻書","ナホム書",34,3,"prophets"],
+["Habakkuk","חבקוק","하박국","哈巴谷书","哈巴谷書","ハバクク書",35,3,"prophets"],
+["Zephaniah","צפניה","스바냐","西番雅书","西番雅書","ゼパニヤ書",36,3,"prophets"],
+["Haggai","חגי","학개","哈该书","哈該書","ハガイ書",37,2,"prophets"],
+["Zechariah","זכריה","스가랴","撒迦利亚书","撒迦利亞書","ゼカリヤ書",38,14,"prophets"],
+["Malachi","מלאכי","말라기","玛拉基书","瑪拉基書","マラキ書",39,3,"prophets"],
+["Psalms","תהילים","시편","诗篇","詩篇","詩篇",19,150,"writings"],
+["Proverbs","משלי","잠언","箴言","箴言","箴言",20,31,"writings"],
+["Job","איוב","욥기","约伯记","約伯記","ヨブ記",18,42,"writings"],
+["Song of Songs","שיר השירים","아가","雅歌","雅歌","雅歌",22,8,"writings"],
+["Ruth","רות","룻기","路得记","路得記","ルツ記",8,4,"writings"],
+["Lamentations","איכה","예레미야 애가","耶利米哀歌","耶利米哀歌","哀歌",25,5,"writings"],
+["Ecclesiastes","קהלת","전도서","传道书","傳道書","伝道者の書",21,12,"writings"],
+["Esther","אסתר","에스더","以斯帖记","以斯帖記","エステル記",17,10,"writings"],
+["Daniel","דניאל","다니엘","但以理书","但以理書","ダニエル書",27,12,"writings"],
+["Ezra","עזרא","에스라","以斯拉记","以斯拉記","エズラ記",15,10,"writings"],
+["Nehemiah","נחמיה","느헤미야","尼希米记","尼希米記","ネヘミヤ記",16,13,"writings"],
+["I Chronicles","דברי הימים א","역대상","历代志上","歷代志上","歴代誌上",13,29,"writings"],
+["II Chronicles","דברי הימים ב","역대하","历代志下","歷代志下","歴代誌下",14,36,"writings"]
+];
+var GROUPS={
+ torah:{ko:"토라 (율법서)",en:"Torah","zh-Hans":"妥拉","zh-Hant":"妥拉",ja:"トーラー"},
+ prophets:{ko:"예언서 (네비임)",en:"Prophets (Nevi'im)","zh-Hans":"先知书","zh-Hant":"先知書",ja:"預言書"},
+ writings:{ko:"성문서 (케투빔)",en:"Writings (Ketuvim)","zh-Hans":"圣卷","zh-Hant":"聖卷",ja:"諸書"}
+};
+/* Mishnah tractates: [Sefaria title, Hebrew, ko transliteration, seder] */
+var MISHNAH=[
+["Mishnah Berakhot","משנה ברכות","베라호트","Zeraim"],["Mishnah Peah","משנה פאה","페아","Zeraim"],
+["Mishnah Demai","משנה דמאי","데마이","Zeraim"],["Mishnah Kilayim","משנה כלאים","킬라임","Zeraim"],
+["Mishnah Sheviit","משנה שביעית","셰비이트","Zeraim"],["Mishnah Terumot","משנה תרומות","테루모트","Zeraim"],
+["Mishnah Maasrot","משנה מעשרות","마아스롯","Zeraim"],["Mishnah Maaser Sheni","משנה מעשר שני","마아세르 셰니","Zeraim"],
+["Mishnah Challah","משנה חלה","할라","Zeraim"],["Mishnah Orlah","משנה ערלה","오를라","Zeraim"],
+["Mishnah Bikkurim","משנה ביכורים","비쿠림","Zeraim"],
+["Mishnah Shabbat","משנה שבת","샤바트","Moed"],["Mishnah Eruvin","משנה עירובין","에루빈","Moed"],
+["Mishnah Pesachim","משנה פסחים","페사힘","Moed"],["Mishnah Shekalim","משנה שקלים","셰칼림","Moed"],
+["Mishnah Yoma","משנה יומא","요마","Moed"],["Mishnah Sukkah","משנה סוכה","수카","Moed"],
+["Mishnah Beitzah","משנה ביצה","베이차","Moed"],["Mishnah Rosh Hashanah","משנה ראש השנה","로쉬 하샤나","Moed"],
+["Mishnah Ta'anit","משנה תענית","타아니트","Moed"],["Mishnah Megillah","משנה מגילה","메길라","Moed"],
+["Mishnah Moed Katan","משנה מועד קטן","모에드 카탄","Moed"],["Mishnah Chagigah","משנה חגיגה","하기카","Moed"],
+["Mishnah Yevamot","משנה יבמות","예바모트","Nashim"],["Mishnah Ketubot","משנה כתובות","케투보트","Nashim"],
+["Mishnah Nedarim","משנה נדרים","네다림","Nashim"],["Mishnah Nazir","משנה נזיר","나지르","Nashim"],
+["Mishnah Sotah","משנה סוטה","소타","Nashim"],["Mishnah Gittin","משנה גיטין","기틴","Nashim"],
+["Mishnah Kiddushin","משנה קידושין","키두신","Nashim"],
+["Mishnah Bava Kamma","משנה בבא קמא","바바 카마","Nezikin"],["Mishnah Bava Metzia","משנה בבא מציעא","바바 메치아","Nezikin"],
+["Mishnah Bava Batra","משנה בבא בתרא","바바 바트라","Nezikin"],["Mishnah Sanhedrin","משנה סנהדרין","산헤드린","Nezikin"],
+["Mishnah Makkot","משנה מכות","마코트","Nezikin"],["Mishnah Shevuot","משנה שבועות","셰부오트","Nezikin"],
+["Mishnah Eduyot","משנה עדיות","에두요트","Nezikin"],["Mishnah Avodah Zarah","משנה עבודה זרה","아보다 자라","Nezikin"],
+["Pirkei Avot","משנה אבות","아보트 (피르케이 아보트)","Nezikin"],["Mishnah Horayot","משנה הוריות","호라요트","Nezikin"],
+["Mishnah Zevachim","משנה זבחים","제바힘","Kodashim"],["Mishnah Menachot","משנה מנחות","메나호트","Kodashim"],
+["Mishnah Chullin","משנה חולין","훌린","Kodashim"],["Mishnah Bekhorot","משנה בכורות","베호로트","Kodashim"],
+["Mishnah Arakhin","משנה ערכין","아라힌","Kodashim"],["Mishnah Temurah","משנה תמורה","테무라","Kodashim"],
+["Mishnah Keritot","משנה כריתות","케리토트","Kodashim"],["Mishnah Meilah","משנה מעילה","메일라","Kodashim"],
+["Mishnah Tamid","משנה תמיד","타미드","Kodashim"],["Mishnah Middot","משנה מדות","미도트","Kodashim"],
+["Mishnah Kinnim","משנה קינים","키님","Kodashim"],
+["Mishnah Kelim","משנה כלים","켈림","Tahorot"],["Mishnah Oholot","משנה אהלות","오홀롯","Tahorot"],
+["Mishnah Negaim","משנה נגעים","네가임","Tahorot"],["Mishnah Parah","משנה פרה","파라","Tahorot"],
+["Mishnah Taharot","משנה טהרות","타하롯","Tahorot"],["Mishnah Mikvaot","משנה מקואות","미크바오트","Tahorot"],
+["Mishnah Niddah","משנה נדה","니다","Tahorot"],["Mishnah Makhshirin","משנה מכשירין","마흐시린","Tahorot"],
+["Mishnah Zavim","משנה זבים","자빔","Tahorot"],["Mishnah Tevul Yom","משנה טבול יום","테불 욤","Tahorot"],
+["Mishnah Yadayim","משנה ידים","야다임","Tahorot"],["Mishnah Oktzin","משנה עוקצים","옥친","Tahorot"]
+];
+/* Talmud Bavli tractates with Gemara: [Sefaria title, Hebrew, ko, seder] */
+var TALMUD=[
+["Berakhot","ברכות","베라호트","Zeraim"],
+["Shabbat","שבת","샤바트","Moed"],["Eruvin","עירובין","에루빈","Moed"],["Pesachim","פסחים","페사힘","Moed"],
+["Rosh Hashanah","ראש השנה","로쉬 하샤나","Moed"],["Yoma","יומא","요마","Moed"],["Sukkah","סוכה","수카","Moed"],
+["Beitzah","ביצה","베이차","Moed"],["Taanit","תענית","타아니트","Moed"],["Megillah","מגילה","메길라","Moed"],
+["Moed Katan","מועד קטן","모에드 카탄","Moed"],["Chagigah","חגיגה","하기카","Moed"],
+["Yevamot","יבמות","예바모트","Nashim"],["Ketubot","כתובות","케투보트","Nashim"],["Nedarim","נדרים","네다림","Nashim"],
+["Nazir","נזיר","나지르","Nashim"],["Sotah","סוטה","소타","Nashim"],["Gittin","גיטין","기틴","Nashim"],
+["Kiddushin","קידושין","키두신","Nashim"],
+["Bava Kamma","בבא קמא","바바 카마","Nezikin"],["Bava Metzia","בבא מציעא","바바 메치아","Nezikin"],
+["Bava Batra","בבא בתרא","바바 바트라","Nezikin"],["Sanhedrin","סנהדרין","산헤드린","Nezikin"],
+["Makkot","מכות","마코트","Nezikin"],["Shevuot","שבועות","셰부오트","Nezikin"],
+["Avodah Zarah","עבודה זרה","아보다 자라","Nezikin"],["Horayot","הוריות","호라요트","Nezikin"],
+["Zevachim","זבחים","제바힘","Kodashim"],["Menachot","מנחות","메나호트","Kodashim"],
+["Chullin","חולין","훌린","Kodashim"],["Bekhorot","בכורות","베호로트","Kodashim"],
+["Arakhin","ערכין","아라힌","Kodashim"],["Temurah","תמורה","테무라","Kodashim"],
+["Keritot","כריתות","케리토트","Kodashim"],["Meilah","מעילה","메일라","Kodashim"],
+["Tamid","תמיד","타미드","Kodashim"],["Niddah","נדה","니다","Tahorot"]
+];
+var SEDER={Zeraim:"제라임 (씨앗)",Moed:"모에드 (절기)",Nashim:"나심 (여성)",Nezikin:"네지킨 (손해)",Kodashim:"코다심 (성물)",Tahorot:"타호롯 (정결)"};
+
+/* Compare slots. Sefaria candidates are free-license editions only (checked 2026-12-20). */
+var SLOTS=[
+ {id:"sef-he",lang:"he",label:"עברית · Sefaria 히브리어 원문",dir:"rtl"},
+ {id:"sef-en",lang:"en",label:"English · Sefaria 영어",dir:"ltr"},
+ {id:"gb:korean",lang:"ko",label:"한국어 · Korean (GetBible)",dir:"ltr",tanakhOnly:true},
+ {id:"gb:cus",lang:"zh-Hans",label:"中文简体 · Union Simplified (GetBible)",dir:"ltr",tanakhOnly:true},
+ {id:"gb:cut",lang:"zh-Hant",label:"中文繁體 · Union Traditional (GetBible)",dir:"ltr",tanakhOnly:true},
+ {id:"gb:chiunl",lang:"zh",label:"文理 · 聖經 (文理和合) (GetBible)",dir:"ltr",tanakhOnly:true},
+ {id:"gb:japkougo",lang:"ja",label:"日本語 · 口語訳 (GetBible)",dir:"ltr",tanakhOnly:true},
+ {id:"gb:web",lang:"en",label:"English · World English Bible (GetBible)",dir:"ltr",tanakhOnly:true},
+ {id:"gb:codex",lang:"hbo",label:"עברית · Westminster Leningrad Codex (GetBible)",dir:"rtl",tanakhOnly:true},
+ {id:"gb:aleppo",lang:"hbo",label:"עברית · Aleppo Codex (GetBible)",dir:"rtl",tanakhOnly:true}
+];
+var SEF_VERSIONS={
+ tanakh:{he:["hebrew|Miqra according to the Masorah","hebrew|Tanach with Nikkud"],
+         en:["english|The Holy Scriptures: A New Translation (JPS 1917)",
+             "english|Modernized Tanakh - Based on JPS 1917, Edited by Adam Cohn"]},
+ mishnah:{he:["hebrew|Mishnah, ed. Romm, Vilna 1913"],
+          en:["english|Mishnah Yomit by Dr. Joshua Kulp","english|Open Mishnah",
+              "english|Eighteen Treatises from the Mishna"]},
+ talmud:{he:["hebrew|Wikisource Talmud Bavli"],
+         en:["english|Sefaria Community Translation"]}
+};
+function slotById(id){for(var i=0;i<SLOTS.length;i++)if(SLOTS[i].id===id)return SLOTS[i];return SLOTS[0]}
+
+/* ================= state ================= */
+var state={ui:"ko",font:17,collection:"tanakh",book:0,chapter:"1",vFrom:1,vTo:3,rangeOnly:true,
+  slots:["sef-he","sef-en","gb:korean"],favorites:[],recent:[]};
+var cache={};        /* key -> {segments:[{n,text}],versionTitle,license,source,next,prev} or {error} */
+var pending={};
+var gbMeta=null, gbData={};
+var lastQuery="";
+function t(key,vars){var s=(I18N[state.ui]&&I18N[state.ui][key])||I18N.ko[key]||key;
+  if(vars)for(var k in vars)s=s.split("{"+k+"}").join(vars[k]);return s}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var toastTimer=null;
+function toast(msg){var el=$("toast");el.textContent=msg;el.classList.add("on");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("on")},2400)}
+function setStatus(html,isErr){
+  $("status").innerHTML=html||"";
+  $("progress").classList.toggle("on",!!html&&!isErr&&html.indexOf("…")>=0);
+}
+function fetchJSON(url,opts){
+  return fetch(url,opts||{headers:{"Accept":"application/json"}}).then(function(r){
+    if(!r.ok)throw new Error("HTTP "+r.status);return r.json()});
+}
+function stripTags(s){
+  var doc=new DOMParser().parseFromString(String(s||""),"text/html");
+  return ((doc.body&&doc.body.textContent)||"").replace(/\s+/g," ").trim();
+}
+
+/* ================= references ================= */
+function collectionList(){return state.collection==="tanakh"?TANAKH:(state.collection==="mishnah"?MISHNAH:TALMUD)}
+function bookDisplay(idx,collection){
+  collection=collection||state.collection;
+  if(collection==="tanakh"){
+    var b=TANAKH[idx];
+    var name=state.ui==="ko"?b[2]:state.ui==="zh-Hans"?b[3]:state.ui==="zh-Hant"?b[4]:state.ui==="ja"?b[5]:b[0];
+    return name+" · "+b[0]+" · "+b[1];
+  }
+  var list=collection==="mishnah"?MISHNAH:TALMUD, x=list[idx];
+  var short=x[0].replace(/^Mishnah /,"");
+  return (state.ui==="ko"?x[2]+" · ":"")+short+" · "+x[1];
+}
+function bookShort(idx,collection){
+  collection=collection||state.collection;
+  if(collection==="tanakh"){
+    var b=TANAKH[idx];
+    return state.ui==="ko"?b[2]:state.ui==="zh-Hans"?b[3]:state.ui==="zh-Hant"?b[4]:state.ui==="ja"?b[5]:b[0];
+  }
+  var list=collection==="mishnah"?MISHNAH:TALMUD, x=list[idx];
+  return state.ui==="ko"?x[2]:x[0].replace(/^Mishnah /,"");
+}
+function sefRef(){
+  var list=collectionList(), title=list[state.book][0];
+  return title.replace(/ /g,"_")+"."+state.chapter;
+}
+function refLabel(collection,book,chapter,a,b){
+  var name=bookShort(book,collection);
+  if(a==null)return collection==="talmud"?t("dafWord",{book:name,ch:chapter}):t("chapterWord",{book:name,ch:chapter});
+  if(b&&b!==a)return t("rangeWord",{book:name,ch:chapter,a:a,b:b});
+  return t("verseWord",{book:name,ch:chapter,v:a});
+}
+function currentLabel(){
+  return state.rangeOnly?refLabel(state.collection,state.book,state.chapter,state.vFrom,state.vTo)
+    :refLabel(state.collection,state.book,state.chapter,null,null);
+}
+
+/* ================= data loading ================= */
+function flattenSegments(text){
+  var out=[];
+  function walk(x){
+    if(Array.isArray(x)){x.forEach(walk);return}
+    if(typeof x==="string"&&x.trim())out.push(stripTags(x));
+  }
+  walk(text);
+  return out.map(function(s,i){return{n:i+1,text:s}});
+}
+function loadSefaria(slotId){
+  var lang=slotId==="sef-he"?"he":"en";
+  var candidates=SEF_VERSIONS[state.collection][lang];
+  var ref=sefRef();
+  function attempt(i){
+    if(i>=candidates.length)return Promise.resolve({segments:[],empty:true,versionTitle:"",license:""});
+    var url="https://www.sefaria.org/api/v3/texts/"+encodeURIComponent(ref)+
+      "?version="+encodeURIComponent(candidates[i])+"&return_format=text_only";
+    return fetchJSON(url).then(function(d){
+      var v=(d.versions||[])[0];
+      var segs=v?flattenSegments(v.text):[];
+      if(!segs.length)return attempt(i+1);
+      return {segments:segs,versionTitle:v.versionTitle||"",license:v.license||"",
+        source:"Sefaria",next:d.next||null,prev:d.prev||null,heRef:d.heRef||"",ref:d.ref||""};
+    });
+  }
+  return attempt(0);
+}
+function loadGetBible(abbr){
+  function meta(){
+    if(gbMeta)return Promise.resolve(gbMeta);
+    return fetchJSON("https://api.getbible.net/v2/translations.json").then(function(d){gbMeta=d;return d});
+  }
+  return meta().then(function(d){
+    var m=d[abbr];
+    if(!m||!m.url)throw new Error("unknown translation");
+    if(gbData[abbr])return {meta:m,data:gbData[abbr]};
+    return fetchJSON(m.url).then(function(data){gbData[abbr]=data;return{meta:m,data:data}});
+  }).then(function(r){
+    var nr=TANAKH[state.book][6], ch=parseInt(state.chapter,10);
+    var book=null;
+    (r.data.books||[]).forEach(function(b){if(b.nr===nr)book=b});
+    if(!book)return {segments:[],empty:true,versionTitle:r.meta.translation,license:r.meta.distribution_license||""};
+    var chap=null;
+    (book.chapters||[]).forEach(function(c){if(c.chapter===ch)chap=c});
+    if(!chap)return {segments:[],empty:true,versionTitle:r.meta.translation,license:r.meta.distribution_license||""};
+    return {segments:(chap.verses||[]).map(function(v){return{n:v.verse,text:String(v.text||"").trim()}}),
+      versionTitle:r.meta.translation,license:r.meta.distribution_license||"",source:"GetBible"};
+  });
+}
+function cacheKey(slotId){return state.collection+"|"+state.book+"|"+state.chapter+"|"+slotId}
+function ensureSlot(slotId){
+  var slot=slotById(slotId);
+  if(slot.tanakhOnly&&state.collection!=="tanakh")return Promise.resolve(null);
+  var key=cacheKey(slotId);
+  if(cache[key])return Promise.resolve(cache[key]);
+  if(pending[key])return pending[key];
+  setStatus(esc(t("loading")));
+  var p=(slotId.indexOf("gb:")===0?loadGetBible(slotId.slice(3)):loadSefaria(slotId))
+    .then(function(res){
+      cache[key]=res;delete pending[key];
+      if(!Object.keys(pending).length)setStatus("");
+      renderCards();renderLicense();
+      return res;
+    }).catch(function(e){
+      delete pending[key];
+      cache[key]={error:true,segments:[]};
+      setStatus('<span class="err">'+esc(t("loadFail"))+"</span>",true);
+      renderCards();renderLicense();
+      return cache[key];
+    });
+  pending[key]=p;
+  return p;
+}
+function loadAllSlots(){state.slots.forEach(function(id){ensureSlot(id)})}
+
+/* ================= rendering ================= */
+function buildBookSelect(){
+  var list=collectionList(), html="", lastGroup=null;
+  list.forEach(function(x,i){
+    var group=state.collection==="tanakh"?GROUPS[x[8]][state.ui]||GROUPS[x[8]].en
+      :(state.ui==="ko"?"세데르 "+SEDER[x[3]]:"Seder "+x[3]);
+    if(group!==lastGroup){
+      if(lastGroup!==null)html+="</optgroup>";
+      html+='<optgroup label="'+esc(group)+'">';lastGroup=group;
+    }
+    html+='<option value="'+i+'">'+esc(bookDisplay(i))+"</option>";
+  });
+  if(lastGroup!==null)html+="</optgroup>";
+  $("bookSelect").innerHTML=html;
+  $("bookSelect").value=String(state.book);
+}
+function slotOptions(selected){
+  var groups={},order=[];
+  SLOTS.forEach(function(s){
+    var g=s.lang==="he"||s.lang==="hbo"?"עברית Hebrew":s.lang==="en"?"English":
+      s.lang==="ko"?"한국어 Korean":s.lang.indexOf("zh")===0?"中文 Chinese":"日本語 Japanese";
+    if(!groups[g]){groups[g]=[];order.push(g)}
+    groups[g].push(s);
+  });
+  return order.map(function(g){
+    return '<optgroup label="'+esc(g)+'">'+groups[g].map(function(s){
+      return '<option value="'+esc(s.id)+'"'+(s.id===selected?" selected":"")+">"+esc(s.label)+"</option>";
+    }).join("")+"</optgroup>";
+  }).join("");
+}
+function renderCards(){
+  var grid=$("compareGrid");
+  grid.className="compare-grid"+(state.slots.length>1?" multi":"");
+  grid.innerHTML=state.slots.map(function(slotId,idx){
+    var slot=slotById(slotId), key=cacheKey(slotId), data=cache[key], body="";
+    if(slot.tanakhOnly&&state.collection!=="tanakh"){
+      body='<div class="card-empty">'+esc(t("notProvidedTanakhOnly"))+"</div>";
+    }else if(!data){
+      body='<div class="card-empty"><div class="spinner"></div><p>'+esc(t("loading"))+"</p></div>";
+    }else if(data.error){
+      body='<div class="card-empty"><p>'+esc(t("loadFail"))+'</p><button class="btn small" type="button" data-retry="'+
+        esc(slotId)+'">'+esc(t("retry"))+"</button></div>";
+    }else if(!data.segments.length){
+      body='<div class="card-empty">'+esc(t("emptyVersion"))+"</div>";
+    }else{
+      var segs=data.segments.filter(function(s){
+        return !state.rangeOnly||(s.n>=state.vFrom&&s.n<=state.vTo)});
+      if(!segs.length)body='<div class="card-empty">'+esc(t("emptyVersion"))+"</div>";
+      else body='<div class="verses" dir="'+slot.dir+'" lang="'+esc(slot.lang)+'">'+segs.map(function(s){
+        var sel=s.n>=state.vFrom&&s.n<=state.vTo;
+        return '<p class="verse'+(sel?" sel":"")+'" data-verse="'+s.n+'" tabindex="0" role="button"><span class="vn">'+
+          s.n+"</span>"+esc(s.text)+"</p>";
+      }).join("")+"</div>";
+    }
+    var meta=data&&data.versionTitle
+      ?'<span class="badge">'+esc(slot.lang)+"</span><span>"+esc(data.versionTitle)+"</span><span>"+
+        esc(data.license||"")+"</span><span>"+esc(data.source||"")+"</span>"
+      :'<span class="badge">'+esc(slot.lang)+"</span>";
+    return '<article class="card"><div class="card-head"><div class="row">'+
+      '<select data-slot="'+idx+'" aria-label="'+esc(t("translation"))+'">'+slotOptions(slotId)+"</select>"+
+      (state.slots.length>1?'<button class="btn small" type="button" data-remove="'+idx+'">'+esc(t("remove"))+"</button>":"")+
+      '</div><div class="card-meta">'+meta+"</div></div>"+body+"</article>";
+  }).join("");
+  Array.prototype.forEach.call(grid.querySelectorAll("select[data-slot]"),function(sel){
+    sel.onchange=function(){
+      state.slots[+sel.getAttribute("data-slot")]=sel.value;
+      renderAll();ensureSlot(sel.value);
+    };
+  });
+  Array.prototype.forEach.call(grid.querySelectorAll("[data-remove]"),function(btn){
+    btn.onclick=function(){state.slots.splice(+btn.getAttribute("data-remove"),1);renderAll()};
+  });
+  Array.prototype.forEach.call(grid.querySelectorAll("[data-retry]"),function(btn){
+    btn.onclick=function(){
+      delete cache[cacheKey(btn.getAttribute("data-retry"))];
+      renderCards();ensureSlot(btn.getAttribute("data-retry"));
+    };
+  });
+  Array.prototype.forEach.call(grid.querySelectorAll(".verse"),function(el){
+    function pick(){
+      var v=+el.getAttribute("data-verse");
+      state.vFrom=v;state.vTo=v;state.rangeOnly=false;
+      pushRecent();renderAll();
+    }
+    el.onclick=pick;
+    el.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}};
+  });
+}
+function renderLicense(){
+  $("licenseList").innerHTML=state.slots.map(function(slotId){
+    var slot=slotById(slotId), data=cache[cacheKey(slotId)];
+    if(slot.tanakhOnly&&state.collection!=="tanakh")
+      return "<li><b>"+esc(slot.label)+"</b> — "+esc(t("notProvided"))+"</li>";
+    if(!data||!data.versionTitle)return "<li><b>"+esc(slot.label)+"</b> — …</li>";
+    return "<li><b>"+esc(data.versionTitle)+"</b> ("+esc(slot.label)+") — "+esc(data.license||"")+
+      " · "+esc(data.source||"")+"</li>";
+  }).join("");
+  $("sourceLine").innerHTML=esc(t("source"))+
+    ': <a href="https://developers.sefaria.org/reference/get-v3-texts" target="_blank" rel="noopener">Sefaria API</a>'+
+    ' · <a href="https://api.getbible.net/v2/translations.json" target="_blank" rel="noopener">GetBible API</a>';
+}
+function renderAll(){
+  document.querySelectorAll(".tab").forEach(function(tab){
+    tab.setAttribute("aria-selected",tab.getAttribute("data-collection")===state.collection?"true":"false");
+  });
+  $("bookLabel").textContent=state.collection==="tanakh"?t("book"):t("tractate");
+  $("chapterLabel").textContent=state.collection==="talmud"?t("daf"):t("chapter");
+  $("rangeLabel").textContent=state.collection==="tanakh"?t("verseRange"):
+    state.collection==="mishnah"?t("mishnahRange"):t("lineRange");
+  buildBookSelect();
+  $("chapterInput").value=state.chapter;
+  $("chapterInput").inputMode=state.collection==="talmud"?"text":"numeric";
+  $("verseFrom").value=state.vFrom;$("verseTo").value=state.vTo;
+  $("passageTitle").textContent=refLabel(state.collection,state.book,state.chapter,null,null);
+  $("passageSub").textContent=t("selected")+": "+refLabel(state.collection,state.book,state.chapter,state.vFrom,state.vTo)+
+    " · "+collectionList()[state.book][0]+" "+state.chapter;
+  var link=$("sefariaLink");
+  link.href="https://www.sefaria.org/"+encodeURIComponent(sefRef());
+  link.textContent=t("sefariaView");
+  $("addCompareBtn").disabled=state.slots.length>=4;
+  renderCards();renderLicense();renderSide();
+}
+function navigate(collection,book,chapter,vFrom,vTo,rangeOnly){
+  state.collection=collection;state.book=book;state.chapter=String(chapter);
+  if(vFrom!=null){state.vFrom=vFrom;state.vTo=vTo==null?vFrom:vTo;state.rangeOnly=!!rangeOnly}
+  renderAll();loadAllSlots();pushRecent();
+}
+function pushRecent(){
+  var item={collection:state.collection,book:state.book,chapter:state.chapter,
+    vFrom:state.vFrom,vTo:state.vTo,rangeOnly:state.rangeOnly};
+  state.recent=state.recent.filter(function(r){
+    return !(r.collection===item.collection&&r.book===item.book&&r.chapter===item.chapter&&
+      r.vFrom===item.vFrom&&r.vTo===item.vTo)});
+  state.recent.unshift(item);state.recent=state.recent.slice(0,12);
+  renderSide();
+}
+function selectedSegmentText(){
+  for(var i=0;i<state.slots.length;i++){
+    var data=cache[cacheKey(state.slots[i])];
+    if(data&&data.segments){
+      var segs=data.segments.filter(function(s){return s.n>=state.vFrom&&s.n<=state.vTo});
+      if(segs.length)return {slot:state.slots[i],version:data.versionTitle||"",
+        text:segs.map(function(s){return s.n+" "+s.text}).join("\n")};
+    }
+  }
+  return null;
+}
+function renderSide(){
+  $("favList").innerHTML=state.favorites.map(function(f,i){
+    return '<li><button class="go" type="button" data-fav="'+i+'"><b>'+
+      esc(refLabel(f.collection,f.book,f.chapter,f.vFrom,f.vTo))+"</b><span>"+esc(f.text||"")+"</span></button>"+
+      '<button class="del" type="button" data-favdel="'+i+'" aria-label="delete">✕</button></li>';
+  }).join("");
+  $("favEmpty").style.display=state.favorites.length?"none":"";
+  $("recentList").innerHTML=state.recent.map(function(r,i){
+    return '<li><button class="go" type="button" data-recent="'+i+'"><b>'+
+      esc(refLabel(r.collection,r.book,r.chapter,r.vFrom,r.vTo))+"</b><span>"+
+      esc(t(r.collection==="tanakh"?"colTanakhShort":r.collection==="mishnah"?"colMishnahShort":"colTalmudShort"))+
+      "</span></button></li>";
+  }).join("");
+  $("recentEmpty").style.display=state.recent.length?"none":"";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fav]"),function(btn){
+    btn.onclick=function(){var f=state.favorites[+btn.getAttribute("data-fav")];
+      navigate(f.collection,f.book,f.chapter,f.vFrom,f.vTo,true)};
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-favdel]"),function(btn){
+    btn.onclick=function(){state.favorites.splice(+btn.getAttribute("data-favdel"),1);renderSide();toast(t("favRemoved"))};
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-recent]"),function(btn){
+    btn.onclick=function(){var r=state.recent[+btn.getAttribute("data-recent")];
+      navigate(r.collection,r.book,r.chapter,r.vFrom,r.vTo,r.rangeOnly)};
+  });
+}
+
+/* ================= reference parsing ================= */
+function norm(s){return String(s||"").toLowerCase().replace(/[\s\-_'’\.]/g,"")}
+function findInList(list,namesOf,query){
+  var q=norm(query);
+  for(var i=0;i<list.length;i++){
+    var names=namesOf(list[i]);
+    for(var j=0;j<names.length;j++)if(norm(names[j])===q)return i;
+  }
+  return -1;
+}
+function parseReference(raw){
+  var s=String(raw||"").trim();
+  if(!s)return null;
+  var m;
+  /* Talmud daf: Berakhot 2a / 베라호트 2a / 탈무드 베라호트 2a */
+  m=s.match(/^(?:탈무드\s*)?(.+?)\s+(\d{1,3})([ab])\s*(?::\s*(\d+)(?:\s*[-–]\s*(\d+))?)?$/i);
+  if(m){
+    var ti=findInList(TALMUD,function(x){return[x[0],x[1],x[2]]},m[1]);
+    if(ti>=0)return{collection:"talmud",book:ti,chapter:m[2]+m[3].toLowerCase(),
+      vFrom:m[4]?+m[4]:1,vTo:m[5]?+m[5]:(m[4]?+m[4]:1),rangeOnly:!!m[4]};
+  }
+  /* Mishnah: 미슈나 아보트 1:1 / Mishnah Berakhot 1:1 / Pirkei Avot 1:1 */
+  m=s.match(/^(?:미슈나|mishnah|mishna)\s+(.+?)\s+(\d{1,2})(?:\s*[:.]\s*(\d+)(?:\s*[-–]\s*(\d+))?)?$/i);
+  if(m){
+    var mi=findInList(MISHNAH,function(x){return[x[0],x[0].replace(/^Mishnah /,""),x[1],x[2],x[2].split(" (")[0]]},m[1]);
+    if(mi>=0)return{collection:"mishnah",book:mi,chapter:m[2],
+      vFrom:m[3]?+m[3]:1,vTo:m[4]?+m[4]:(m[3]?+m[3]:1),rangeOnly:!!m[3]};
+  }
+  m=s.match(/^(pirkei avot|아보트)\s+(\d{1,2})(?:\s*[:.]\s*(\d+)(?:\s*[-–]\s*(\d+))?)?$/i);
+  if(m){
+    var ai=findInList(MISHNAH,function(x){return[x[0]]},"Pirkei Avot");
+    return{collection:"mishnah",book:ai,chapter:m[2],
+      vFrom:m[3]?+m[3]:1,vTo:m[4]?+m[4]:(m[3]?+m[3]:1),rangeOnly:!!m[3]};
+  }
+  /* Tanakh: 창세기 1:1-3 / Genesis 1:1 / 创世记 1:1 / שמואל א 1:1 */
+  m=s.match(/^(.+?)\s*(\d{1,3})(?:\s*[:.]\s*(\d+)(?:\s*[-–]\s*(\d+))?)?$/);
+  if(m){
+    var bi=findInList(TANAKH,function(x){
+      return[x[0],x[1],x[2],x[3],x[4],x[5],
+        x[0].replace(/^I /,"1 ").replace(/^II /,"2 "),
+        x[0].replace("Song of Songs","Song of Solomon")]},m[1]);
+    if(bi>=0)return{collection:"tanakh",book:bi,chapter:m[2],
+      vFrom:m[3]?+m[3]:1,vTo:m[4]?+m[4]:(m[3]?+m[3]:1),rangeOnly:!!m[3]};
+    /* tractate name with chapter:verse defaults to Mishnah */
+    var mj=findInList(MISHNAH,function(x){return[x[0].replace(/^Mishnah /,""),x[2],x[2].split(" (")[0]]},m[1]);
+    if(mj>=0&&m[3])return{collection:"mishnah",book:mj,chapter:m[2],
+      vFrom:+m[3],vTo:m[4]?+m[4]:+m[3],rangeOnly:true};
+  }
+  return null;
+}
+function parseSefariaRef(ref){
+  /* "Judges 12:13" / "Mishnah Eduyot 4:10" / "Shabbat 31a:2" / "Pirkei Avot 1:1" */
+  var r=parseReference(ref);
+  if(r)return r;
+  var m=String(ref).match(/^(.+?)\s+(\d{1,3})([ab])(?::(\d+))?$/i);
+  if(m){
+    var ti=findInList(TALMUD,function(x){return[x[0]]},m[1]);
+    if(ti>=0)return{collection:"talmud",book:ti,chapter:m[2]+m[3].toLowerCase(),
+      vFrom:m[4]?+m[4]:1,vTo:m[4]?+m[4]:1,rangeOnly:!!m[4]};
+  }
+  return null;
+}
+
+/* ================= keyword search ================= */
+function highlight(text,q){
+  var safe=esc(text), idx=safe.toLowerCase().indexOf(esc(q).toLowerCase());
+  if(idx<0)return safe;
+  return safe.slice(0,idx)+"<mark>"+safe.slice(idx,idx+esc(q).length)+"</mark>"+safe.slice(idx+esc(q).length);
+}
+function showResults(q,items){
+  var panel=$("resultsPanel");
+  panel.classList.add("on");
+  $("resultsTitle").textContent=t("results",{q:q,n:items.length});
+  $("resultsHint").textContent=items.length?t("resultsHint"):t("noResults",{q:q});
+  $("resultList").innerHTML=items.map(function(it,i){
+    return '<button class="result" type="button" data-result="'+i+'"><b>'+esc(it.label)+"</b>"+
+      (it.source?' <span style="color:var(--muted);font-size:12.5px">'+esc(it.source)+"</span>":"")+
+      "<p>"+highlight(it.text,q)+"</p></button>";
+  }).join("");
+  Array.prototype.forEach.call($("resultList").querySelectorAll("[data-result]"),function(btn){
+    btn.onclick=function(){
+      var it=items[+btn.getAttribute("data-result")];
+      if(it.target)navigate(it.target.collection,it.target.book,it.target.chapter,
+        it.target.vFrom,it.target.vTo,true);
+    };
+  });
+  panel.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function sefariaSearch(q,collections){
+  var paths={tanakh:"Tanakh",mishnah:"Mishnah",talmud:"Talmud/Bavli"};
+  var jobs=collections.map(function(c){
+    return fetchJSON("https://www.sefaria.org/api/search-wrapper",{
+      method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({type:"text",query:q,field:"exact",slop:10,size:24,
+        filters:[paths[c]],filter_fields:["path"]})
+    }).then(function(d){
+      var seen={},out=[];
+      ((d.hits&&d.hits.hits)||[]).forEach(function(h){
+        var ref=String(h._id||"").split(" (")[0].trim();
+        if(!ref||seen[ref])return;seen[ref]=1;
+        var target=parseSefariaRef(ref);
+        if(!target)return;
+        var hl=((h.highlight&&h.highlight.exact)||[])[0]||"";
+        out.push({label:refLabel(target.collection,target.book,target.chapter,target.vFrom,target.vTo),
+          text:stripTags(hl),source:"Sefaria · "+ref,target:target});
+      });
+      return out;
+    }).catch(function(){return[]});
+  });
+  return Promise.all(jobs).then(function(lists){
+    var seen={},out=[];
+    lists.forEach(function(list){list.forEach(function(it){
+      var k=it.target.collection+it.target.book+it.target.chapter+":"+it.target.vFrom;
+      if(!seen[k]){seen[k]=1;out.push(it)}
+    })});
+    return out.slice(0,40);
+  });
+}
+function getBibleSearch(q,abbr){
+  /* Search Tanakh books only inside a public-domain GetBible translation. */
+  function meta(){
+    if(gbMeta)return Promise.resolve(gbMeta);
+    return fetchJSON("https://api.getbible.net/v2/translations.json").then(function(d){gbMeta=d;return d});
+  }
+  return meta().then(function(d){
+    var m=d[abbr];if(!m||!m.url)return[];
+    if(gbData[abbr])return{meta:m,data:gbData[abbr]};
+    return fetchJSON(m.url).then(function(data){gbData[abbr]=data;return{meta:m,data:data}});
+  }).then(function(r){
+    if(!r||!r.data)return[];
+    var byNr={};TANAKH.forEach(function(b,i){byNr[b[6]]=i});
+    var out=[],ql=q.toLowerCase();
+    (r.data.books||[]).forEach(function(book){
+      if(!(book.nr in byNr)||out.length>=40)return;
+      (book.chapters||[]).forEach(function(chap){
+        (chap.verses||[]).forEach(function(v){
+          if(out.length<40&&String(v.text||"").toLowerCase().indexOf(ql)>=0){
+            var idx=byNr[book.nr];
+            out.push({label:refLabel("tanakh",idx,String(chap.chapter),v.verse,v.verse),
+              text:String(v.text).trim(),source:"GetBible · "+r.meta.translation,
+              target:{collection:"tanakh",book:idx,chapter:String(chap.chapter),
+                vFrom:v.verse,vTo:v.verse,rangeOnly:true}});
+          }
+        });
+      });
+    });
+    return out;
+  }).catch(function(){return[]});
+}
+function doSearch(q){
+  q=String(q||"").trim();
+  if(!q)return;
+  lastQuery=q;
+  var ref=parseReference(q);
+  if(ref){$("resultsPanel").classList.remove("on");
+    navigate(ref.collection,ref.book,ref.chapter,ref.vFrom,ref.vTo,ref.rangeOnly);return}
+  var scope=$("scopeSelect").value;
+  var collections=scope==="all"?["tanakh","mishnah","talmud"]:
+    scope==="current"?[state.collection]:[scope];
+  setStatus(esc(t("searching")));
+  var jobs=[];
+  if(/[\uAC00-\uD7A3]/.test(q)&&collections.indexOf("tanakh")>=0)jobs.push(getBibleSearch(q,"korean"));
+  else if(/[\u4E00-\u9FFF]/.test(q)&&collections.indexOf("tanakh")>=0)
+    jobs.push(getBibleSearch(q,state.ui==="zh-Hant"?"cut":"cus"));
+  jobs.push(sefariaSearch(q,collections));
+  Promise.all(jobs).then(function(lists){
+    setStatus("");
+    var out=[];lists.forEach(function(l){out=out.concat(l)});
+    showResults(q,out.slice(0,40));
+  }).catch(function(){
+    setStatus('<span class="err">'+esc(t("loadFail"))+"</span>",true);
+  });
+}
+
+/* ================= prev / next ================= */
+function stepChapter(dir){
+  if(state.collection==="tanakh"){
+    var ch=parseInt(state.chapter,10)+dir, max=TANAKH[state.book][7];
+    if(ch<1){if(state.book===0)return;state.book--;ch=TANAKH[state.book][7]}
+    else if(ch>max){if(state.book>=TANAKH.length-1)return;state.book++;ch=1}
+    navigate("tanakh",state.book,String(ch),1,1,false);
+    return;
+  }
+  /* Mishnah / Talmud: use Sefaria next/prev from a loaded slot, else step locally. */
+  var data=cache[cacheKey("sef-he")]||cache[cacheKey("sef-en")];
+  var ref=data?(dir>0?data.next:data.prev):null;
+  if(ref){
+    var target=parseSefariaRef(ref);
+    if(target){navigate(target.collection,target.book,target.chapter,1,1,false);return}
+  }
+  if(state.collection==="mishnah"){
+    var c=parseInt(state.chapter,10)+dir;
+    if(c<1)return;
+    navigate("mishnah",state.book,String(c),1,1,false);
+  }else{
+    var m=String(state.chapter).match(/^(\d+)([ab])$/);
+    if(!m)return;
+    var n=+m[1], side=m[2];
+    if(dir>0){if(side==="a")side="b";else{n++;side="a"}}
+    else{if(side==="b")side="a";else{n--;side="b"}}
+    if(n<2)return;
+    navigate("talmud",state.book,n+side,1,1,false);
+  }
+}
+
+/* ================= UI wiring ================= */
+function applyI18n(){
+  document.documentElement.lang=state.ui;
+  document.title=t("title");
+  $("uiLangLabel").textContent=t("uiLang");
+  $("fontLabel").textContent=t("font");
+  $("title").textContent=t("title");
+  $("subtitle").textContent=t("subtitle");
+  $("searchInput").placeholder=t("searchPh");
+  $("searchBtn").textContent=t("search");
+  $("examplesLabel").textContent=t("examples");
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    el.textContent=t(el.getAttribute("data-i18n"));
+  });
+  $("includedList").innerHTML=t("included").map(function(s){return"<li>"+esc(s)+"</li>"}).join("");
+  $("excludedList").innerHTML=t("excluded").map(function(s){return"<li>"+esc(s)+"</li>"}).join("");
+  $("footerNote").textContent=t("footer");
+  document.documentElement.style.setProperty("--verse-size",state.font+"px");
+  renderAll();renderSide();
+}
+function init(){
+  $("uiLang").value=state.ui;
+  $("uiLang").onchange=function(){state.ui=this.value;applyI18n()};
+  $("fontMinus").onclick=function(){state.font=Math.max(14,state.font-1);
+    document.documentElement.style.setProperty("--verse-size",state.font+"px")};
+  $("fontPlus").onclick=function(){state.font=Math.min(24,state.font+1);
+    document.documentElement.style.setProperty("--verse-size",state.font+"px")};
+  document.querySelectorAll(".tab").forEach(function(tab){
+    tab.onclick=function(){
+      var c=tab.getAttribute("data-collection");
+      if(c===state.collection)return;
+      if(c==="tanakh")navigate("tanakh",0,"1",1,3,true);
+      else if(c==="mishnah")navigate("mishnah",0,"1",1,1,true);
+      else navigate("talmud",0,"2a",1,1,false);
+    };
+  });
+  $("bookSelect").onchange=function(){
+    var idx=+this.value;
+    navigate(state.collection,idx,state.collection==="talmud"?"2a":"1",1,state.collection==="tanakh"?3:1,true);
+  };
+  $("goBtn").onclick=function(){
+    var ch=$("chapterInput").value.trim();
+    if(state.collection==="talmud"){
+      if(!/^\d{1,3}[ab]$/i.test(ch)){toast(t("daf"));return}
+      ch=ch.toLowerCase();
+    }else{
+      var n=parseInt(ch,10);
+      if(!n||n<1){toast(t("chapter"));return}
+      if(state.collection==="tanakh")n=Math.min(n,TANAKH[state.book][7]);
+      ch=String(n);
+    }
+    navigate(state.collection,state.book,ch,state.vFrom,state.vTo,state.rangeOnly);
+  };
+  $("chapterInput").addEventListener("keydown",function(e){if(e.key==="Enter")$("goBtn").click()});
+  $("rangeBtn").onclick=function(){
+    var a=Math.max(1,parseInt($("verseFrom").value,10)||1);
+    var b=Math.max(a,parseInt($("verseTo").value,10)||a);
+    state.vFrom=a;state.vTo=b;state.rangeOnly=true;
+    pushRecent();renderAll();
+  };
+  $("wholeBtn").onclick=function(){state.rangeOnly=false;renderAll()};
+  $("prevBtn").onclick=function(){stepChapter(-1)};
+  $("nextBtn").onclick=function(){stepChapter(1)};
+  $("addCompareBtn").onclick=function(){
+    if(state.slots.length>=4){toast(t("maxCompare"));return}
+    var next=SLOTS.filter(function(s){return state.slots.indexOf(s.id)<0})[0];
+    if(next){state.slots.push(next.id);renderAll();ensureSlot(next.id)}
+  };
+  $("copyBtn").onclick=function(){
+    var sel=selectedSegmentText();
+    if(!sel){toast(t("copyFail"));return}
+    var text=currentLabel()+"\n"+sel.text+(sel.version?"\n— "+sel.version:"");
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){toast(t("copied"))},
+        function(){toast(t("copyFail"))});
+    }else{
+      var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+      ta.select();try{document.execCommand("copy");toast(t("copied"))}catch(e){toast(t("copyFail"))}
+      document.body.removeChild(ta);
+    }
+  };
+  $("favBtn").onclick=function(){
+    var sel=selectedSegmentText();
+    var exists=state.favorites.some(function(f){
+      return f.collection===state.collection&&f.book===state.book&&f.chapter===state.chapter&&
+        f.vFrom===state.vFrom&&f.vTo===state.vTo});
+    if(exists){toast(t("favAdded"));return}
+    state.favorites.unshift({collection:state.collection,book:state.book,chapter:state.chapter,
+      vFrom:state.vFrom,vTo:state.vTo,text:sel?sel.text:""});
+    renderSide();toast(t("favAdded"));
+  };
+  $("searchForm").onsubmit=function(e){e.preventDefault();doSearch($("searchInput").value)};
+  document.querySelectorAll("[data-example]").forEach(function(chip){
+    chip.onclick=function(){
+      $("searchInput").value=chip.getAttribute("data-example");
+      doSearch(chip.getAttribute("data-example"));
+    };
+  });
+  $("scopeSelect").onchange=function(){if(lastQuery&&$("resultsPanel").classList.contains("on"))doSearch(lastQuery)};
+  $("closeResultsBtn").onclick=function(){$("resultsPanel").classList.remove("on")};
+  applyI18n();
+  loadAllSlots();
+  pushRecent();
+}
+init();
+</script>
+</body>
+</html>
