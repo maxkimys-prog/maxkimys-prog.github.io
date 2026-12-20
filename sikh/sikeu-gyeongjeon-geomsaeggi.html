@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="google-adsense-account" content="ca-pub-1898595208920165">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1898595208920165" crossorigin="anonymous"></script>
+<link rel="icon" href="data:,">
+<title>시크 경전 검색기 — 구루 그란트 사히브</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Serif+Gurmukhi:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fb; --panel:#ffffff; --ink:#16213b; --muted:#5b6a8c; --line:#d9e0ef;
+  --navy:#14264f; --navy2:#0d1a38; --orange:#e87722; --orange-soft:#fff1e4;
+  --gold:#c9971c; --chip:#eef2fb; --good:#177245; --shadow:0 10px 30px rgba(20,38,79,.10);
+  --verse-size:1.08rem;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b1224;--panel:#131e38;--ink:#eef2ff;--muted:#a7b4d4;--line:#2a3a63;
+  --navy:#1b2f5e;--navy2:#0d1a38;--orange:#ff9a3d;--orange-soft:#33220f;--chip:#1c2b52;--shadow:0 10px 30px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,select,input{min-height:2.5rem;font:inherit}
+button{cursor:pointer}
+a{color:var(--orange)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 48px}
+
+/* hero */
+.hero{background:linear-gradient(150deg,var(--navy2),var(--navy) 58%,#27407c);color:#fff;
+  padding:34px 0 26px;border-bottom:5px solid var(--orange)}
+.hero .wrap{padding-bottom:0}
+.hero-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.khanda{font-size:2rem;line-height:1;color:#ffb26b}
+.hero h1{margin:8px 0 4px;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(1.7rem,5vw,2.7rem);line-height:1.15}
+.hero .sub{color:#c9d6f5;max-width:760px;margin:0}
+.mool{margin-top:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);
+  border-radius:16px;padding:18px}
+.mool .g{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Serif Gurmukhi","Noto Sans Gurmukhi",sans-serif;font-size:clamp(1.25rem,4.4vw,1.9rem);line-height:1.7}
+.mool .t{color:#ffd9b8;margin-top:6px}
+.mool .k{color:#e7edff;margin-top:4px}
+.langbar{display:flex;gap:6px;flex-wrap:wrap}
+.langbar button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);
+  border-radius:999px;padding:6px 14px;min-height:36px}
+.langbar button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);font-weight:700}
+
+/* ad + coupang */
+.ad-slot{margin:18px 0;border:1.5px dashed var(--line);border-radius:14px;background:var(--panel);
+  min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted)}
+.ad-slot .ad-label{font-size:.72rem;font-weight:700;letter-spacing:.18em;border:1px solid var(--line);
+  border-radius:999px;padding:2px 10px;color:var(--muted)}
+.ad-slot .ad-note{font-size:.85rem}
+.coupang{margin:18px 0;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:18px;box-shadow:var(--shadow)}
+.coupang h2{margin:0 0 6px;font-size:1.05rem}
+.coupang p{margin:4px 0;color:var(--muted);font-size:.92rem}
+.coupang .disclosure{color:var(--ink);font-weight:600}
+.coupang .product-link{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;
+  margin-top:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);
+  color:var(--ink);text-decoration:none;font-weight:700}
+.coupang .product-link:hover{border-color:var(--orange)}
+.coupang .product-link .go{color:var(--orange);white-space:nowrap}
+
+/* panels */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0;box-shadow:var(--shadow)}
+.panel h2{margin:0 0 12px;font-size:1.2rem}
+.search-row{display:flex;gap:8px;flex-wrap:wrap}
+.search-row input[type="search"]{flex:1 1 240px;border:1.5px solid var(--line);border-radius:12px;
+  padding:10px 14px;background:var(--bg);color:var(--ink);font-size:1.05rem}
+.search-row select{border:1.5px solid var(--line);border-radius:12px;padding:8px;background:var(--bg);color:var(--ink)}
+.btn{background:var(--orange);color:#fff;border:0;border-radius:12px;padding:10px 20px;font-weight:700;min-height:44px}
+.btn.secondary{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{background:var(--orange-soft);border:1px solid var(--orange);color:var(--ink);
+  border-radius:999px;padding:6px 14px;min-height:36px}
+.hint{color:var(--muted);font-size:.9rem;margin:10px 0 0}
+.status{margin:12px 0 0;font-weight:600}
+.status.err{color:#c0392b}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.toolbar .spacer{flex:1}
+.ang-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ang-nav input{width:110px;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg);color:var(--ink)}
+.layers{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.layers label{display:inline-flex;align-items:center;gap:7px;background:var(--chip);border:1px solid var(--line);
+  border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.layers input{width:18px;height:18px;min-height:0;accent-color:var(--orange)}
+.layers select{border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);min-height:36px}
+
+.verse{border-top:1px solid var(--line);padding:14px 6px;border-radius:10px}
+.verse:first-of-type{border-top:0}
+.verse.hl{background:var(--orange-soft);outline:2px solid var(--orange)}
+.verse .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:.85rem;margin-bottom:6px}
+.verse .meta .ref{font-weight:800;color:var(--orange)}
+.verse .actions{margin-left:auto;display:flex;gap:6px}
+.icon-btn{background:var(--chip);border:1px solid var(--line);color:var(--ink);border-radius:10px;
+  min-width:40px;min-height:40px;padding:6px 10px;font-size:.9rem}
+.icon-btn[aria-pressed="true"]{background:var(--orange);color:#fff;border-color:var(--orange)}
+.layer-g{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Serif Gurmukhi","Noto Sans Gurmukhi",sans-serif;font-size:calc(var(--verse-size)*1.22);line-height:1.75;font-weight:600}
+.layer-t{color:var(--muted);font-style:italic;font-size:var(--verse-size)}
+.layer-x{font-size:var(--verse-size);margin-top:3px}
+.layer-x .tag,.layer-t .tag{display:inline-block;font-style:normal;font-size:.72rem;font-weight:800;letter-spacing:.06em;
+  background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-right:8px;vertical-align:2px;color:var(--muted)}
+.result{cursor:pointer}
+.result:hover{background:var(--chip)}
+.pager{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.pager[hidden]{display:none}
+
+.compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.compare-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
+.compare-card h3{margin:0 0 8px;font-size:.92rem;color:var(--orange)}
+.compare-card .layer-g{font-size:1.2rem}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.two-col{grid-template-columns:1fr}}
+.mini-list{list-style:none;margin:0;padding:0}
+.mini-list li{border-top:1px solid var(--line)}
+.mini-list button{width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:10px 4px;min-height:44px}
+.mini-list .ref{color:var(--orange);font-weight:800;margin-right:8px}
+.empty{color:var(--muted)}
+.scope p,.scope li{color:var(--muted)}
+.scope strong{color:var(--ink)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--navy);color:#fff;padding:10px 20px;border-radius:999px;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="khanda" aria-hidden="true">☬</div>
+      <nav class="langbar" id="langbar" aria-label="UI language"></nav>
+    </div>
+    <h1 data-i18n="title">시크 경전 검색기</h1>
+    <p class="sub" data-i18n="subtitle">스리 구루 그란트 사히브 전용 — 펀자브어(구르무키) 원문 전체 1,430앙을 검색하고, 같은 구절을 언어별로 나란히 비교합니다.</p>
+    <div class="mool">
+      <div class="g" lang="pa">ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ ਨਿਰਭਉ ਨਿਰਵੈਰੁ ਅਕਾਲ ਮੂਰਤਿ ਅਜੂਨੀ ਸੈਭੰ ਗੁਰ ਪ੍ਰਸਾਦਿ ॥</div>
+      <div class="t">ikOankaar sat naam karataa purakh nirabhau niravair akaal moorat ajoonee saibha(n) gur prasaadh</div>
+      <div class="k" data-i18n="mool">유일하신 창조주, 그 이름은 진리이시다. 두려움이 없고 원한이 없으며, 죽음을 초월하고 태어나지 않으시며 스스로 존재하시고, 구루의 은혜로 알려지신다. — 물 만타르 (앙 1)</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="ad-slot" aria-label="광고"><span class="ad-label">광고</span><span class="ad-note" data-i18n="adNote">광고 자리 (상단)</span></div>
+
+  <!-- SEARCH -->
+  <section class="panel" id="searchPanel">
+    <h2 data-i18n="searchTitle">구절 검색</h2>
+    <form class="search-row" id="searchForm">
+      <input type="search" id="q" autocomplete="off" data-i18n-ph="searchPh" placeholder="예: truth · ਸਤਿ · ssnh · 진리 · 真理 · 真理">
+      <select id="mode" aria-label="search mode">
+        <option value="auto" data-i18n="modeAuto">자동 판별</option>
+        <option value="en" data-i18n="modeEn">영어 번역</option>
+        <option value="pa" data-i18n="modePa">구르무키 원문 단어</option>
+        <option value="fl-en" data-i18n="modeFlEn">로마자 첫 글자</option>
+        <option value="fl-pa" data-i18n="modeFlPa">구르무키 첫 글자</option>
+      </select>
+      <button class="btn" type="submit" data-i18n="searchBtn">검색</button>
+    </form>
+    <div class="chips" id="chips"></div>
+    <p class="hint" data-i18n="searchHint">한국어·중국어·일본어 핵심 단어는 영어 번역 검색어로 바꿔 찾고, 앙 1 자체 번역에서도 함께 찾습니다. 로마자 첫 글자 검색은 각 단어의 첫 글자를 이어 입력합니다 (예: 소차이 소치… → ssnh).</p>
+    <p class="status" id="searchStatus" role="status"></p>
+    <div id="localResults"></div>
+    <div id="results"></div>
+    <div class="pager" id="pager" hidden>
+      <button class="btn secondary" id="prevPage" data-i18n="prev">이전</button>
+      <span id="pageInfo"></span>
+      <button class="btn secondary" id="nextPage" data-i18n="next">다음</button>
+    </div>
+  </section>
+
+  <!-- READER -->
+  <section class="panel" id="readerPanel">
+    <h2 id="readerTitle" data-i18n="readerTitle">앙 읽기</h2>
+    <div class="toolbar">
+      <div class="ang-nav">
+        <button class="btn secondary" id="prevAng">←</button>
+        <input id="angInput" inputmode="numeric" aria-label="ang" placeholder="1–1430">
+        <button class="btn secondary" id="goAng" data-i18n="go">이동</button>
+        <button class="btn secondary" id="nextAng">→</button>
+      </div>
+      <div class="ang-nav">
+        <input id="refInput" aria-label="ang:line" placeholder="앙:행 예 1:5" style="width:130px">
+        <button class="btn secondary" id="goRef" data-i18n="goVerse">구절 이동</button>
+      </div>
+      <span class="spacer"></span>
+      <button class="btn ghost" id="randomBtn" data-i18n="random">무작위 샤바드</button>
+      <button class="btn ghost" id="hukamBtn" data-i18n="hukam">오늘의 후캄나마</button>
+    </div>
+    <div class="toolbar" style="margin-top:0">
+      <span data-i18n="fontSize">글자 크기</span>
+      <button class="icon-btn" id="fontDown" aria-label="smaller">A−</button>
+      <button class="icon-btn" id="fontUp" aria-label="larger">A+</button>
+      <span class="spacer"></span>
+      <button class="btn ghost" id="copyAng" data-i18n="copyAng">이 앙 복사</button>
+    </div>
+    <div class="layers" id="layers"></div>
+    <p class="status" id="readerStatus" role="status"></p>
+    <div id="reader"></div>
+  </section>
+
+  <div class="ad-slot" aria-label="광고"><span class="ad-label">광고</span><span class="ad-note" data-i18n="adNote2">광고 자리 (본문 아래)</span></div>
+
+  <!-- COMPARE -->
+  <section class="panel" id="comparePanel">
+    <h2 data-i18n="compareTitle">언어별 비교</h2>
+    <p class="hint" id="compareHint" data-i18n="compareHint">구절을 누르면 원문·음역·번역을 언어별로 나란히 보여줍니다.</p>
+    <div id="compare"></div>
+  </section>
+
+  <!-- FAVORITES / RECENT -->
+  <div class="two-col">
+    <section class="panel">
+      <h2 data-i18n="favTitle">즐겨찾기</h2>
+      <p class="hint" data-i18n="sessionNote">이 화면을 여는 동안만 유지됩니다.</p>
+      <ul class="mini-list" id="favList"></ul>
+    </section>
+    <section class="panel">
+      <h2 data-i18n="recentTitle">최근 본 구절</h2>
+      <p class="hint" data-i18n="sessionNote">이 화면을 여는 동안만 유지됩니다.</p>
+      <ul class="mini-list" id="recentList"></ul>
+    </section>
+  </div>
+
+  <!-- COUPANG -->
+  <section class="coupang">
+    <h2 data-i18n="coupangTitle">쿠팡 파트너스 추천</h2>
+    <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <a class="product-link" href="https://link.coupang.com/a/jDFdERSS3U" target="_blank" rel="nofollow sponsored noopener"><span>The Guru Granth Sahib (Volume - 5) Paperback</span><span class="go">쿠팡에서 보기 →</span></a>
+  </section>
+
+  <!-- SCOPE / SOURCE / LICENSE -->
+  <section class="panel scope">
+    <h2 data-i18n="scopeTitle">수록 범위 · 출처 · 라이선스</h2>
+    <div id="scopeBody"></div>
+  </section>
+
+  <div class="ad-slot" aria-label="광고"><span class="ad-label">광고</span><span class="ad-note" data-i18n="adNote3">광고 자리 (하단)</span></div>
+
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+var API="https://api.banidb.com/v2";
+
+/* ---------- own translations: Ang 1 (verseId 1-23), translated for this site ---------- */
+var OWN={
+1:{ko:"유일하신 창조주, 그 이름은 진리이시다. 창조하시는 분, 두려움이 없고 원한이 없으며, 죽음을 초월한 형상, 태어나지 않으시고 스스로 존재하시며, 구루의 은혜로 알려지신다.",
+"zh-Hans":"唯一造物主，其名即真理。祂是创造者，无畏无恨，超越死亡，未曾诞生，自存自在，借古鲁的恩典而被认识。",
+"zh-Hant":"唯一造物主，其名即真理。祂是創造者，無畏無恨，超越死亡，未曾誕生，自存自在，藉古魯的恩典而被認識。",
+ja:"唯一の創造主、その名は真理である。造り主であり、恐れも憎しみもなく、死を超えた姿、誕生せず、自ら存在し、グルーの恵みによって知られる。"},
+2:{ko:"읍조리고 명상하라 (작품명 ‘자프’)", "zh-Hans":"诵念与冥想（篇名《贾普》）","zh-Hant":"誦念與冥想（篇名《賈普》）",ja:"唱え、瞑想せよ（作品名『ジャプ』）"},
+3:{ko:"태초에도 진리이셨고, 시대마다 진리이셨다.","zh-Hans":"太初祂是真理，历代祂是真理。","zh-Hant":"太初祂是真理，歷代祂是真理。",ja:"太初にも真理であり、時代ごとに真理であった。"},
+4:{ko:"지금도 진리이시며, 오 나낙이여, 영원히 진리이실 것이다. ॥1॥","zh-Hans":"如今祂仍是真理；哦，那纳克，祂永远是真理。॥1॥","zh-Hant":"如今祂仍是真理；哦，那納克，祂永遠是真理。॥1॥",ja:"今も真理であり、おおナーナク、永遠に真理であろう。॥1॥"},
+5:{ko:"아무리 생각해도 생각만으로는 닿을 수 없고, 수십만 번 생각해도 마찬가지다.","zh-Hans":"纵然思索千百遍，仅凭思索也无法抵达祂。","zh-Hant":"縱然思索千百遍，僅憑思索也無法抵達祂。",ja:"いくら考えても、思考だけでは届かず、幾十万回考えても同じである。"},
+6:{ko:"침묵을 지켜도 내면의 침묵은 얻어지지 않고, 깊이 몰입해 있어도 마찬가지다.","zh-Hans":"保持沉默也得不到内心的寂静，深深专注亦然。","zh-Hant":"保持沉默也得不到內心的寂靜，深深專注亦然。",ja:"沈黙を守っても内なる静けさは得られず、深く没入していても同じである。"},
+7:{ko:"굶주린 이의 굶주림은, 세상의 재물을 산더미처럼 쌓아도 가라앉지 않는다.","zh-Hans":"饥饿者的饥渴，堆积如山的世间财物也无法平息。","zh-Hant":"飢餓者的飢渴，堆積如山的世間財物也無法平息。",ja:"飢えた者の飢えは、世の財を山と積んでも静まらない。"},
+8:{ko:"수십만 가지 영리한 꾀가 있어도, 어느 하나도 끝까지 함께 가지 못한다.","zh-Hans":"纵有千百种机巧，没有一种能陪你走到最后。","zh-Hant":"縱有千百種機巧，沒有一種能陪你走到最後。",ja:"幾十万の巧みな策があっても、どれ一つ最後まで共には行けない。"},
+9:{ko:"그렇다면 어떻게 진실한 사람이 될 수 있는가? 거짓의 장막은 어떻게 찢어지는가?","zh-Hans":"那么，人怎样才能成为真实的人？虚假的帷幕怎样才能被撕破？","zh-Hant":"那麼，人怎樣才能成為真實的人？虛假的帷幕怎樣才能被撕破？",ja:"では、どうすれば真実の人になれるのか。偽りの幕はどう破れるのか。"},
+10:{ko:"오 나낙이여, 그분의 뜻(후캄)대로 행하며 살아가라고 기록되어 있다. ॥1॥","zh-Hans":"哦，那纳克，经上记着：当顺从祂的旨意（胡卡姆）而行。॥1॥","zh-Hant":"哦，那納克，經上記著：當順從祂的旨意（胡卡姆）而行。॥1॥",ja:"おおナーナク、御心（フカム）に従って歩めと記されている。॥1॥"},
+11:{ko:"그분의 명으로 형상들이 생겨나나, 그 명은 말로 다 설명할 수 없다.","zh-Hans":"因祂的命令，形体得以形成；祂的命令无法言说。","zh-Hant":"因祂的命令，形體得以形成；祂的命令無法言說。",ja:"御命令によって形あるものが生じるが、その命令は言葉では尽くせない。"},
+12:{ko:"그분의 명으로 생명들이 생겨나고, 그 명으로 영광과 위대함을 얻는다.","zh-Hans":"因祂的命令，生命得以诞生；因祂的命令，得荣耀与伟大。","zh-Hant":"因祂的命令，生命得以誕生；因祂的命令，得榮耀與偉大。",ja:"御命令によって命が生じ、御命令によって栄光と偉大さを得る。"},
+13:{ko:"그분의 명으로 어떤 이는 높고 어떤 이는 낮으며, 기록된 명대로 고통과 기쁨을 받는다.","zh-Hans":"因祂的命令，有人高贵有人卑微；按所记的命令，承受痛苦与喜乐。","zh-Hant":"因祂的命令，有人高貴有人卑微；按所記的命令，承受痛苦與喜樂。",ja:"御命令によって高い者と低い者があり、記された命令のままに苦と楽を受ける。"},
+14:{ko:"어떤 이는 그 명으로 복과 용서를 받고, 어떤 이는 영원히 헤매게 된다.","zh-Hans":"有人因祂的命令得福与赦免，有人因祂的命令永远漂泊。","zh-Hant":"有人因祂的命令得福與赦免，有人因祂的命令永遠漂泊。",ja:"ある者は御命令により祝福と赦しを受け、ある者は永遠にさまよう。"},
+15:{ko:"모든 이가 그 명 안에 있고, 그 명 밖에 있는 이는 아무도 없다.","zh-Hans":"一切都在祂的命令之内，无人在其命令之外。","zh-Hant":"一切都在祂的命令之內，無人在其命令之外。",ja:"すべては御命令の内側にあり、その外にいる者は誰もいない。"},
+16:{ko:"오 나낙이여, 그 명을 깨달은 이는 자아(하우마이)를 내세워 말하지 않는다. ॥2॥","zh-Hans":"哦，那纳克，领悟祂命令的人，不再以自我（豪迈）说话。॥2॥","zh-Hant":"哦，那納克，領悟祂命令的人，不再以自我（豪邁）說話。॥2॥",ja:"おおナーナク、御命令を悟った者は、自我（ハウマイ）を語らない。॥2॥"},
+17:{ko:"어떤 이는 그분의 능력을 노래한다 — 그 능력을 누가 지녔는가?","zh-Hans":"有人歌唱祂的大能——谁拥有那大能呢？","zh-Hant":"有人歌唱祂的大能——誰擁有那大能呢？",ja:"ある者は御力を歌う。その力を誰が持つというのか。"},
+18:{ko:"어떤 이는 그분의 선물을 노래하며, 그 징표를 알아본다.","zh-Hans":"有人歌唱祂的恩赐，并认出祂的印记。","zh-Hant":"有人歌唱祂的恩賜，並認出祂的印記。",ja:"ある者は御恵みを歌い、そのしるしを見分ける。"},
+19:{ko:"어떤 이는 그분의 덕과 위대함과 아름다움을 노래한다.","zh-Hans":"有人歌唱祂的美德、伟大与美好。","zh-Hant":"有人歌唱祂的美德、偉大與美好。",ja:"ある者は御徳と偉大さと美しさを歌う。"},
+20:{ko:"어떤 이는 어려운 철학적 탐구를 통해 얻은 그분에 대한 지식을 노래한다.","zh-Hans":"有人歌唱借艰深哲学探究而得的、关于祂的知识。","zh-Hant":"有人歌唱藉艱深哲學探究而得的、關於祂的知識。",ja:"ある者は、難しい哲学的探究によって得た御方についての知識を歌う。"},
+21:{ko:"어떤 이는 그분이 몸을 빚으시고 다시 흙으로 돌리신다고 노래한다.","zh-Hans":"有人歌唱：祂塑造身体，又使之归于尘土。","zh-Hant":"有人歌唱：祂塑造身體，又使之歸於塵土。",ja:"ある者は、御方が体を形作り、再び塵に帰すと歌う。"},
+22:{ko:"어떤 이는 그분이 생명을 거두시고 다시 돌려주신다고 노래한다.","zh-Hans":"有人歌唱：祂取走生命，又将其归还。","zh-Hant":"有人歌唱：祂取走生命，又將其歸還。",ja:"ある者は、御方が命を取り、再び与えると歌う。"},
+23:{ko:"어떤 이는 그분이 아주 멀리 계신 것처럼 보인다고 노래한다.","zh-Hans":"有人歌唱：祂似乎离人非常遥远。","zh-Hant":"有人歌唱：祂似乎離人非常遙遠。",ja:"ある者は、御方がはるか遠くにおられるように見えると歌う。"}
+};
+
+/* keyword mapping ko/zh/ja -> English search term */
+var KEYMAP={
+"진리":"truth","사랑":"love","두려움":"fear","원한":"hatred","이름":"name","구루":"guru","마음":"mind",
+"빛":"light","평화":"peace","자비":"mercy","죽음":"death","삶":"life","겸손":"humility","봉사":"service",
+"은혜":"grace","창조주":"creator","영혼":"soul","고통":"pain","기쁨":"joy","자아":"ego","명상":"meditate",
+"노래":"sing","물":"water","불":"fire","대지":"earth","하늘":"sky","왕":"king","친구":"friend","어머니":"mother",
+"真理":"truth","爱":"love","愛":"love","恐惧":"fear","恐懼":"fear","名字":"name","古鲁":"guru","古魯":"guru",
+"心":"mind","光":"light","和平":"peace","慈悲":"mercy","死亡":"death","生命":"life","谦卑":"humility","謙卑":"humility",
+"恩典":"grace","造物主":"creator","灵魂":"soul","靈魂":"soul","痛苦":"pain","喜乐":"joy","喜樂":"joy","自我":"ego",
+"真実":"truth","愛":"love","恐れ":"fear","名前":"name","グルー":"guru","心":"mind","光":"light","平和":"peace",
+"慈悲":"mercy","死":"death","命":"life","謙虚":"humility","恵み":"grace","創造主":"creator","魂":"soul","苦しみ":"pain","喜び":"joy"
+};
+
+/* ---------- i18n ---------- */
+var LANGS=[["ko","한국어"],["en","English"],["zh-Hans","中文简体"],["zh-Hant","中文繁體"],["ja","日本語"]];
+var I18N={
+ko:{title:"시크 경전 검색기",subtitle:"스리 구루 그란트 사히브 전용 — 펀자브어(구르무키) 원문 전체 1,430앙을 검색하고, 같은 구절을 언어별로 나란히 비교합니다.",
+mool:"유일하신 창조주, 그 이름은 진리이시다. 두려움이 없고 원한이 없으며, 죽음을 초월하고 태어나지 않으시며 스스로 존재하시고, 구루의 은혜로 알려지신다. — 물 만타르 (앙 1)",
+adNote:"광고 자리 (상단)",adNote2:"광고 자리 (본문 아래)",adNote3:"광고 자리 (하단)",
+searchTitle:"구절 검색",searchPh:"예: truth · ਸਤਿ · ssnh · 진리 · 真理",modeAuto:"자동 판별",modeEn:"영어 번역",modePa:"구르무키 원문 단어",modeFlEn:"로마자 첫 글자",modeFlPa:"구르무키 첫 글자",searchBtn:"검색",
+searchHint:"한국어·중국어·일본어 핵심 단어는 영어 번역 검색어로 바꿔 찾고, 앙 1 자체 번역에서도 함께 찾습니다. 로마자 첫 글자 검색은 각 단어의 첫 글자를 이어 입력합니다 (예: 소차이 소치… → ssnh).",
+prev:"이전",next:"다음",readerTitle:"앙 읽기",go:"이동",goVerse:"구절 이동",random:"무작위 샤바드",hukam:"오늘의 후캄나마",
+fontSize:"글자 크기",copyAng:"이 앙 복사",compareTitle:"언어별 비교",compareHint:"구절을 누르면 원문·음역·번역을 언어별로 나란히 보여줍니다.",
+favTitle:"즐겨찾기",recentTitle:"최근 본 구절",sessionNote:"이 화면을 여는 동안만 유지됩니다.",
+coupangTitle:"쿠팡 파트너스 추천",coupangNote:"추천 상품 링크는 아직 등록되지 않았습니다. 링크가 등록되기 전에는 어떤 상품도 수익 링크처럼 표시하지 않습니다.",
+scopeTitle:"수록 범위 · 출처 · 라이선스",loading:"불러오는 중…",results:"건",noResults:"결과가 없습니다. 다른 검색어를 시도해 보세요.",
+mapped:"검색어를 영어 ‘{t}’(으)로 바꿔 찾았습니다.",localTitle:"앙 1 자체 번역에서 찾은 구절",
+ang:"앙",line:"행",copy:"복사",copied:"복사했습니다.",fav:"즐겨찾기",unfav:"즐겨찾기 해제",compare:"비교",
+emptyFav:"아직 즐겨찾기한 구절이 없습니다. 구절 옆 ☆를 눌러 보세요.",emptyRecent:"아직 본 구절이 없습니다.",
+errLoad:"자료를 불러오지 못했습니다. 네트워크를 확인하고 다시 시도해 주세요.",hukamOf:"후캄나마",randomOf:"무작위 샤바드",
+layerG:"구르무키 원문",layerT:"로마자 음역",layerEn:"영어 번역",layerPu:"펀자브어 해설",layerEs:"스페인어 번역",layerHi:"힌디어 번역",layerOwn:"자체 번역 (앙 1)",
+ownTag:"자체 번역",enTranslator:"영어 번역자"},
+en:{title:"Sikh Scripture Search",subtitle:"Sri Guru Granth Sahib only — search the full Punjabi (Gurmukhi) text across all 1,430 angs and compare the same verse across languages.",
+mool:"One universal Creator; the Name is Truth — without fear, without hatred, beyond death, unborn, self-existent, known by the Guru's grace. — Mool Mantar (Ang 1)",
+adNote:"Ad slot (top)",adNote2:"Ad slot (below content)",adNote3:"Ad slot (bottom)",
+searchTitle:"Search verses",searchPh:"e.g. truth · ਸਤਿ · ssnh · 진리 · 真理",modeAuto:"Auto-detect",modeEn:"English translation",modePa:"Gurmukhi word",modeFlEn:"Roman first letters",modeFlPa:"Gurmukhi first letters",searchBtn:"Search",
+searchHint:"Korean/Chinese/Japanese keywords are mapped to English translation searches and also matched against this site's own Ang 1 translation. Roman first-letter search joins the first letter of each word (e.g. sochai soch… → ssnh).",
+prev:"Prev",next:"Next",readerTitle:"Read an ang",go:"Go",goVerse:"Go to verse",random:"Random shabad",hukam:"Today's hukamnama",
+fontSize:"Font size",copyAng:"Copy this ang",compareTitle:"Compare languages",compareHint:"Tap a verse to see the original, transliteration and translations side by side.",
+favTitle:"Favorites",recentTitle:"Recently viewed",sessionNote:"Kept only while this page is open.",
+coupangTitle:"Coupang Partners picks",coupangNote:"No product links are registered yet. Until links are registered, nothing is shown as a revenue link.",
+scopeTitle:"Scope · Sources · License",loading:"Loading…",results:"results",noResults:"No results. Try another keyword.",
+mapped:"Searched the English translation for “{t}”.",localTitle:"Found in this site's own Ang 1 translation",
+ang:"Ang",line:"line",copy:"Copy",copied:"Copied.",fav:"Favorite",unfav:"Unfavorite",compare:"Compare",
+emptyFav:"No favorites yet. Tap ☆ beside a verse.",emptyRecent:"Nothing viewed yet.",
+errLoad:"Could not load the text. Check your connection and try again.",hukamOf:"Hukamnama",randomOf:"Random shabad",
+layerG:"Gurmukhi original",layerT:"Roman transliteration",layerEn:"English translation",layerPu:"Punjabi commentary",layerEs:"Spanish translation",layerHi:"Hindi translation",layerOwn:"Own translation (Ang 1)",
+ownTag:"own translation",enTranslator:"English translator"},
+"zh-Hans":{title:"锡克教经文搜索",subtitle:"专为《古鲁·格兰特·萨希卜》——搜索全部 1,430 页（ang）旁遮普语（古木基文）原文，并逐句对比不同语言。",
+mool:"唯一造物主，其名即真理——无畏无恨，超越死亡，未曾诞生，自存自在，借古鲁的恩典而被认识。——穆尔曼塔尔（第1页）",
+adNote:"广告位（顶部）",adNote2:"广告位（正文下方）",adNote3:"广告位（底部）",
+searchTitle:"搜索经文",searchPh:"例：真理 · truth · ਸਤਿ · ssnh",modeAuto:"自动识别",modeEn:"英文译文",modePa:"古木基文原词",modeFlEn:"罗马字母首字母",modeFlPa:"古木基文首字母",searchBtn:"搜索",
+searchHint:"中文/韩文/日文关键词会转换为英文译文搜索，同时在本网站第1页自译中查找。罗马字母首字母搜索是把每个词的首字母连起来输入（如 sochai soch… → ssnh）。",
+prev:"上一页",next:"下一页",readerTitle:"阅读一页（ang）",go:"前往",goVerse:"前往经句",random:"随机沙巴德",hukam:"今日胡卡姆纳玛",
+fontSize:"字体大小",copyAng:"复制本页",compareTitle:"语言对比",compareHint:"点按经句，即可并排查看原文、转写与各语言译文。",
+favTitle:"收藏",recentTitle:"最近查看",sessionNote:"仅在本次打开页面期间保留。",
+coupangTitle:"Coupang Partners 推荐",coupangNote:"尚未登记任何商品链接。在登记之前，不会把任何商品显示为收益链接。",
+scopeTitle:"收录范围 · 来源 · 许可证",loading:"加载中…",results:"条结果",noResults:"没有结果，请换个关键词。",
+mapped:"已将关键词转换为英文“{t}”进行搜索。",localTitle:"在本网站第1页自译中找到",
+ang:"页",line:"行",copy:"复制",copied:"已复制。",fav:"收藏",unfav:"取消收藏",compare:"对比",
+emptyFav:"暂无收藏。点按经句旁的 ☆。",emptyRecent:"暂无查看记录。",
+errLoad:"无法加载经文，请检查网络后重试。",hukamOf:"胡卡姆纳玛",randomOf:"随机沙巴德",
+layerG:"古木基文原文",layerT:"罗马字母转写",layerEn:"英文译文",layerPu:"旁遮普语注释",layerEs:"西班牙语译文",layerHi:"印地语译文",layerOwn:"自译（第1页）",
+ownTag:"自译",enTranslator:"英文译者"},
+"zh-Hant":{title:"錫克教經文搜尋",subtitle:"專為《古魯·格蘭特·薩希卜》——搜尋全部 1,430 頁（ang）旁遮普語（古木基文）原文，並逐句對比不同語言。",
+mool:"唯一造物主，其名即真理——無畏無恨，超越死亡，未曾誕生，自存自在，藉古魯的恩典而被認識。——穆爾曼塔爾（第1頁）",
+adNote:"廣告位（頂部）",adNote2:"廣告位（正文下方）",adNote3:"廣告位（底部）",
+searchTitle:"搜尋經文",searchPh:"例：真理 · truth · ਸਤਿ · ssnh",modeAuto:"自動識別",modeEn:"英文譯文",modePa:"古木基文原詞",modeFlEn:"羅馬字母首字母",modeFlPa:"古木基文首字母",searchBtn:"搜尋",
+searchHint:"中文/韓文/日文關鍵詞會轉換為英文譯文搜尋，同時在本網站第1頁自譯中查找。羅馬字母首字母搜尋是把每個詞的首字母連起來輸入（如 sochai soch… → ssnh）。",
+prev:"上一頁",next:"下一頁",readerTitle:"閱讀一頁（ang）",go:"前往",goVerse:"前往經句",random:"隨機沙巴德",hukam:"今日胡卡姆納瑪",
+fontSize:"字體大小",copyAng:"複製本頁",compareTitle:"語言對比",compareHint:"點按經句，即可並排查看原文、轉寫與各語言譯文。",
+favTitle:"收藏",recentTitle:"最近查看",sessionNote:"僅在本次開啟頁面期間保留。",
+coupangTitle:"Coupang Partners 推薦",coupangNote:"尚未登記任何商品連結。在登記之前，不會把任何商品顯示為收益連結。",
+scopeTitle:"收錄範圍 · 來源 · 授權",loading:"載入中…",results:"條結果",noResults:"沒有結果，請換個關鍵詞。",
+mapped:"已將關鍵詞轉換為英文「{t}」進行搜尋。",localTitle:"在本網站第1頁自譯中找到",
+ang:"頁",line:"行",copy:"複製",copied:"已複製。",fav:"收藏",unfav:"取消收藏",compare:"對比",
+emptyFav:"暫無收藏。點按經句旁的 ☆。",emptyRecent:"暫無查看記錄。",
+errLoad:"無法載入經文，請檢查網路後重試。",hukamOf:"胡卡姆納瑪",randomOf:"隨機沙巴德",
+layerG:"古木基文原文",layerT:"羅馬字母轉寫",layerEn:"英文譯文",layerPu:"旁遮普語註釋",layerEs:"西班牙語譯文",layerHi:"印地語譯文",layerOwn:"自譯（第1頁）",
+ownTag:"自譯",enTranslator:"英文譯者"},
+ja:{title:"シク教聖典検索",subtitle:"スリ・グルー・グラント・サーヒブ専用 — パンジャーブ語（グルムキー文字）原文全1,430アングを検索し、同じ節を言語ごとに比較できます。",
+mool:"唯一の創造主、その名は真理である。恐れも憎しみもなく、死を超え、誕生せず、自ら存在し、グルーの恵みによって知られる。— ムール・マントラ（アング1）",
+adNote:"広告枠（上部）",adNote2:"広告枠（本文下）",adNote3:"広告枠（下部）",
+searchTitle:"節を検索",searchPh:"例：真理 · truth · ਸਤਿ · ssnh",modeAuto:"自動判定",modeEn:"英語訳",modePa:"グルムキー原語",modeFlEn:"ローマ字頭文字",modeFlPa:"グルムキー頭文字",searchBtn:"検索",
+searchHint:"日本語・韓国語・中国語のキーワードは英語訳検索に変換し、本サイトのアング1自訳でも探します。ローマ字頭文字検索は各単語の頭文字をつなげて入力します（例：sochai soch… → ssnh）。",
+prev:"前へ",next:"次へ",readerTitle:"アングを読む",go:"移動",goVerse:"節へ移動",random:"ランダムなシャバド",hukam:"今日のフカムナーマ",
+fontSize:"文字サイズ",copyAng:"このアングをコピー",compareTitle:"言語比較",compareHint:"節をタップすると、原文・音訳・各言語訳を並べて表示します。",
+favTitle:"お気に入り",recentTitle:"最近見た節",sessionNote:"このページを開いている間だけ保持されます。",
+coupangTitle:"Coupang Partners おすすめ",coupangNote:"商品リンクはまだ登録されていません。登録前は、どの商品も収益リンクのように表示しません。",
+scopeTitle:"収録範囲・出典・ライセンス",loading:"読み込み中…",results:"件",noResults:"結果がありません。別のキーワードをお試しください。",
+mapped:"キーワードを英語「{t}」に変換して検索しました。",localTitle:"本サイトのアング1自訳で見つかりました",
+ang:"アング",line:"行",copy:"コピー",copied:"コピーしました。",fav:"お気に入り",unfav:"お気に入り解除",compare:"比較",
+emptyFav:"お気に入りはまだありません。節の横の☆を押してください。",emptyRecent:"まだ見た節がありません。",
+errLoad:"聖典を読み込めませんでした。接続を確認して再試行してください。",hukamOf:"フカムナーマ",randomOf:"ランダムなシャバド",
+layerG:"グルムキー原文",layerT:"ローマ字音訳",layerEn:"英語訳",layerPu:"パンジャーブ語解説",layerEs:"スペイン語訳",layerHi:"ヒンディー語訳",layerOwn:"自訳（アング1）",
+ownTag:"自訳",enTranslator:"英語訳者"}
+};
+var SCOPE={
+ko:'<p><strong>수록 범위:</strong> 시크교 경전 <strong>스리 구루 그란트 사히브</strong>만 수록합니다 (표준판 1,430앙). 다른 종교 경전은 섞지 않습니다. 다삼 그란트 등 별도 경전은 포함하지 않습니다.</p>'+
+'<p><strong>제공 언어:</strong> 펀자브어 구르무키 원문 전체, 로마자·데바나가리·우르두 음역, 영어 번역(번역자 3종 선택), 펀자브어 해설, 스페인어·힌디어 번역. 한국어·중국어 간체/번체·일본어는 권리가 확인된 전체 번역본을 찾지 못해 넣지 않았고, 대신 <strong>앙 1(자프지 도입부 23구절)만 이 사이트의 자체 번역</strong>으로 제공합니다. 자체 번역은 학습용이며 원문과 함께 확인해 주세요.</p>'+
+'<p><strong>출처:</strong> 원문·음역·번역 데이터는 Khalis Foundation의 <a href="https://www.banidb.com/tos/" target="_blank" rel="noopener">BaniDB</a> API에서 불러옵니다. Gurbani data courtesy of BaniDB, Khalis Foundation.</p>'+
+'<p><strong>라이선스:</strong> BaniDB 데이터는 <a href="https://www.banidb.com/nposl/" target="_blank" rel="noopener">Non-Profit Open Software License 3.0 (NPOSL-3.0)</a>과 BaniDB 이용약관의 적용을 받습니다. 비영리 조건이 있어, 광고·제휴 수익을 실제로 적용하기 전에는 Khalis Foundation의 허가 확인이 필요합니다. 권리가 불명확한 번역본은 수록하지 않았습니다.</p>',
+en:'<p><strong>Scope:</strong> Sikh scripture only — <strong>Sri Guru Granth Sahib</strong>, all 1,430 angs of the standard edition. No other religion’s scripture is mixed in; the Dasam Granth and other separate texts are not included.</p>'+
+'<p><strong>Languages provided:</strong> full Punjabi Gurmukhi original; Roman, Devanagari and Urdu transliteration; English translation (three translators to choose from); Punjabi commentary; Spanish and Hindi translations. No rights-cleared full Korean, Simplified/Traditional Chinese or Japanese translation was found, so none is included — instead, <strong>Ang 1 (the 23 opening verses of Japji) is given in this site’s own translation</strong> for study, to be read alongside the original.</p>'+
+'<p><strong>Source:</strong> Original, transliteration and translation data are loaded from the <a href="https://www.banidb.com/tos/" target="_blank" rel="noopener">BaniDB</a> API of the Khalis Foundation. Gurbani data courtesy of BaniDB, Khalis Foundation.</p>'+
+'<p><strong>License:</strong> BaniDB data is governed by the <a href="https://www.banidb.com/nposl/" target="_blank" rel="noopener">Non-Profit Open Software License 3.0 (NPOSL-3.0)</a> and the BaniDB Terms of Service. Because of its non-profit condition, permission from the Khalis Foundation must be confirmed before any advertising or affiliate revenue is actually applied. Translations with unclear rights are not included.</p>'
+};
+SCOPE["zh-Hans"]=SCOPE.en; SCOPE["zh-Hant"]=SCOPE.en; SCOPE.ja=SCOPE.en;
+
+/* ---------- state ---------- */
+var ui="ko";
+var layers={g:true,t:true,en:true,pu:false,es:false,hi:false,own:true};
+var enTranslator="bdb";
+var currentAng=1, currentVerses=[], highlightId=null;
+var searchState={q:"",type:3,page:1,totalPages:1,total:0};
+var favorites={}, recent=[];
+var fontScale=1;
+
+function $(id){return document.getElementById(id)}
+function t(k){return (I18N[ui]&&I18N[ui][k])||I18N.ko[k]||k}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(msg){var el=$("toast");el.textContent=msg;el.classList.add("show");setTimeout(function(){el.classList.remove("show")},2200)}
+
+function ownText(v){
+  var o=OWN[v.verseId]; if(!o) return null;
+  return o[ui]||o.ko||null;
+}
+function enText(v){var e=v.translation&&v.translation.en;if(!e)return null;return e[enTranslator]||e.bdb||e.ssk||e.ms||null}
+function puText(v){var p=v.translation&&v.translation.pu;if(!p)return null;var s=p.ss||p.ms;return s?(s.unicode||null):null}
+function esText(v){var e=v.translation&&v.translation.es;return e?(e.sn||null):null}
+function hiText(v){var h=v.translation&&v.translation.hi;return h?(h.sts||h.ss||null):null}
+function refOf(v){return t("ang")+" "+v.pageNo+" · "+t("line")+" "+v.lineNo}
+function metaOf(v){
+  var parts=[];
+  if(v.writer&&v.writer.english)parts.push(v.writer.english);
+  if(v.raag&&v.raag.english)parts.push(v.raag.english);
+  return parts.join(" · ");
+}
+
+function verseHTML(v,clickable){
+  var h='<div class="verse'+(v.verseId===highlightId?" hl":"")+(clickable?" result":"")+'" data-vid="'+v.verseId+'">';
+  h+='<div class="meta"><span class="ref">'+esc(refOf(v))+'</span><span>'+esc(metaOf(v))+'</span>';
+  h+='<span class="actions">';
+  h+='<button class="icon-btn fav-btn" data-vid="'+v.verseId+'" aria-pressed="'+(!!favorites[v.verseId])+'" title="'+esc(t("fav"))+'">'+(favorites[v.verseId]?"★":"☆")+'</button>';
+  h+='<button class="icon-btn copy-btn" data-vid="'+v.verseId+'" title="'+esc(t("copy"))+'">⧉</button>';
+  h+='<button class="icon-btn cmp-btn" data-vid="'+v.verseId+'">'+esc(t("compare"))+'</button>';
+  h+='</span></div>';
+  if(layers.g)h+='<div class="layer-g" lang="pa">'+esc(v.verse.unicode)+'</div>';
+  if(layers.t&&v.transliteration)h+='<div class="layer-t"><span class="tag">Roman</span>'+esc(v.transliteration.en||v.transliteration.english||"")+'</div>';
+  if(layers.en&&enText(v))h+='<div class="layer-x" lang="en"><span class="tag">English</span>'+esc(enText(v))+'</div>';
+  if(layers.own&&ownText(v))h+='<div class="layer-x"><span class="tag">'+esc(t("ownTag"))+'</span>'+esc(ownText(v))+'</div>';
+  if(layers.pu&&puText(v))h+='<div class="layer-x" lang="pa"><span class="tag">ਪੰਜਾਬੀ</span>'+esc(puText(v))+'</div>';
+  if(layers.es&&esText(v))h+='<div class="layer-x" lang="es"><span class="tag">Español</span>'+esc(esText(v))+'</div>';
+  if(layers.hi&&hiText(v))h+='<div class="layer-x" lang="hi"><span class="tag">हिन्दी</span>'+esc(hiText(v))+'</div>';
+  h+='</div>';
+  return h;
+}
+var verseCache={};
+function cacheVerses(list){list.forEach(function(v){verseCache[v.verseId]=v})}
+
+function bindVerseActions(container){
+  container.querySelectorAll(".fav-btn").forEach(function(b){
+    b.addEventListener("click",function(ev){ev.stopPropagation();toggleFav(+b.dataset.vid)});
+  });
+  container.querySelectorAll(".copy-btn").forEach(function(b){
+    b.addEventListener("click",function(ev){ev.stopPropagation();copyVerse(verseCache[+b.dataset.vid])});
+  });
+  container.querySelectorAll(".cmp-btn").forEach(function(b){
+    b.addEventListener("click",function(ev){ev.stopPropagation();showCompare(verseCache[+b.dataset.vid])});
+  });
+  container.querySelectorAll(".verse.result").forEach(function(el){
+    el.addEventListener("click",function(){
+      var v=verseCache[+el.dataset.vid]; if(!v)return;
+      highlightId=v.verseId; addRecent(v); showCompare(v,false);
+      loadAng(v.pageNo,v.verseId);
+    });
+  });
+}
+function toggleFav(vid){
+  var v=verseCache[vid]; if(!v)return;
+  if(favorites[vid])delete favorites[vid]; else favorites[vid]=v;
+  renderFavRecent(); refreshFavButtons();
+}
+function refreshFavButtons(){
+  document.querySelectorAll(".fav-btn").forEach(function(b){
+    var on=!!favorites[+b.dataset.vid];
+    b.textContent=on?"★":"☆"; b.setAttribute("aria-pressed",on);
+  });
+}
+function addRecent(v){
+  recent=recent.filter(function(r){return r.verseId!==v.verseId});
+  recent.unshift(v); if(recent.length>12)recent.pop();
+  renderFavRecent();
+}
+function renderFavRecent(){
+  var fl=$("favList"), rl=$("recentList");
+  var favs=Object.keys(favorites).map(function(k){return favorites[k]});
+  fl.innerHTML=favs.length?favs.map(miniItem).join(""):'<li class="empty" style="padding:10px 4px">'+esc(t("emptyFav"))+"</li>";
+  rl.innerHTML=recent.length?recent.map(miniItem).join(""):'<li class="empty" style="padding:10px 4px">'+esc(t("emptyRecent"))+"</li>";
+  [fl,rl].forEach(function(list){
+    list.querySelectorAll("button[data-vid]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var v=verseCache[+b.dataset.vid]; if(!v)return;
+        highlightId=v.verseId; showCompare(v,false); loadAng(v.pageNo,v.verseId);
+      });
+    });
+  });
+}
+function miniItem(v){
+  return '<li><button data-vid="'+v.verseId+'"><span class="ref">'+esc(refOf(v))+'</span>'+
+    esc((v.verse.unicode||"").slice(0,64))+'</button></li>';
+}
+function copyText(text){
+  function done(){toast(t("copied"))}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback()});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done();
+  }
+}
+function versePlain(v){
+  var lines=["Sri Guru Granth Sahib — Ang "+v.pageNo+", line "+v.lineNo+(metaOf(v)?" ("+metaOf(v)+")":"")];
+  lines.push(v.verse.unicode);
+  if(v.transliteration)lines.push(v.transliteration.en||"");
+  if(enText(v))lines.push(enText(v));
+  if(ownText(v))lines.push(ownText(v));
+  return lines.join("\n");
+}
+function copyVerse(v){if(v)copyText(versePlain(v))}
+
+function showCompare(v,scroll){
+  if(!v)return;
+  addRecent(v);
+  var cards=[];
+  function card(title,body,lang){if(body)cards.push('<div class="compare-card"><h3>'+esc(title)+'</h3><div lang="'+lang+'">'+body+"</div></div>")}
+  card(t("layerG"),'<div class="layer-g" lang="pa">'+esc(v.verse.unicode)+"</div>","pa");
+  if(v.transliteration){
+    card("Roman",'<div class="layer-t">'+esc(v.transliteration.en||"")+"</div>","en");
+    card("देवनागरी",'<div class="layer-x">'+esc(v.transliteration.hi||"")+"</div>","hi");
+    card("اردو",'<div class="layer-x" dir="rtl">'+esc(v.transliteration.ur||"")+"</div>","ur");
+  }
+  var e=v.translation&&v.translation.en;
+  if(e){
+    card("English — BaniDB / Sant Singh Khalsa",'<div class="layer-x">'+esc(e.bdb||e.ssk||"")+"</div>","en");
+    if(e.ms&&e.ms!==(e.bdb||e.ssk))card("English — Manmohan Singh",'<div class="layer-x">'+esc(e.ms)+"</div>","en");
+  }
+  var o=OWN[v.verseId];
+  if(o){
+    card("한국어 ("+t("ownTag")+")",'<div class="layer-x">'+esc(o.ko)+"</div>","ko");
+    card("中文简体 ("+t("ownTag")+")",'<div class="layer-x">'+esc(o["zh-Hans"])+"</div>","zh-Hans");
+    card("中文繁體 ("+t("ownTag")+")",'<div class="layer-x">'+esc(o["zh-Hant"])+"</div>","zh-Hant");
+    card("日本語 ("+t("ownTag")+")",'<div class="layer-x">'+esc(o.ja)+"</div>","ja");
+  }
+  if(puText(v))card("ਪੰਜਾਬੀ",'<div class="layer-x">'+esc(puText(v))+"</div>","pa");
+  if(esText(v))card("Español",'<div class="layer-x">'+esc(esText(v))+"</div>","es");
+  if(hiText(v))card("हिन्दी",'<div class="layer-x">'+esc(hiText(v))+"</div>","hi");
+  $("compareHint").textContent=refOf(v)+(metaOf(v)?" · "+metaOf(v):"");
+  $("compare").innerHTML='<div class="compare-grid">'+cards.join("")+"</div>";
+  if(scroll!==false)$("comparePanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ---------- API ---------- */
+function apiGet(path){
+  return fetch(API+path).then(function(r){
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    return r.json();
+  });
+}
+function loadAng(n,hlVid){
+  n=Math.max(1,Math.min(1430,n|0));
+  currentAng=n; if(hlVid)highlightId=hlVid;
+  $("angInput").value=n;
+  $("readerStatus").textContent=t("loading"); $("readerStatus").className="status";
+  apiGet("/angs/"+n+"/G").then(function(d){
+    currentVerses=d.page||[]; cacheVerses(currentVerses);
+    $("readerTitle").textContent=t("readerTitle")+" — "+t("ang")+" "+n+" / 1430";
+    $("readerStatus").textContent="";
+    renderReader();
+    var hl=document.querySelector("#reader .verse.hl");
+    if(hl)hl.scrollIntoView({behavior:"smooth",block:"center"});
+  }).catch(function(){
+    $("readerStatus").textContent=t("errLoad"); $("readerStatus").className="status err";
+  });
+}
+function renderReader(){
+  $("reader").innerHTML=currentVerses.map(function(v){return verseHTML(v,false)}).join("");
+  bindVerseActions($("reader"));
+}
+function renderShabad(d,label){
+  var info=d.shabadInfo||{};
+  currentVerses=d.verses||[]; cacheVerses(currentVerses);
+  if(info.pageNo){currentAng=info.pageNo;$("angInput").value=info.pageNo}
+  var bits=[label];
+  if(info.pageNo)bits.push(t("ang")+" "+info.pageNo);
+  if(info.writer&&info.writer.english)bits.push(info.writer.english);
+  if(info.raag&&info.raag.english)bits.push(info.raag.english);
+  $("readerTitle").textContent=bits.join(" · ");
+  $("readerStatus").textContent="";
+  renderReader();
+  $("readerPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ---------- search ---------- */
+function detectType(q,mode){
+  if(mode==="en")return 3;
+  if(mode==="pa")return 2;
+  if(mode==="fl-en")return 1;
+  if(mode==="fl-pa")return 0;
+  if(/[\u0A00-\u0A7F]/.test(q))return 2;
+  return 3;
+}
+function localOwnSearch(q){
+  var hits=[];
+  Object.keys(OWN).forEach(function(vid){
+    var o=OWN[vid];
+    var all=[o.ko,o["zh-Hans"],o["zh-Hant"],o.ja].join(" ");
+    if(all.indexOf(q)>=0)hits.push(+vid);
+  });
+  return hits;
+}
+function doSearch(page){
+  var q=$("q").value.trim(); if(!q)return;
+  var mode=$("mode").value;
+  var mapped=null, query=q;
+  if(KEYMAP[q]){mapped=KEYMAP[q];query=mapped;}
+  var type=detectType(query,mode);
+  searchState={q:query,type:type,page:page||1,totalPages:1,total:0};
+  $("searchStatus").textContent=t("loading"); $("searchStatus").className="status";
+  /* own-translation local hits */
+  var localIds=localOwnSearch(q);
+  if(localIds.length){
+    apiGet("/angs/1/G").then(function(d){
+      cacheVerses(d.page||[]);
+      var hits=(d.page||[]).filter(function(v){return localIds.indexOf(v.verseId)>=0});
+      $("localResults").innerHTML='<h3 style="margin:16px 0 4px">'+esc(t("localTitle"))+"</h3>"+
+        hits.map(function(v){return verseHTML(v,true)}).join("");
+      bindVerseActions($("localResults"));
+    }).catch(function(){});
+  }else $("localResults").innerHTML="";
+
+  apiGet("/search/"+encodeURIComponent(query)+"?searchtype="+type+"&source=G&page="+searchState.page)
+  .then(function(d){
+    var info=d.resultsInfo||{};
+    searchState.total=info.totalResults||0;
+    searchState.totalPages=(info.pages&&info.pages.totalPages)||1;
+    var verses=d.verses||[]; cacheVerses(verses);
+    var head=(mapped?t("mapped").replace("{t}",mapped)+" ":"")+
+      searchState.total.toLocaleString()+" "+t("results");
+    $("searchStatus").textContent=verses.length?head:t("noResults");
+    $("results").innerHTML=verses.map(function(v){return verseHTML(v,true)}).join("");
+    bindVerseActions($("results"));
+    $("pager").hidden=searchState.totalPages<=1;
+    $("pageInfo").textContent=searchState.page+" / "+searchState.totalPages;
+    $("prevPage").disabled=searchState.page<=1;
+    $("nextPage").disabled=searchState.page>=searchState.totalPages;
+  }).catch(function(){
+    $("searchStatus").textContent=t("errLoad"); $("searchStatus").className="status err";
+  });
+}
+
+/* ---------- layers UI ---------- */
+function renderLayers(){
+  var defs=[["g",t("layerG")],["t",t("layerT")],["en",t("layerEn")],["own",t("layerOwn")],
+            ["pu",t("layerPu")],["es",t("layerEs")],["hi",t("layerHi")]];
+  var h=defs.map(function(d){
+    return '<label><input type="checkbox" data-layer="'+d[0]+'"'+(layers[d[0]]?" checked":"")+">"+esc(d[1])+"</label>";
+  }).join("");
+  h+='<label>'+esc(t("enTranslator"))+' <select id="enSel">'+
+     '<option value="bdb"'+(enTranslator==="bdb"?" selected":"")+'>BaniDB / Sant Singh Khalsa</option>'+
+     '<option value="ms"'+(enTranslator==="ms"?" selected":"")+'>Manmohan Singh</option>'+
+     '<option value="ssk"'+(enTranslator==="ssk"?" selected":"")+'>Sant Singh Khalsa</option></select></label>';
+  $("layers").innerHTML=h;
+  $("layers").querySelectorAll("input[data-layer]").forEach(function(cb){
+    cb.addEventListener("change",function(){
+      layers[cb.dataset.layer]=cb.checked; renderReader();
+      if($("results").innerHTML)doSearch(searchState.page);
+    });
+  });
+  $("enSel").addEventListener("change",function(){
+    enTranslator=this.value; renderReader();
+  });
+}
+function renderChips(){
+  var chips={ko:["진리","사랑","두려움","은혜","마음","빛","truth","ਸਤਿ","ssnh"],
+    en:["truth","love","fear","grace","mind","light","ਸਤਿ","ssnh"],
+    "zh-Hans":["真理","爱","恐惧","恩典","心","光","truth","ਸਤਿ"],
+    "zh-Hant":["真理","愛","恐懼","恩典","心","光","truth","ਸਤਿ"],
+    ja:["真理","愛","恐れ","恵み","心","光","truth","ਸਤਿ"]};
+  $("chips").innerHTML=(chips[ui]||chips.ko).map(function(c){
+    return "<button type='button'>"+esc(c)+"</button>";
+  }).join("");
+  $("chips").querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click",function(){$("q").value=b.textContent;$("mode").value="auto";doSearch(1)});
+  });
+}
+
+/* ---------- language ---------- */
+function setLang(lang){
+  ui=lang; document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t(el.dataset.i18n)});
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){el.placeholder=t(el.dataset.i18nPh)});
+  document.querySelectorAll("#mode option").forEach(function(o){o.textContent=t(o.dataset.i18n)});
+  $("langbar").querySelectorAll("button").forEach(function(b){
+    b.setAttribute("aria-pressed",b.dataset.lang===lang);
+  });
+  $("scopeBody").innerHTML=SCOPE[lang]||SCOPE.en;
+  renderLayers(); renderChips(); renderFavRecent(); renderReader();
+}
+function initLangbar(){
+  $("langbar").innerHTML=LANGS.map(function(l){
+    return '<button type="button" data-lang="'+l[0]+'" aria-pressed="false">'+l[1]+"</button>";
+  }).join("");
+  $("langbar").querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click",function(){setLang(b.dataset.lang)});
+  });
+}
+
+/* ---------- events ---------- */
+$("searchForm").addEventListener("submit",function(e){e.preventDefault();doSearch(1)});
+$("prevPage").addEventListener("click",function(){if(searchState.page>1)doSearch(searchState.page-1)});
+$("nextPage").addEventListener("click",function(){if(searchState.page<searchState.totalPages)doSearch(searchState.page+1)});
+$("prevAng").addEventListener("click",function(){highlightId=null;loadAng(currentAng-1)});
+$("nextAng").addEventListener("click",function(){highlightId=null;loadAng(currentAng+1)});
+$("goAng").addEventListener("click",function(){
+  var n=parseInt($("angInput").value,10);
+  if(n>=1&&n<=1430){highlightId=null;loadAng(n)}
+});
+$("angInput").addEventListener("keydown",function(e){if(e.key==="Enter")$("goAng").click()});
+$("goRef").addEventListener("click",function(){
+  var m=$("refInput").value.trim().match(/^(\d{1,4})\s*[:：]\s*(\d{1,3})$/);
+  if(!m)return;
+  var ang=+m[1],line=+m[2];
+  if(ang<1||ang>1430)return;
+  apiGet("/angs/"+ang+"/G").then(function(d){
+    cacheVerses(d.page||[]);
+    var v=(d.page||[]).filter(function(x){return x.lineNo===line})[0]||(d.page||[])[line-1];
+    if(v){highlightId=v.verseId;addRecent(v);showCompare(v,false)}
+    loadAng(ang,v?v.verseId:null);
+  }).catch(function(){toast(t("errLoad"))});
+});
+$("refInput").addEventListener("keydown",function(e){if(e.key==="Enter")$("goRef").click()});
+$("randomBtn").addEventListener("click",function(){
+  $("readerStatus").textContent=t("loading");
+  apiGet("/random").then(function(d){renderShabad(d,t("randomOf"))})
+    .catch(function(){$("readerStatus").textContent=t("errLoad");$("readerStatus").className="status err"});
+});
+$("hukamBtn").addEventListener("click",function(){
+  $("readerStatus").textContent=t("loading");
+  apiGet("/hukamnamas/today").then(function(d){
+    var sh=(d.shabads||[])[0];
+    var date=d.date&&d.date.gregorian?(d.date.gregorian.year+"-"+d.date.gregorian.month+"-"+d.date.gregorian.date):"";
+    if(sh)renderShabad(sh,t("hukamOf")+(date?" ("+date+")":""));
+  }).catch(function(){$("readerStatus").textContent=t("errLoad");$("readerStatus").className="status err"});
+});
+$("fontUp").addEventListener("click",function(){fontScale=Math.min(1.6,fontScale+0.1);applyFont()});
+$("fontDown").addEventListener("click",function(){fontScale=Math.max(0.8,fontScale-0.1);applyFont()});
+function applyFont(){document.documentElement.style.setProperty("--verse-size",(1.08*fontScale).toFixed(3)+"rem")}
+$("copyAng").addEventListener("click",function(){
+  if(currentVerses.length)copyText(currentVerses.map(versePlain).join("\n\n"));
+});
+
+/* ---------- init ---------- */
+initLangbar();
+setLang("ko");
+loadAng(1,1);
+</script>
+</body>
+</html>
