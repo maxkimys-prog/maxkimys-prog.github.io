@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="google-adsense-account" content="ca-pub-1898595208920165">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1898595208920165" crossorigin="anonymous"></script>
+<link rel="icon" href="data:,">
+<title>세계 유명인 명언</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --surface2:#eef1f6; --ink:#16233c; --muted:#5d6b82;
+  --line:#dbe1ea; --accent:#9a6b12; --accent-soft:#f7ecd2; --navy:#16233c; --navy-ink:#f5f0e1;
+  --font:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --chip:#eef1f6; --shadow:0 10px 30px rgba(22,35,60,.08); --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1320;--surface:#162033;--surface2:#1c2a42;--ink:#edf1f8;--muted:#a7b3c6;--line:#2a3a55;
+  --accent:#e3b959;--accent-soft:#332a14;--navy:#0a101d;--navy-ink:#f5f0e1;--chip:#1c2a42;--shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-height:1.55}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 56px}
+.serif{font-family:var(--font)}
+
+/* ad slots */
+.adslot{margin:16px 0;border:1.5px dashed var(--line);border-radius:14px;background:var(--surface);
+  min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px;text-align:center}
+.adslot .adlabel{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--muted);border:1px solid var(--line);
+  border-radius:999px;padding:2px 10px;background:var(--surface2)}
+.adslot p{margin:0;color:var(--muted);font-size:13px}
+.adslot.mid{grid-column:1/-1;margin:4px 0}
+
+/* hero */
+.hero{background:var(--navy);color:var(--navy-ink);border-radius:24px;padding:34px 26px 28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::after{content:"\201D";position:absolute;right:10px;top:-38px;font-family:var(--font);font-size:220px;color:rgba(227,185,89,.16);line-height:1;pointer-events:none}
+.hero .kicker{font-size:13px;font-weight:800;letter-spacing:.08em;color:#e3b959;margin:0 0 14px}
+.hero blockquote{margin:0;font-family:var(--font);font-size:clamp(24px,4.6vw,40px);font-weight:700;line-height:1.45;max-width:880px}
+.hero .en{margin:16px 0 0;font-family:var(--font);font-style:italic;font-size:clamp(16px,2.6vw,21px);color:#cfd8ea;max-width:880px;line-height:1.6}
+.hero .who{margin:22px 0 0;font-weight:800;font-size:17px}
+.hero .src{margin:2px 0 0;color:#aebbd2;font-size:13.5px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;position:relative;z-index:1}
+.btn{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);padding:10px 18px;font-weight:700;font-size:15px}
+.btn.primary{background:#e3b959;border-color:#e3b959;color:#241a02}
+.btn.ghost-dark{background:transparent;border-color:rgba(245,240,225,.45);color:var(--navy-ink)}
+.btn:active{transform:translateY(1px)}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 4px 0;color:var(--muted);font-size:14px}
+.stats b{color:var(--ink)}
+
+/* controls */
+.controls{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);
+  padding:14px 0 12px;margin-top:18px;border-bottom:1px solid var(--line)}
+.controls-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{min-height:38px;border:0;background:transparent;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+@media (prefers-color-scheme:dark){.seg button[aria-pressed="true"]{background:#e3b959;color:#241a02}}
+.search{flex:1 1 220px;min-height:46px;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:10px 18px;font-size:16px}
+select.person{min-height:46px;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:10px 14px;max-width:100%;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{min-height:38px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.chip .n{font-weight:500;font-size:12px;opacity:.75}
+.resultline{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:20px 2px 14px;color:var(--muted);font-size:14.5px}
+.favtoggle{min-height:40px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:700}
+.favtoggle[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 16px;
+  display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.card .topic{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--accent);
+  background:var(--accent-soft);border-radius:999px;padding:3px 11px;margin-bottom:14px}
+.card blockquote{margin:0;font-family:var(--font);font-size:19.5px;font-weight:600;line-height:1.6}
+.card .en{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-family:var(--font);
+  font-style:italic;font-size:16px;line-height:1.6;color:var(--muted)}
+.card .meta{margin-top:auto;padding-top:18px}
+.card .author{font-weight:800;font-size:16px}
+.card .field{color:var(--muted);font-size:13px;margin-left:6px;font-weight:500}
+.card .source{color:var(--muted);font-size:13px;margin-top:2px}
+.card .actions{display:flex;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.iconbtn{min-height:40px;border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 15px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.iconbtn.faved{background:var(--accent-soft);border-color:var(--accent)}
+.empty{grid-column:1/-1;text-align:center;padding:56px 20px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.morewrap{text-align:center;margin:28px 0 8px}
+.morewrap .btn{min-width:220px}
+
+/* coupang */
+.coupang{margin-top:44px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px 24px;box-shadow:var(--shadow)}
+.coupang h2{margin:0 0 6px;font-family:var(--font);font-size:24px}
+.coupang .disclosure{margin:0 0 20px;color:var(--muted);font-size:13.5px}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:14px}
+.product{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--surface2)}
+.product .glyph{width:52px;height:52px;border-radius:14px;background:var(--navy);color:#e3b959;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font);font-size:24px;font-weight:900;margin-bottom:14px}
+.product h3{margin:0 0 6px;font-size:16.5px}
+.product p{margin:0 0 16px;color:var(--muted);font-size:14px;line-height:1.55}
+.pending{display:inline-block;font-size:13px;font-weight:800;color:var(--muted);border:1px dashed var(--line);
+  border-radius:999px;padding:7px 14px;background:var(--surface)}
+.buylink{display:inline-flex;align-items:center;min-height:40px;font-size:14px;font-weight:800;color:#241a02;
+  background:#e3b959;border:1px solid #e3b959;border-radius:999px;padding:8px 18px;text-decoration:none}
+.buylink:active{transform:translateY(1px)}
+footer{margin-top:36px;color:var(--muted);font-size:13.5px;line-height:1.7;padding:0 4px}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);
+  background:var(--navy);color:var(--navy-ink);border-radius:999px;padding:12px 22px;font-weight:700;font-size:14.5px;z-index:50;
+  transition:transform .25s ease;box-shadow:var(--shadow);max-width:calc(100vw - 32px);text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+@media (max-width:560px){
+  .hero{padding:26px 20px 22px;border-radius:20px}
+  .controls-row .seg{width:100%}
+  .seg button{flex:1;padding:7px 8px}
+  select.person{flex:1 1 100%}
+  .btn{padding:10px 15px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="adslot" role="complementary" aria-label="광고">
+    <span class="adlabel" data-i18n="adLabel">광고</span>
+    <p data-i18n="adText">이 자리에 광고가 표시됩니다.</p>
+  </div>
+
+  <section class="hero" id="hero">
+    <p class="kicker" id="heroKicker">오늘의 명언</p>
+    <blockquote id="heroQuote"></blockquote>
+    <p class="en" id="heroEn"></p>
+    <p class="who" id="heroWho"></p>
+    <p class="src" id="heroSrc"></p>
+    <div class="hero-actions">
+      <button class="btn primary" id="randomBtn" type="button">무작위 명언</button>
+      <button class="btn ghost-dark" id="todayBtn" type="button">오늘의 명언</button>
+      <button class="btn ghost-dark" id="heroCopy" type="button">복사</button>
+      <button class="btn ghost-dark" id="heroFav" type="button" aria-pressed="false">☆ 즐겨찾기</button>
+    </div>
+  </section>
+
+  <p class="stats" id="stats"></p>
+
+  <div class="controls">
+    <div class="controls-row">
+      <div class="seg" role="group" aria-label="UI language">
+        <button type="button" id="uiKo" aria-pressed="true">한국어</button>
+        <button type="button" id="uiEn" aria-pressed="false">English</button>
+      </div>
+      <div class="seg" role="group" id="modeSeg" aria-label="Display mode">
+        <button type="button" data-mode="ko" aria-pressed="false">한국어만</button>
+        <button type="button" data-mode="en" aria-pressed="false">English only</button>
+        <button type="button" data-mode="both" aria-pressed="true">나란히 보기</button>
+      </div>
+    </div>
+    <div class="controls-row" style="margin-top:10px">
+      <input class="search" id="search" type="search" autocomplete="off">
+      <select class="person" id="person"></select>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="resultline">
+    <span id="resultCount"></span>
+    <button class="favtoggle" id="favOnly" type="button" aria-pressed="false">☆ 즐겨찾기만 보기</button>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <div class="morewrap"><button class="btn" id="moreBtn" type="button">더 보기</button></div>
+
+  <section class="coupang">
+    <h2 data-i18n="coupangTitle">명언과 함께 읽기 좋은 책·문구</h2>
+    <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <div class="products" id="products"></div>
+  </section>
+
+  <div class="adslot" role="complementary" aria-label="광고">
+    <span class="adlabel" data-i18n="adLabel">광고</span>
+    <p data-i18n="adText">이 자리에 광고가 표시됩니다.</p>
+  </div>
+
+  <footer>
+    <p data-i18n="foot1">각 명언에는 원전·연설·편지 등 확인 가능한 출처를 함께 적었습니다. 출처를 확인하기 어려운 유명 인용구는 수록하지 않았습니다.</p>
+    <p data-i18n="foot2">원문이 영어가 아닌 명언은 영어 번역을, 영어 원문인 명언은 한국어 번역을 함께 실었습니다. 번역은 뜻을 전하기 위해 다듬은 것으로, 원전의 번역본마다 표현이 다를 수 있습니다.</p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// [authorKo, authorEn, fieldKo, fieldEn, topic, quoteKo, quoteEn, sourceKo, sourceEn]
+var Q = [
+["소크라테스","Socrates","고대 그리스 철학자","Ancient Greek philosopher","wisdom","내가 모르는 것을 안다고 생각하지 않는다는 점에서, 나는 조금 더 지혜로운 것 같습니다.","I do not think that I know what I do not know.","플라톤, 『소크라테스의 변론』 21d","Plato, Apology 21d"],
+["공자","Confucius","중국 사상가","Chinese thinker","wisdom","아는 것은 안다 하고 모르는 것은 모른다 하는 것, 그것이 앎이다.","When you know a thing, hold that you know it; when you do not know a thing, allow that you do not know it — this is knowledge.","『논어』 위정편 2.17","Analects 2.17"],
+["공자","Confucius","중국 사상가","Chinese thinker","humanity","자기가 원하지 않는 일을 남에게 행하지 마라.","Do not impose on others what you do not wish for yourself.","『논어』 위령공편 15.24","Analects 15.24"],
+["노자","Laozi","중국 사상가","Chinese thinker","wisdom","남을 아는 것은 지혜롭고, 자신을 아는 것은 밝음이다.","Knowing others is intelligence; knowing yourself is true wisdom.","『도덕경』 33장","Tao Te Ching, ch. 33"],
+["붓다","The Buddha","불교의 창시자","Founder of Buddhism","wisdom","마음이 모든 정신 현상에 앞서고, 마음이 으뜸이며, 마음으로 이루어진다.","Mind precedes all mental states. Mind is their chief; they are all mind-wrought.","『법구경』 1게","Dhammapada, verse 1"],
+["손자","Sun Tzu","중국 병법가","Chinese strategist","wisdom","적을 알고 나를 알면 백 번 싸워도 위태롭지 않다.","If you know the enemy and know yourself, you need not fear the result of a hundred battles.","『손자병법』 모공편","The Art of War, ch. 3"],
+["프타호테프","Ptahhotep","고대 이집트 재상","Ancient Egyptian vizier","wisdom","지식 때문에 거만해지지 말고, 무지한 사람과도 현명한 사람과 나누듯 의논하라.","Do not be proud on account of your knowledge, but discuss with the ignorant as with the wise.","『프타호테프의 교훈』 (기원전 약 2400년)","The Maxims of Ptahhotep (c. 2400 BCE)"],
+["플라톤","Plato","고대 그리스 철학자","Ancient Greek philosopher","life","시작은 일의 가장 중요하고도 큰 부분이다.","The beginning is the most important part of the work.","『국가』 2권 377a","Republic, Book II, 377a"],
+["아리스토텔레스","Aristotle","고대 그리스 철학자","Ancient Greek philosopher","happiness","행복은 덕에 따른 영혼의 활동이다.","Happiness is an activity of the soul in accordance with virtue.","『니코마코스 윤리학』 1권 1098a","Nicomachean Ethics I, 1098a"],
+["호라티우스","Horace","로마 시인","Roman poet","time","오늘을 붙잡아라. 내일은 믿지 마라.","Seize the day, put very little trust in tomorrow.","『송시』 1.11 (카르페 디엠)","Odes 1.11 (carpe diem)"],
+["베르길리우스","Virgil","로마 시인","Roman poet","courage","운명은 용감한 자를 돕는다.","Fortune favors the bold.","『아이네이스』 10권 284행","Aeneid, Book X, line 284"],
+["에픽테토스","Epictetus","로마 스토아 철학자","Roman Stoic philosopher","wisdom","사람을 괴롭히는 것은 사물 자체가 아니라 사물에 대한 생각이다.","Men are disturbed not by things, but by the views which they take of things.","『엥케이리디온』 5장","Enchiridion, ch. 5"],
+["세네카","Seneca","로마 스토아 철학자","Roman Stoic philosopher","time","우리가 미루는 동안 삶은 지나가 버린다.","While we are postponing, life speeds by.","『도덕 서간』 1번","Moral Letters, Letter 1"],
+["마르쿠스 아우렐리우스","Marcus Aurelius","로마 황제·철학자","Roman emperor and philosopher","courage","정신은 활동의 장애물을 그 활동의 도움으로 바꾸고 전환한다.","The mind converts and changes every hindrance to its activity into an aid.","『명상록』 5.20","Meditations 5.20"],
+["이순신","Yi Sun-sin","조선 장군","Joseon admiral","courage","신에게는 아직 열두 척의 배가 남아 있습니다.","I still have twelve ships remaining.","선조에게 올린 장계 (1597)","Memorial to King Seonjo (1597)"],
+["데카르트","René Descartes","프랑스 철학자","French philosopher","wisdom","나는 생각한다, 고로 존재한다.","I think, therefore I am.","『방법서설』 (1637)","Discourse on the Method (1637)"],
+["파스칼","Blaise Pascal","프랑스 사상가","French thinker","love","마음에는 이성이 알지 못하는 그 나름의 이유가 있다.","The heart has its reasons which reason knows nothing of.","『팡세』 277번","Pensées, no. 277"],
+["스피노자","Baruch Spinoza","네덜란드 철학자","Dutch philosopher","humanity","평화는 전쟁이 없는 상태가 아니라, 덕이며 마음의 상태이고, 선의와 신뢰와 정의로 향하는 성향이다.","Peace is not an absence of war; it is a virtue, a state of mind, a disposition for benevolence, confidence, justice.","『정치론』 5장","Political Treatise, ch. 5"],
+["아이작 뉴턴","Isaac Newton","영국 과학자","English scientist","science","내가 더 멀리 보았다면, 거인들의 어깨 위에 서 있었기 때문이다.","If I have seen further it is by standing on the shoulders of Giants.","로버트 후크에게 보낸 편지 (1675)","Letter to Robert Hooke (1675)"],
+["볼테르","Voltaire","프랑스 작가·사상가","French writer and thinker","life","우리는 우리의 정원을 가꾸어야 한다.","We must cultivate our garden.","『캉디드』 (1759) 마지막 장","Candide (1759), final chapter"],
+["장자크 루소","Jean-Jacques Rousseau","프랑스 사상가","French thinker","freedom","인간은 자유롭게 태어났으나, 어디에서나 쇠사슬에 묶여 있다.","Man is born free, and everywhere he is in chains.","『사회계약론』 (1762)","The Social Contract (1762)"],
+["임마누엘 칸트","Immanuel Kant","독일 철학자","German philosopher","wisdom","두 가지가 늘 새롭고 커지는 경탄과 외경으로 마음을 채운다. 내 위의 별이 빛나는 하늘과 내 안의 도덕법칙이다.","Two things fill the mind with ever new and increasing admiration and awe: the starry heavens above me and the moral law within me.","『실천이성비판』 (1788) 결론","Critique of Practical Reason (1788), conclusion"],
+["메리 울스턴크래프트","Mary Wollstonecraft","영국 작가·사상가","English writer and thinker","freedom","나는 여성이 남성을 지배하기를 바라지 않는다. 자기 자신을 지배하기를 바란다.","I do not wish women to have power over men; but over themselves.","『여성의 권리 옹호』 (1792)","A Vindication of the Rights of Woman (1792)"],
+["제인 오스틴","Jane Austen","영국 소설가","English novelist","love","다정한 마음에 비할 매력은 없다.","There is no charm equal to tenderness of heart.","『엠마』 (1816)","Emma (1816)"],
+["찰스 다윈","Charles Darwin","영국 자연학자","English naturalist","wisdom","무지는 지식보다 더 자주 확신을 낳는다.","Ignorance more frequently begets confidence than does knowledge.","『인간의 유래』 (1871) 서론","The Descent of Man (1871), introduction"],
+["에이브러햄 링컨","Abraham Lincoln","미국 대통령","U.S. President","freedom","국민의, 국민에 의한, 국민을 위한 정부가 지상에서 사라지지 않게 합시다.","Government of the people, by the people, for the people, shall not perish from the earth.","게티즈버그 연설 (1863)","Gettysburg Address (1863)"],
+["에밀리 디킨슨","Emily Dickinson","미국 시인","American poet","courage","'희망'은 깃털 달린 것, 영혼 안에 내려앉는다.","\"Hope\" is the thing with feathers / That perches in the soul.","시 314번 (1891년 출간)","Poem 314 (published 1891)"],
+["마크 트웨인","Mark Twain","미국 작가","American writer","life","내 죽음에 대한 보도는 과장이었다.","The report of my death was an exaggeration.","런던에서 보낸 편지 (1897)","Letter from London (1897)"],
+["프리드리히 니체","Friedrich Nietzsche","독일 철학자","German philosopher","courage","나를 죽이지 못하는 것은 나를 더 강하게 만든다.","What does not kill me makes me stronger.","『우상의 황혼』 (1888)","Twilight of the Idols (1888)"],
+["레프 톨스토이","Leo Tolstoy","러시아 소설가","Russian novelist","life","행복한 가정은 모두 비슷하지만, 불행한 가정은 저마다의 이유로 불행하다.","All happy families are alike; each unhappy family is unhappy in its own way.","『안나 카레니나』 (1878) 첫 문장","Anna Karenina (1878), opening line"],
+["빈센트 반 고흐","Vincent van Gogh","네덜란드 화가","Dutch painter","success","위대한 일은 충동으로 이루어지지 않고, 작은 일들이 모여 이루어진다.","Great things are not done by impulse, but by a series of small things brought together.","동생 테오에게 보낸 편지 (1882)","Letter to his brother Theo (1882)"],
+["오스카 와일드","Oscar Wilde","아일랜드 작가","Irish writer","courage","우리는 모두 시궁창에 있지만, 그중 몇몇은 별을 바라보고 있다.","We are all in the gutter, but some of us are looking at the stars.","『윈더미어 부인의 부채』 (1892)","Lady Windermere's Fan (1892)"],
+["안톤 체호프","Anton Chekhov","러시아 작가·의사","Russian writer and physician","creativity","의학은 나의 합법적인 아내이고 문학은 나의 연인이다.","Medicine is my lawful wife and literature is my mistress.","수보린에게 보낸 편지 (1888)","Letter to Suvorin (1888)"],
+["토머스 에디슨","Thomas Edison","미국 발명가","American inventor","success","천재는 1퍼센트의 영감과 99퍼센트의 땀이다.","Genius is one percent inspiration and ninety-nine percent perspiration.","하퍼스 매거진 인터뷰 (1932)","Harper's Magazine interview (1932)"],
+["헬렌 켈러","Helen Keller","미국 작가·활동가","American author and activist","courage","낙관주의는 성취로 이끄는 믿음이다. 희망과 자신감 없이는 아무것도 이룰 수 없다.","Optimism is the faith that leads to achievement. Nothing can be done without hope and confidence.","『낙관주의』 (1903)","Optimism (1903)"],
+["루쉰","Lu Xun","중국 작가","Chinese writer","courage","희망은 땅 위의 길과 같다. 원래 길은 없었지만, 걷는 사람이 많아지면 길이 된다.","Hope is like a path in the countryside; originally there is no path, yet as people walk this way again and again, a path appears.","단편 「고향」 (1921)","Short story \"My Old Home\" (1921)"],
+["윤동주","Yun Dong-ju","한국 시인","Korean poet","life","죽는 날까지 하늘을 우러러 한 점 부끄럼이 없기를.","Until the day I die, may I have not a speck of shame as I look up at the sky.","시 「서시」 (1941)","Poem \"Seosi\" (Preface) (1941)"],
+["김구","Kim Gu","한국 독립운동가","Korean independence leader","humanity","나는 우리나라가 세계에서 가장 아름다운 나라가 되기를 원한다.","I want our country to become the most beautiful country in the world.","『백범일지』 (1947)","Baekbeom Ilji (1947)"],
+["버지니아 울프","Virginia Woolf","영국 작가","English writer","creativity","여성이 소설을 쓰려면 돈과 자기만의 방이 있어야 한다.","A woman must have money and a room of her own if she is to write fiction.","『자기만의 방』 (1929)","A Room of One's Own (1929)"],
+["칼릴 지브란","Khalil Gibran","레바논계 미국 시인","Lebanese-American poet","love","당신의 아이들은 당신의 아이들이 아닙니다. 그들은 스스로를 갈망하는 생명의 아들딸입니다.","Your children are not your children. They are the sons and daughters of Life's longing for itself.","『예언자』 (1923)","The Prophet (1923)"],
+["마하트마 간디","Mahatma Gandhi","인도 독립운동가","Indian independence leader","humanity","약한 자는 결코 용서할 수 없다. 용서는 강한 자의 속성이다.","The weak can never forgive. Forgiveness is the attribute of the strong.","『영 인디아』 (1931)","Young India (1931)"],
+["윈스턴 처칠","Winston Churchill","영국 총리","British Prime Minister","courage","내가 바칠 것은 피와 수고와 눈물과 땀뿐입니다.","I have nothing to offer but blood, toil, tears and sweat.","하원 연설 (1940)","Speech to the House of Commons (1940)"],
+["프랭클린 루스벨트","Franklin D. Roosevelt","미국 대통령","U.S. President","courage","우리가 두려워해야 할 것은 두려움 그 자체뿐입니다.","The only thing we have to fear is fear itself.","대통령 취임 연설 (1933)","First inaugural address (1933)"],
+["안네 프랑크","Anne Frank","독일계 유대인 일기 작가","German-Jewish diarist","humanity","모든 일에도 불구하고, 나는 여전히 사람들이 본래 선하다고 믿는다.","Despite everything, I still believe that people are really good at heart.","일기 (1944년 7월 15일)","Diary entry (15 July 1944)"],
+["빅토르 프랭클","Viktor Frankl","오스트리아 정신과 의사","Austrian psychiatrist","life","상황을 더 이상 바꿀 수 없을 때, 우리는 우리 자신을 바꾸라는 도전을 받는다.","When we are no longer able to change a situation, we are challenged to change ourselves.","『죽음의 수용소에서』 (1946)","Man's Search for Meaning (1946)"],
+["시몬 드 보부아르","Simone de Beauvoir","프랑스 철학자·작가","French philosopher and writer","freedom","여자는 태어나는 것이 아니라 만들어지는 것이다.","One is not born, but rather becomes, a woman.","『제2의 성』 (1949)","The Second Sex (1949)"],
+["알베르 카뮈","Albert Camus","프랑스 작가·철학자","French writer and philosopher","life","우리는 시지프가 행복하다고 상상해야 한다.","One must imagine Sisyphus happy.","『시지프 신화』 (1942)","The Myth of Sisyphus (1942)"],
+["장폴 사르트르","Jean-Paul Sartre","프랑스 철학자","French philosopher","freedom","인간은 자유롭도록 저주받았다.","Man is condemned to be free.","『실존주의는 휴머니즘이다』 (1946)","Existentialism Is a Humanism (1946)"],
+["루트비히 비트겐슈타인","Ludwig Wittgenstein","오스트리아 철학자","Austrian philosopher","wisdom","말할 수 없는 것에 대해서는 침묵해야 한다.","Whereof one cannot speak, thereof one must be silent.","『논리철학논고』 (1921) 명제 7","Tractatus Logico-Philosophicus (1921), proposition 7"],
+["파블로 피카소","Pablo Picasso","스페인 화가","Spanish painter","creativity","예술은 진실을 깨닫게 하는 거짓이다.","Art is a lie that makes us realize truth.","마리우스 데 자야스와의 인터뷰 (1923)","Interview with Marius de Zayas (1923)"],
+["프리다 칼로","Frida Kahlo","멕시코 화가","Mexican painter","freedom","발이여, 날개가 있는데 너희가 왜 필요하겠니?","Feet, what do I need you for when I have wings to fly?","프리다 칼로의 일기","The Diary of Frida Kahlo"],
+["알베르트 아인슈타인","Albert Einstein","독일계 미국 물리학자","German-American physicist","creativity","상상력은 지식보다 중요하다. 지식은 한계가 있지만 상상력은 세상을 둘러싼다.","Imagination is more important than knowledge. Knowledge is limited. Imagination encircles the world.","새터데이 이브닝 포스트 인터뷰 (1929)","The Saturday Evening Post interview (1929)"],
+["에이다 러브레이스","Ada Lovelace","영국 수학자","English mathematician","science","해석기관은 자카드 직기가 꽃과 잎을 짜듯 대수적 무늬를 짠다.","The Analytical Engine weaves algebraical patterns just as the Jacquard loom weaves flowers and leaves.","해석기관에 관한 주석 (1843)","Notes on the Analytical Engine (1843)"],
+["앨런 튜링","Alan Turing","영국 수학자","English mathematician","science","우리는 조금 앞만 볼 수 있지만, 그곳에도 해야 할 일이 많다는 것을 알 수 있다.","We can only see a short distance ahead, but we can see plenty there that needs to be done.","「계산 기계와 지능」 (1950)","\"Computing Machinery and Intelligence\" (1950)"],
+["마틴 루서 킹","Martin Luther King Jr.","미국 인권운동가","American civil rights leader","humanity","어디에서든 부정의는 모든 곳의 정의를 위협한다.","Injustice anywhere is a threat to justice everywhere.","버밍엄 감옥에서 보낸 편지 (1963)","Letter from Birmingham Jail (1963)"],
+["마틴 루서 킹","Martin Luther King Jr.","미국 인권운동가","American civil rights leader","humanity","내 네 아이가 피부색이 아니라 인격의 내용으로 평가받는 나라에서 살게 되는 꿈이 있습니다.","I have a dream that my four little children will one day live in a nation where they will not be judged by the color of their skin but by the content of their character.","「나에게는 꿈이 있습니다」 연설 (1963)","\"I Have a Dream\" speech (1963)"],
+["존 F. 케네디","John F. Kennedy","미국 대통령","U.S. President","humanity","나라가 당신을 위해 무엇을 할 수 있는지 묻지 말고, 당신이 나라를 위해 무엇을 할 수 있는지 물으십시오.","Ask not what your country can do for you — ask what you can do for your country.","대통령 취임 연설 (1961)","Inaugural address (1961)"],
+["닐 암스트롱","Neil Armstrong","미국 우주비행사","American astronaut","science","이것은 한 인간에게는 작은 한 걸음이지만, 인류에게는 거대한 도약이다.","That's one small step for [a] man, one giant leap for mankind.","달 착륙 당시 발언 (1969)","Spoken on landing on the Moon (1969)"],
+["마야 안젤루","Maya Angelou","미국 작가·시인","American author and poet","creativity","말하지 않은 이야기를 가슴에 품고 있는 것보다 더 큰 고통은 없다.","There is no greater agony than bearing an untold story inside you.","『새장에 갇힌 새가 왜 노래하는지 나는 아네』 (1969)","I Know Why the Caged Bird Sings (1969)"],
+["리처드 파인만","Richard Feynman","미국 물리학자","American physicist","wisdom","첫 번째 원칙은 자기 자신을 속이지 않는 것이다. 그런데 속이기 가장 쉬운 사람이 바로 자기 자신이다.","The first principle is that you must not fool yourself — and you are the easiest person to fool.","칼텍 졸업 연설 (1974)","Caltech commencement address (1974)"],
+["무하마드 알리","Muhammad Ali","미국 복서","American boxer","courage","나비처럼 날아 벌처럼 쏜다.","Float like a butterfly, sting like a bee.","소니 리스턴과의 경기 전 발언 (1964)","Before the Sonny Liston fight (1964)"],
+["칼 세이건","Carl Sagan","미국 천문학자","American astronomer","science","저 점을 다시 보라. 저곳이 여기다. 저곳이 집이다. 저곳이 우리다.","Look again at that dot. That's here. That's home. That's us.","『창백한 푸른 점』 (1994)","Pale Blue Dot (1994)"],
+["넬슨 만델라","Nelson Mandela","남아프리카공화국 대통령","South African President","courage","용기는 두려움이 없는 것이 아니라 두려움을 이겨내는 것임을 배웠다.","I learned that courage was not the absence of fear, but the triumph over it.","『자유를 향한 긴 여정』 (1995)","Long Walk to Freedom (1995)"],
+["스티브 잡스","Steve Jobs","미국 기업가","American entrepreneur","time","당신의 시간은 한정되어 있습니다. 다른 사람의 삶을 사느라 낭비하지 마십시오.","Your time is limited, so don't waste it living someone else's life.","스탠퍼드대학교 졸업 연설 (2005)","Stanford commencement address (2005)"],
+["말랄라 유사프자이","Malala Yousafzai","파키스탄 교육운동가","Pakistani education activist","humanity","한 명의 아이, 한 명의 교사, 한 권의 책, 한 자루의 펜이 세상을 바꿀 수 있습니다.","One child, one teacher, one book and one pen can change the world.","유엔 연설 (2013)","Speech to the United Nations (2013)"],
+["왕가리 마타이","Wangari Maathai","케냐 환경운동가","Kenyan environmentalist","nature","역사의 흐름 속에서 인류가 새로운 의식의 수준으로 나아가 더 높은 도덕적 지평에 닿아야 하는 때가 온다.","In the course of history, there comes a time when humanity is called to shift to a new level of consciousness, to reach a higher moral ground.","노벨평화상 강연 (2004)","Nobel Peace Prize lecture (2004)"],
+["엘리 위젤","Elie Wiesel","루마니아계 미국 작가","Romanian-American writer","humanity","침묵은 박해자를 격려할 뿐, 박해받는 자를 결코 격려하지 않는다.","Silence encourages the tormentor, never the tormented.","노벨평화상 강연 (1986)","Nobel Peace Prize lecture (1986)"],
+["프레더릭 더글러스","Frederick Douglass","미국 노예제 폐지 운동가","American abolitionist","freedom","권력은 요구 없이는 아무것도 양보하지 않는다.","Power concedes nothing without a demand.","연설 (1857)","Speech (1857)"],
+["윌리엄 셰익스피어","William Shakespeare","영국 극작가","English playwright","life","무엇보다 자기 자신에게 진실하라.","To thine own self be true.","『햄릿』 1막 3장, 폴로니어스의 대사","Hamlet, Act I, Scene iii (Polonius)"],
+["윌리엄 셰익스피어","William Shakespeare","영국 극작가","English playwright","life","온 세상은 무대요, 모든 남녀는 그저 배우일 뿐이다.","All the world's a stage, and all the men and women merely players.","『뜻대로 하세요』 2막 7장","As You Like It, Act II, Scene vii"],
+["표도르 도스토옙스키","Fyodor Dostoevsky","러시아 소설가","Russian novelist","creativity","아름다움이 세상을 구원할 것이다.","Beauty will save the world.","『백치』 (1869), 미시킨 공작의 대사","The Idiot (1869), spoken by Prince Myshkin"],
+["버트런드 러셀","Bertrand Russell","영국 철학자","British philosopher","life","좋은 삶은 사랑에서 영감을 받고 지식의 인도를 받는 삶이다.","The good life is one inspired by love and guided by knowledge.","『내가 믿는 것』 (1925)","What I Believe (1925)"],
+["한나 아렌트","Hannah Arendt","독일계 미국 정치철학자","German-American political philosopher","humanity","용서는 단순한 반작용이 아니라, 새롭게 그리고 예상치 못하게 행동하는 유일한 반응이다.","Forgiving is the only reaction which does not merely re-act but acts anew and unexpectedly.","『인간의 조건』 (1958)","The Human Condition (1958)"],
+["빌 게이츠","Bill Gates","미국 기업가","American entrepreneur","success","성공은 형편없는 스승이다. 똑똑한 사람들로 하여금 질 수 없다고 생각하게 유혹한다.","Success is a lousy teacher. It seduces smart people into thinking they can't lose.","『미래로 가는 길』 (1995)","The Road Ahead (1995)"],
+["르코르뷔지에","Le Corbusier","스위스계 프랑스 건축가","Swiss-French architect","creativity","집은 살기 위한 기계다.","A house is a machine for living in.","『건축을 향하여』 (1923)","Towards a New Architecture (1923)"],
+["아멜리아 에어하트","Amelia Earhart","미국 비행사","American aviator","courage","위험을 잘 알고 있습니다. 제가 하고 싶기 때문에 하려는 것입니다.","Please know I am quite aware of the hazards. I want to do it because I want to do it.","남편에게 남긴 편지 (1937)","Letter to her husband (1937)"],
+["제인 구달","Jane Goodall","영국 영장류학자","British primatologist","nature","이해해야만 관심을 가질 수 있고, 관심을 가져야만 도울 수 있으며, 도와야만 모두를 구할 수 있다.","Only if we understand can we care. Only if we care will we help. Only if we help shall all be saved.","『희망의 이유』 (1999)","Reason for Hope (1999)"],
+["달라이 라마","The Dalai Lama","티베트 불교 지도자","Tibetan Buddhist leader","humanity","평화는 인권이 존중되고, 사람들이 배불리 먹고, 개인과 나라가 자유로운 곳에서만 지속될 수 있다.","Peace can only last where human rights are respected, where the people are fed, and where individuals and nations are free.","노벨평화상 강연 (1989)","Nobel Peace Prize lecture (1989)"],
+["치누아 아체베","Chinua Achebe","나이지리아 소설가","Nigerian novelist","humanity","사자가 자기 역사가를 갖기 전까지 사냥 이야기는 언제나 사냥꾼을 찬양할 것이다.","Until the lions have their own historians, the history of the hunt will always glorify the hunter.","아체베가 인용한 아프리카 속담","African proverb quoted by Achebe"],
+["스티븐 호킹","Stephen Hawking","영국 물리학자","British physicist","science","완전한 이론을 발견한다면, 그것은 결국 몇몇 과학자만이 아니라 모든 사람이 대략 이해할 수 있어야 한다.","If we do discover a complete theory, it should in time be understandable in broad principle by everyone, not just a few scientists.","『시간의 역사』 (1988)","A Brief History of Time (1988)"]
+];
+
+var TOPICS = {
+  all:["전체","All"], life:["삶","Life"], wisdom:["지혜","Wisdom"], courage:["용기·희망","Courage & Hope"],
+  love:["사랑","Love"], freedom:["자유","Freedom"], time:["시간","Time"], success:["성공·노력","Success & Effort"],
+  creativity:["창의성·예술","Creativity & Art"], happiness:["행복","Happiness"],
+  humanity:["인간·사회","Humanity & Society"], science:["과학","Science"], nature:["자연·환경","Nature & Environment"]
+};
+
+var I18N = {
+  ko:{adLabel:"광고",adText:"이 자리에 광고가 표시됩니다.",today:"오늘의 명언",random:"무작위 명언",copy:"복사",copied:"명언을 복사했습니다.",
+    fav:"즐겨찾기",favOnly:"즐겨찾기만 보기",search:"인물 이름이나 명언 내용으로 검색",allPeople:"모든 인물",
+    koOnly:"한국어만",enOnly:"English only",both:"나란히 보기",more:"더 보기",
+    coupangTitle:"명언과 함께 읽기 좋은 책·문구",pending:"링크 연결 예정",buy:"쿠팡에서 보기",
+    foot1:"각 명언에는 원전·연설·편지 등 확인 가능한 출처를 함께 적었습니다. 출처를 확인하기 어려운 유명 인용구는 수록하지 않았습니다.",
+    foot2:"원문이 영어가 아닌 명언은 영어 번역을, 영어 원문인 명언은 한국어 번역을 함께 실었습니다. 번역은 뜻을 전하기 위해 다듬은 것으로, 원전의 번역본마다 표현이 다를 수 있습니다.",
+    source:"출처",empty:"조건에 맞는 명언이 없습니다. 검색어나 필터를 바꿔 보세요.",
+    stats:function(q,a){return "명언 <b>"+q+"개</b> · 인물 <b>"+a+"명</b> · 고대 이집트부터 오늘까지"},
+    count:function(n){return n+"개의 명언"}, favEmpty:"아직 즐겨찾기한 명언이 없습니다. 카드의 ☆를 눌러 모아 보세요."},
+  en:{adLabel:"광고 · Advertisement",adText:"An advertisement will appear in this space.",today:"Quote of the Day",random:"Random Quote",copy:"Copy",copied:"Quote copied.",
+    fav:"Favorite",favOnly:"Favorites only",search:"Search by name or quote",allPeople:"All people",
+    koOnly:"한국어만",enOnly:"English only",both:"Side by side",more:"Show more",
+    coupangTitle:"Books & stationery to read with these quotes",pending:"Link coming soon",buy:"View on Coupang",
+    foot1:"Each quote names a verifiable source — a work, speech, or letter. Famous lines whose sources cannot be verified are not included.",
+    foot2:"Quotes not originally in English are shown in English translation, and English originals with a Korean translation. Translations are rendered for meaning and may differ from published editions.",
+    source:"Source",empty:"No quotes match. Try a different search or filter.",
+    stats:function(q,a){return "<b>"+q+" quotes</b> · <b>"+a+" people</b> · from ancient Egypt to today"},
+    count:function(n){return n+" quotes"}, favEmpty:"No favorites yet. Tap ☆ on a card to collect quotes here."}
+};
+
+var PRODUCTS = [
+  {g:"言",url:"https://link.coupang.com/a/jDFijIUGsu",ko:["[브라운힐] 세계명언집","철학자·과학자·작가의 명언을 출처와 함께 모은 책"],en:["[브라운힐] 세계명언집","Quotes by philosophers, scientists, and writers, with their sources"]},
+  {g:"人",ko:["위인 전기","명언 뒤에 있는 삶의 이야기를 읽는 전기·평전"],en:["Biographies","The lives behind the words, in biography and memoir"]},
+  {g:"筆",ko:["명언 필사 노트","좋아하는 문장을 손으로 따라 쓰는 필사 노트"],en:["Copybook Notebook","A notebook for copying out the lines you want to keep"]},
+  {g:"讀",ko:["독서등·책갈피","밤에 조용히 읽기 좋은 독서등과 책갈피"],en:["Reading Light & Bookmarks","A gentle reading light and bookmarks for quiet nights"]}
+];
+
+var state = {ui:"ko", mode:"both", topic:"all", person:"all", query:"", favOnly:false, shown:24, heroIdx:0, heroKind:"today"};
+var favs = new Set();
+
+function $(id){return document.getElementById(id)}
+function t(){return I18N[state.ui]}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function authorOf(q){return state.ui==="ko"?q[0]:q[1]}
+function fieldOf(q){return state.ui==="ko"?q[2]:q[3]}
+function sourceOf(q){return state.ui==="ko"?q[7]:q[8]}
+
+function todayIndex(){
+  var now=new Date(), start=new Date(now.getFullYear(),0,0);
+  var day=Math.floor((now-start)/86400000);
+  return (day*7+3)%Q.length;
+}
+
+function renderHero(){
+  var q=Q[state.heroIdx];
+  $("heroKicker").textContent = state.heroKind==="today"?t().today:t().random;
+  var primary = state.mode==="en"?q[6]:q[5];
+  var secondary = state.mode==="both"?(state.ui==="ko"?q[6]:q[5]):"";
+  if(state.mode==="both" && state.ui==="en"){primary=q[6]}
+  $("heroQuote").textContent="“"+primary+"”";
+  $("heroEn").textContent=secondary;
+  $("heroEn").style.display=secondary?"":"none";
+  $("heroWho").textContent="— "+authorOf(q)+" · "+fieldOf(q);
+  $("heroSrc").textContent=t().source+": "+sourceOf(q);
+  var fav=favs.has(state.heroIdx);
+  $("heroFav").textContent=(fav?"★ ":"☆ ")+t().fav;
+  $("heroFav").setAttribute("aria-pressed",fav?"true":"false");
+  $("randomBtn").textContent=t().random;
+  $("todayBtn").textContent=t().today;
+  $("heroCopy").textContent=t().copy;
+}
+
+function renderStats(){
+  var people=new Set(Q.map(function(q){return q[1]})).size;
+  $("stats").innerHTML=t().stats(Q.length,people);
+}
+
+function renderChips(){
+  var counts={all:Q.length};
+  Q.forEach(function(q){counts[q[4]]=(counts[q[4]]||0)+1});
+  $("chips").innerHTML=Object.keys(TOPICS).filter(function(k){return k==="all"||counts[k]}).map(function(k){
+    var label=state.ui==="ko"?TOPICS[k][0]:TOPICS[k][1];
+    return '<button type="button" class="chip" data-topic="'+k+'" aria-pressed="'+(state.topic===k)+'">'+esc(label)+' <span class="n">'+counts[k]+'</span></button>';
+  }).join("");
+  Array.prototype.forEach.call($("chips").children,function(btn){
+    btn.addEventListener("click",function(){state.topic=btn.getAttribute("data-topic");state.shown=24;renderChips();renderGrid();});
+  });
+}
+
+function renderPeople(){
+  var seen={}, people=[];
+  Q.forEach(function(q){if(!seen[q[1]]){seen[q[1]]=1;people.push(q)}});
+  people.sort(function(a,b){return authorOf(a).localeCompare(authorOf(b),state.ui==="ko"?"ko":"en")});
+  var html='<option value="all">'+esc(t().allPeople)+'</option>';
+  people.forEach(function(q){
+    html+='<option value="'+esc(q[1])+'"'+(state.person===q[1]?" selected":"")+'>'+esc(authorOf(q))+'</option>';
+  });
+  $("person").innerHTML=html;
+}
+
+function filtered(){
+  var query=state.query.trim().toLowerCase();
+  return Q.map(function(q,i){return {q:q,i:i}}).filter(function(item){
+    var q=item.q;
+    if(state.topic!=="all"&&q[4]!==state.topic)return false;
+    if(state.person!=="all"&&q[1]!==state.person)return false;
+    if(state.favOnly&&!favs.has(item.i))return false;
+    if(query){
+      var hay=(q[0]+" "+q[1]+" "+q[5]+" "+q[6]+" "+q[7]+" "+q[8]).toLowerCase();
+      if(hay.indexOf(query)===-1)return false;
+    }
+    return true;
+  });
+}
+
+function cardHtml(item){
+  var q=item.q, fav=favs.has(item.i);
+  var topic=state.ui==="ko"?TOPICS[q[4]][0]:TOPICS[q[4]][1];
+  var body="";
+  if(state.mode==="ko"){
+    body='<blockquote>“'+esc(q[5])+'”</blockquote>';
+  }else if(state.mode==="en"){
+    body='<blockquote>“'+esc(q[6])+'”</blockquote>';
+  }else if(state.ui==="ko"){
+    body='<blockquote>“'+esc(q[5])+'”</blockquote><p class="en">“'+esc(q[6])+'”</p>';
+  }else{
+    body='<blockquote>“'+esc(q[6])+'”</blockquote><p class="en">“'+esc(q[5])+'”</p>';
+  }
+  return '<article class="card"><span class="topic">'+esc(topic)+'</span>'+body+
+    '<div class="meta"><span class="author">'+esc(authorOf(q))+'</span><span class="field">'+esc(fieldOf(q))+'</span>'+
+    '<div class="source">'+esc(t().source)+': '+esc(sourceOf(q))+'</div></div>'+
+    '<div class="actions"><button type="button" class="iconbtn" data-copy="'+item.i+'">'+esc(t().copy)+'</button>'+
+    '<button type="button" class="iconbtn'+(fav?" faved":"")+'" data-fav="'+item.i+'" aria-pressed="'+fav+'">'+(fav?"★ ":"☆ ")+esc(t().fav)+'</button></div></article>';
+}
+
+function adHtml(){
+  return '<div class="adslot mid" role="complementary" aria-label="광고"><span class="adlabel">'+esc(t().adLabel)+'</span><p>'+esc(t().adText)+'</p></div>';
+}
+
+function renderGrid(){
+  var list=filtered();
+  $("resultCount").textContent=t().count(list.length);
+  var favBtn=$("favOnly");
+  favBtn.textContent=(state.favOnly?"★ ":"☆ ")+t().favOnly+" ("+favs.size+")";
+  favBtn.setAttribute("aria-pressed",state.favOnly?"true":"false");
+  if(!list.length){
+    $("grid").innerHTML='<div class="empty">'+esc(state.favOnly&&favs.size===0?t().favEmpty:t().empty)+'</div>';
+    $("moreBtn").style.display="none";
+    return;
+  }
+  var visible=list.slice(0,state.shown), html="";
+  visible.forEach(function(item,idx){
+    html+=cardHtml(item);
+    if(idx===7)html+=adHtml();
+  });
+  if(visible.length<=7)html+=adHtml();
+  $("grid").innerHTML=html;
+  $("moreBtn").style.display=list.length>state.shown?"":"none";
+  $("moreBtn").textContent=t().more+" ("+(list.length-state.shown)+")";
+  Array.prototype.forEach.call($("grid").querySelectorAll("[data-copy]"),function(btn){
+    btn.addEventListener("click",function(){copyQuote(parseInt(btn.getAttribute("data-copy"),10))});
+  });
+  Array.prototype.forEach.call($("grid").querySelectorAll("[data-fav]"),function(btn){
+    btn.addEventListener("click",function(){toggleFav(parseInt(btn.getAttribute("data-fav"),10))});
+  });
+}
+
+function renderProducts(){
+  $("products").innerHTML=PRODUCTS.map(function(p){
+    var d=state.ui==="ko"?p.ko:p.en;
+    var action=p.url
+      ? '<a class="buylink" href="'+esc(p.url)+'" target="_blank" rel="nofollow sponsored noopener">'+esc(t().buy)+'</a>'
+      : '<span class="pending">'+esc(t().pending)+'</span>';
+    return '<div class="product"><div class="glyph" aria-hidden="true">'+p.g+'</div><h3>'+esc(d[0])+'</h3><p>'+esc(d[1])+'</p>'+action+'</div>';
+  }).join("");
+}
+
+function renderStatic(){
+  document.documentElement.lang=state.ui;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"),function(el){
+    el.textContent=t()[el.getAttribute("data-i18n")];
+  });
+  $("search").placeholder=t().search;
+  $("search").setAttribute("aria-label",t().search);
+  $("uiKo").setAttribute("aria-pressed",state.ui==="ko"?"true":"false");
+  $("uiEn").setAttribute("aria-pressed",state.ui==="en"?"true":"false");
+  var modes={ko:t().koOnly,en:t().enOnly,both:t().both};
+  Array.prototype.forEach.call($("modeSeg").children,function(btn){
+    btn.textContent=modes[btn.getAttribute("data-mode")];
+    btn.setAttribute("aria-pressed",state.mode===btn.getAttribute("data-mode")?"true":"false");
+  });
+}
+
+function renderAll(){renderStatic();renderHero();renderStats();renderChips();renderPeople();renderGrid();renderProducts();}
+
+var toastTimer=null;
+function toast(msg){
+  var el=$("toast");el.textContent=msg;el.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show")},2200);
+}
+
+function copyQuote(idx){
+  var q=Q[idx];
+  var text;
+  if(state.mode==="ko")text="“"+q[5]+"” — "+q[0]+" ("+q[7]+")";
+  else if(state.mode==="en")text="\""+q[6]+"\" — "+q[1]+" ("+q[8]+")";
+  else text="“"+q[5]+"”\n\""+q[6]+"\"\n— "+authorOf(q)+" ("+sourceOf(q)+")";
+  function done(){toast(t().copied)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback()});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done()}catch(e){}
+    document.body.removeChild(ta);
+  }
+}
+
+function toggleFav(idx){
+  if(favs.has(idx))favs.delete(idx);else favs.add(idx);
+  renderHero();renderGrid();
+}
+
+$("uiKo").addEventListener("click",function(){state.ui="ko";renderAll()});
+$("uiEn").addEventListener("click",function(){state.ui="en";renderAll()});
+Array.prototype.forEach.call($("modeSeg").children,function(btn){
+  btn.addEventListener("click",function(){state.mode=btn.getAttribute("data-mode");renderStatic();renderHero();renderGrid();});
+});
+$("search").addEventListener("input",function(e){state.query=e.target.value;state.shown=24;renderGrid()});
+$("person").addEventListener("change",function(e){state.person=e.target.value;state.shown=24;renderGrid()});
+$("favOnly").addEventListener("click",function(){state.favOnly=!state.favOnly;state.shown=24;renderGrid()});
+$("moreBtn").addEventListener("click",function(){state.shown+=24;renderGrid()});
+$("randomBtn").addEventListener("click",function(){
+  var next;do{next=Math.floor(Math.random()*Q.length)}while(next===state.heroIdx);
+  state.heroIdx=next;state.heroKind="random";renderHero();
+  $("hero").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("todayBtn").addEventListener("click",function(){state.heroIdx=todayIndex();state.heroKind="today";renderHero()});
+$("heroCopy").addEventListener("click",function(){copyQuote(state.heroIdx)});
+$("heroFav").addEventListener("click",function(){toggleFav(state.heroIdx)});
+
+state.heroIdx=todayIndex();
+renderAll();
+</script>
+</body>
+</html>
